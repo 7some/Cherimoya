@@ -224,7 +224,7 @@ AboutDialog::AboutDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     };
     const Link link_targets[] = {
         {tr("Source Code"), QStringLiteral("https://github.com/7some/Cherimoya"), u"github-logo"},
-        {tr("Report an Issue"), QStringLiteral("https://github.com/zortos293/Eglantine/issues"),
+        {tr("Report an Issue"), QStringLiteral("https://github.com/7some/Cherimoya/issues"),
          u"bug"},
         {tr("Credits and License"),
          QStringLiteral("https://github.com/zortos293/Eglantine#credits-and-license"), u"info"},
