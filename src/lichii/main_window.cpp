@@ -6552,7 +6552,8 @@ QProcessEnvironment BundledRomConvertoEnvironment() {
     auto environment = QProcessEnvironment::systemEnvironment();
 #if defined(Q_OS_LINUX)
     if (qEnvironmentVariableIsSet("APPIMAGE") || qEnvironmentVariableIsSet("APPDIR")) {
-        for (const char* name : {"APPIMAGE", "APPDIR", "OWD", "ARGV0", "PATH", "XDG_DATA_DIRS",
+        // Keep PATH: the nested AppImage runtime needs it to find fusermount.
+        for (const char* name : {"APPIMAGE", "APPDIR", "OWD", "ARGV0", "XDG_DATA_DIRS",
                                  "XDG_CONFIG_DIRS", "LD_LIBRARY_PATH"}) {
             environment.remove(QString::fromLatin1(name));
         }

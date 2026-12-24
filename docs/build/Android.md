@@ -21,7 +21,7 @@ git clone https://github.com/7some/Cherimoya.git
 ## Building
 
 1. Start Android Studio, on the startup dialog select `Open`.
-2. Navigate to the `Lichii/src/android` directory and click on `OK`.
+2. Navigate to the `Cherimoya/src/android` directory and click on `OK`.
 3. In `Build > Select Build Variant`, select `release` or `relWithDebInfo` as the "Active build variant".
 4. Build the project with `Build > Make Project` or run it on an Android device with `Run > Run 'app'`.
 
@@ -32,7 +32,7 @@ git clone https://github.com/7some/Cherimoya.git
 3. Then set ANDROID_SDK_ROOT and ANDROID_NDK_ROOT in terminal via
 `export ANDROID_SDK_ROOT=path/to/sdk`
 `export ANDROID_NDK_ROOT=path/to/ndk`.
-4. Navigate to `Lichii/src/android`.
+4. Navigate to `Cherimoya/src/android`.
 5. Then Build with `./gradlew assembleRelWithDebInfo`.
 6. To build the optimised build use `./gradlew assembleGenshinSpoofRelWithDebInfo`.
 7. You can pass extra variables to cmake via `-PLICHII_ANDROID_ARGS="-D..."`
