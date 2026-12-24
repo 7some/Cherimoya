@@ -3,7 +3,7 @@
   <id>io.github.zortos293.lichii</id>
   <metadata_license>CC0-1.0</metadata_license>
   <name>Cherimoya</name>
-  <summary>Experimental Nintendo Switch and Switch 2 emulator</summary>
+  <summary>Experimental Nintendo Switch 1/Switch 2 emulator</summary>
   <description>
     <p>Cherimoya is an experimental open-source emulator fork based on Eglantine and Eden, with work inherited from yuzu and Sudachi. Compatibility and performance vary by game and hardware.</p>
   </description>

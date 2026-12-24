@@ -2,8 +2,8 @@
 Version=1.0
 Type=Application
 Name=Cherimoya
-GenericName=Switch Emulator
-Comment=Experimental Nintendo Switch and Switch 2 emulator
+GenericName=Switch 1/Switch 2 Emulator
+Comment=Experimental Nintendo Switch 1/Switch 2 emulator
 Icon=io.github.zortos293.lichii
 TryExec=lichii
 Exec=lichii %f
