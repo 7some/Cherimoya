@@ -1,6 +1,6 @@
 # Offline Vulkan ASTC-to-BC comparison
 
-The probe compiles Lichii's production `astc_decoder.comp` and `bc_encoder.comp` from Git, then
+The probe compiles Cherimoya's production `astc_decoder.comp` and `bc_encoder.comp` from Git, then
 runs them on the same block-linear ASTC data as a fused `astc_bc.comp`. The two-pass path uses a
 real `VK_FORMAT_R8G8B8A8_UNORM` image between the dispatches, even for sRGB data. The fused path
 uses the shader's production specialization constants and push constants. The probe validates
@@ -29,7 +29,7 @@ without failing. Shader compilation, Vulkan validation, and other errors still f
 
 ## Coverage and outputs
 
-The main matrix covers the ASTC footprints declared by Lichii, ASTCenc LDR linear and LDR sRGB,
+The main matrix covers the ASTC footprints declared by Cherimoya, ASTCenc LDR linear and LDR sRGB,
 and both BC1 and BC3. Each case contains four layers with opaque gradients, noisy color, mixed
 opacity, and constant ASTC blocks. One legacy 64×48 texture and one Switch 2 129×109 texture per
 case exercise both GOB layouts and full mip chains down to 1×1. ASTCenc checks the generated
@@ -53,12 +53,12 @@ where applicable, after one warmup per BC format. They're indicative lavapipe ti
 emulator frame times or discrete-GPU measurements. The probe does not exercise emulator
 allocation, GPU scheduling, the final buffer-to-image copy, or hardware BC sampling precision.
 
-## Why the port keeps Lichii's codec
+## Why the port keeps Cherimoya's codec
 
-Upstream #951 changed 11,966 of 332,864 LDR output blocks against the Lichii reference on Mesa
+Upstream #951 changed 11,966 of 332,864 LDR output blocks against the Cherimoya reference on Mesa
 25.2.8 lavapipe. None of those differences were confined to padding. Its decoder treats sRGB void
-extents differently and does not preserve Lichii's HDR color endpoints or invalid-block fill.
-The port shares Lichii's ASTC decoder and BC encoder with the two-pass path instead.
+extents differently and does not preserve Cherimoya's HDR color endpoints or invalid-block fill.
+The port shares Cherimoya's ASTC decoder and BC encoder with the two-pass path instead.
 
 Fused encoding packs each decoded texel to RGBA8, the same byte format as the old intermediate
 image. It then multiplies each byte by the FP32 reciprocal of 255, as lavapipe's storage-image

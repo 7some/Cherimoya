@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -27,7 +27,7 @@ public:
     QWidget* ViewButtonsForPhone() const { return view_buttons; }
 
 signals:
-    void SortChanged(Lichii::LibrarySort sort);
+    void SortChanged(Cherimoya::LibrarySort sort);
 
 private:
     QLabel* heading;

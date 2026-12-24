@@ -49,7 +49,7 @@ def download(url, name, cache):
     path = cache and cache / name
     if path and path.exists():
         return path.read_bytes()
-    request = urllib.request.Request(url, headers={"User-Agent": "lichii-titles (https://github.com/zortos293/lichii)", "Accept": "text/csv, */*"})
+    request = urllib.request.Request(url, headers={"User-Agent": "lichii-titles (https://github.com/7some/Cherimoya)", "Accept": "text/csv, */*"})
     with urllib.request.urlopen(request, timeout=300) as answer:
         data = answer.read()
     if path:

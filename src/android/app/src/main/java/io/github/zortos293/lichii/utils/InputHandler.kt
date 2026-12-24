@@ -10,11 +10,11 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import io.github.zortos293.lichii.features.input.GameplayInput
 import io.github.zortos293.lichii.features.input.NativeInput
-import io.github.zortos293.lichii.features.input.LichiiInputOverlayDevice
-import io.github.zortos293.lichii.features.input.LichiiPhysicalDevice
+import io.github.zortos293.lichii.features.input.CherimoyaInputOverlayDevice
+import io.github.zortos293.lichii.features.input.CherimoyaPhysicalDevice
 
 object InputHandler {
-    var androidControllers = mapOf<Int, LichiiPhysicalDevice>()
+    var androidControllers = mapOf<Int, CherimoyaPhysicalDevice>()
     var registeredControllers = mutableListOf<ParamPackage>()
 
     private val controllerButtons = intArrayOf(
@@ -123,8 +123,8 @@ object InputHandler {
         return true
     }
 
-    fun getDevices(): Map<Int, LichiiPhysicalDevice> {
-        val gameControllerDeviceIds = mutableMapOf<Int, LichiiPhysicalDevice>()
+    fun getDevices(): Map<Int, CherimoyaPhysicalDevice> {
+        val gameControllerDeviceIds = mutableMapOf<Int, CherimoyaPhysicalDevice>()
         val deviceIds = InputDevice.getDeviceIds()
         var port = 0
         val inputSettings = NativeConfig.getInputSettings(true)
@@ -132,7 +132,7 @@ object InputHandler {
             InputDevice.getDevice(deviceId)?.apply {
                 if (isPhysicalGameController(this)) {
                     if (!gameControllerDeviceIds.contains(controllerNumber)) {
-                        gameControllerDeviceIds[controllerNumber] = LichiiPhysicalDevice(
+                        gameControllerDeviceIds[controllerNumber] = CherimoyaPhysicalDevice(
                             this,
                             port,
                             inputSettings[port].useSystemVibrator
@@ -152,7 +152,7 @@ object InputHandler {
         }
 
         // Register the input overlay on a dedicated port for all player 1 vibrations
-        NativeInput.registerController(LichiiInputOverlayDevice(androidControllers.isEmpty(), 100))
+        NativeInput.registerController(CherimoyaInputOverlayDevice(androidControllers.isEmpty(), 100))
         registeredControllers.clear()
         NativeInput.getInputDevices().forEach {
             registeredControllers.add(ParamPackage(it))

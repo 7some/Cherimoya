@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -38,7 +38,7 @@ struct Failure {
 };
 
 /// Writes the record. Only the first failure counts, since the others follow from it. Safe in a
-/// crashed thread: it allocates nothing and takes no lock of Lichii's.
+/// crashed thread: it allocates nothing and takes no lock of Cherimoya's.
 void Write(const Failure& failure);
 
 /// Says whether the calling thread handles an error about memory. A crash while it does is recorded
@@ -46,7 +46,7 @@ void Write(const Failure& failure);
 /// was before.
 bool SetOutOfMemory(bool out_of_memory);
 
-/// Write for a failure that Lichii noticed itself, with the calling thread's stack.
+/// Write for a failure that Cherimoya noticed itself, with the calling thread's stack.
 void WriteHere(Kind kind, std::source_location where = std::source_location::current(),
                const char* code = "");
 

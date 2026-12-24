@@ -4,7 +4,7 @@ package io.github.zortos293.lichii.features.settings.model.view
 
 import androidx.annotation.StringRes
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.input.NativeInput
 import io.github.zortos293.lichii.features.input.model.ButtonName
 import io.github.zortos293.lichii.features.input.model.InputType
@@ -18,7 +18,7 @@ sealed class InputSetting(
     abstract val inputType: InputType
     abstract val playerIndex: Int
 
-    protected val context get() = LichiiApplication.appContext
+    protected val context get() = CherimoyaApplication.appContext
 
     abstract fun getSelectedValue(): String
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "lichii/spotlight/shader_chip.h"

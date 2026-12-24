@@ -18,7 +18,7 @@ import io.github.zortos293.lichii.features.settings.model.BooleanSetting
 import io.github.zortos293.lichii.features.settings.model.IntSetting
 import io.github.zortos293.lichii.ui.main.ThemeProvider
 import androidx.preference.PreferenceManager
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.settings.model.Settings
 
 object ThemeHelper {
@@ -27,7 +27,7 @@ object ThemeHelper {
     // Listener that detects if the theme keys are being changed from the setting menu and recreates the activity
     private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private val preferences = PreferenceManager.getDefaultSharedPreferences(
-        LichiiApplication.appContext
+        CherimoyaApplication.appContext
     )
 
     fun setTheme(activity: AppCompatActivity) {
@@ -36,7 +36,7 @@ object ThemeHelper {
             Theme.Default -> activity.setTheme(getSelectedStaticThemeColor())
             Theme.MaterialYou -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    activity.setTheme(R.style.Theme_Lichii_Main_MaterialYou)
+                    activity.setTheme(R.style.Theme_Cherimoya_Main_MaterialYou)
                 } else {
                     activity.setTheme(getSelectedStaticThemeColor())
                 }
@@ -47,7 +47,7 @@ object ThemeHelper {
         // light app mode, dark system mode, and black backgrounds. Launching the settings activity
         // will then show light mode colors/navigation bars but with black backgrounds.
         if (BooleanSetting.BLACK_BACKGROUNDS.getBoolean() && isNightMode(activity)) {
-            activity.setTheme(R.style.ThemeOverlay_Lichii_Dark)
+            activity.setTheme(R.style.ThemeOverlay_Cherimoya_Dark)
         }
     }
 
@@ -55,19 +55,19 @@ object ThemeHelper {
         val themeIndex = IntSetting.STATIC_THEME_COLOR.getInt(false)
         val themes = arrayOf(
             if (IntSetting.THEME_MODE.getInt() == AppCompatDelegate.MODE_NIGHT_NO) {
-                R.style.Theme_Lichii_Main_Pink
+                R.style.Theme_Cherimoya_Main_Pink
             } else {
-                R.style.Theme_Lichii_Panorama
+                R.style.Theme_Cherimoya_Panorama
             },
-            R.style.Theme_Lichii_Main_Violet,
-            R.style.Theme_Lichii_Main_Blue,
-            R.style.Theme_Lichii_Main_Cyan,
-            R.style.Theme_Lichii_Main_Red,
-            R.style.Theme_Lichii_Main_Green,
-            R.style.Theme_Lichii_Main_Yellow,
-            R.style.Theme_Lichii_Main_Orange,
-            R.style.Theme_Lichii_Main_Pink,
-            R.style.Theme_Lichii_Main_Gray
+            R.style.Theme_Cherimoya_Main_Violet,
+            R.style.Theme_Cherimoya_Main_Blue,
+            R.style.Theme_Cherimoya_Main_Cyan,
+            R.style.Theme_Cherimoya_Main_Red,
+            R.style.Theme_Cherimoya_Main_Green,
+            R.style.Theme_Cherimoya_Main_Yellow,
+            R.style.Theme_Cherimoya_Main_Orange,
+            R.style.Theme_Cherimoya_Main_Pink,
+            R.style.Theme_Cherimoya_Main_Gray
         )
         return themes.getOrElse(themeIndex) { themes.first() }
     }

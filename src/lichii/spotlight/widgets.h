@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -27,7 +27,7 @@ inline constexpr int Fade = 160;
 /// A shortcut as Spotlight's key caps spell it: "Ctrl G" rather than "Ctrl+G".
 QString KeyText(const QKeySequence& sequence);
 
-/// Colours a label's text. The Lichii style sheet's QWidget colour overrides palettes.
+/// Colours a label's text. The Cherimoya style sheet's QWidget colour overrides palettes.
 void SetTextColor(QWidget* label, const QColor& color);
 
 /// The colour t of the way from one colour to another, alpha included.

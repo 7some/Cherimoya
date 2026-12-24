@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -538,8 +538,8 @@ Status StatusOf(const SentReport& report, const BugReports::Player& player, bool
     case Kind::StillHappens:
         return {tr("You said it still happens"),
                 report.still_happens_told ? tr("In %1. We can see that now").arg(build)
-                : offline                 ? tr("Lichii tells us when you’re back online")
-                                          : tr("Lichii is telling us now"),
+                : offline                 ? tr("Cherimoya tells us when you’re back online")
+                                          : tr("Cherimoya is telling us now"),
                 QStringLiteral("warning-circle"), Color::Warning()};
     case Kind::NotFixed:
         return {tr("Not fixed yet"),
@@ -575,7 +575,7 @@ QString Written(const SentReport& report) {
 } // namespace
 
 QString Game(const SentReport& report) {
-    return report.game.empty() ? QStringLiteral("Lichii") : QString::fromStdString(report.game);
+    return report.game.empty() ? QStringLiteral("Cherimoya") : QString::fromStdString(report.game);
 }
 
 QString What(const SentReport& report) {
@@ -863,7 +863,7 @@ void SentReportsList::Rebuild() {
         const QDate today = QDate::currentDate();
         const QString known =
             latest.isNull() || latest.toSecsSinceEpoch() == 0
-                ? tr("Lichii asks what happened to your reports when you’re back online.")
+                ? tr("Cherimoya asks what happened to your reports when you’re back online.")
             : latest.date() == today ? tr("This is what we knew at %1.").arg(Clock(latest))
             : latest.date() == today.addDays(-1)
                 ? tr("This is what we knew yesterday at %1.").arg(Clock(latest))
@@ -1038,7 +1038,7 @@ QWidget* SentReportsList::MakeEmpty() {
     auto* const text = MakeText(
         !BugReports::CanReportAutomatically()
             ? tr("When you send one, you can see here what happens to it.")
-        : automatic ? tr("Lichii sends one by itself when a game crashes, or you can send one. "
+        : automatic ? tr("Cherimoya sends one by itself when a game crashes, or you can send one. "
                          "Then you can see here what happens to it.")
                     : tr("Crashes aren’t sent while automatic reports are off. You can still send "
                          "a report yourself."),
@@ -1210,7 +1210,7 @@ void SentReportDialog::Refresh() {
                                                   : written));
     }
     if (!told.answer.empty()) {
-        block(tr("Answer from Lichii"), QString::fromStdString(told.answer));
+        block(tr("Answer from Cherimoya"), QString::fromStdString(told.answer));
     }
     if (told.kind == Kind::StillHappens) {
         block(tr("Want to help more?"),

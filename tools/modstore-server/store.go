@@ -148,7 +148,7 @@ type version struct {
 	TitleID           string `json:"title_id"`
 	GameVersion       string `json:"game_version"`
 	BuildID           string `json:"build_id"`
-	MinLichiiBuild    string `json:"min_lichii_build"`
+	MinCherimoyaBuild    string `json:"min_lichii_build"`
 	DownloadURL       string `json:"download_url"`
 	SHA256            string `json:"sha256"`
 	SizeBytes         int64  `json:"size_bytes"`
@@ -278,7 +278,7 @@ func (s *store) detail(ctx context.Context, id string, admin bool, targets strin
 	defer rows.Close()
 	for rows.Next() {
 		var v version
-		if err := rows.Scan(&v.ID, &v.TitleID, &v.GameVersion, &v.BuildID, &v.MinLichiiBuild, &v.SHA256,
+		if err := rows.Scan(&v.ID, &v.TitleID, &v.GameVersion, &v.BuildID, &v.MinCherimoyaBuild, &v.SHA256,
 			&v.SizeBytes, &v.UnpackedSizeBytes, &v.Status); err != nil {
 			return detail, err
 		}
@@ -326,7 +326,7 @@ func insertVersion(ctx context.Context, db interface {
 }, modID string, v version, created int64) error {
 	_, err := db.ExecContext(ctx, `INSERT INTO versions (mod_id,id,title_id,game_version,build_id,min_lichii_build,sha256,
 	    size_bytes,unpacked_size_bytes,status,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)`, modID, v.ID, v.TitleID,
-		v.GameVersion, v.BuildID, v.MinLichiiBuild, v.SHA256, v.SizeBytes, v.UnpackedSizeBytes, v.Status, created)
+		v.GameVersion, v.BuildID, v.MinCherimoyaBuild, v.SHA256, v.SizeBytes, v.UnpackedSizeBytes, v.Status, created)
 	return err
 }
 

@@ -28,7 +28,7 @@ import java.util.Locale
 
 fun Context.getPublicFilesDir(): File = getExternalFilesDir(null) ?: filesDir
 
-class LichiiApplication : Application() {
+class CherimoyaApplication : Application() {
     private fun createNotificationChannels() {
         val name: CharSequence = getString(R.string.app_notification_channel_name)
         val description = getString(R.string.app_notification_channel_description)
@@ -79,7 +79,7 @@ class LichiiApplication : Application() {
 
     companion object {
         var documentsTree: DocumentsTree? = null
-        lateinit var application: LichiiApplication
+        lateinit var application: CherimoyaApplication
 
         val appContext: Context
             get() = application.applicationContext

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QLabel>
@@ -97,7 +97,7 @@ void WhatsNewTest::onlyShowSelectedNotes() {
     auto* const previous = preview.findChild<QToolButton*>(QStringLiteral("WhatsNewPrevious"));
     QVERIFY(previous->isEnabled());
     previous->click();
-    QVERIFY(metadata->text().startsWith(QStringLiteral("Lichii build ")));
+    QVERIFY(metadata->text().startsWith(QStringLiteral("Cherimoya build ")));
     preview.findChild<QToolButton*>(QStringLiteral("WhatsNewNext"))->click();
     QCOMPARE(metadata->text(), preview_label);
 
@@ -110,12 +110,12 @@ void WhatsNewTest::onlyShowSelectedNotes() {
 }
 
 void WhatsNewTest::currentLabelDoesNotRenameArchivedNotes() {
-    const auto label = QStringLiteral("Lichii 2026.12.1");
+    const auto label = QStringLiteral("Cherimoya 2026.12.1");
     WhatsNewDialog dialog(4000000000u, QDate(2026, 12, 15), true, nullptr, label);
     const auto* metadata = dialog.findChild<QLabel*>(QStringLiteral("WhatsNewMetadata"));
     QVERIFY(metadata->text().startsWith(label));
     dialog.findChild<QToolButton*>(QStringLiteral("WhatsNewPrevious"))->click();
-    QVERIFY(metadata->text().startsWith(QStringLiteral("Lichii build ")));
+    QVERIFY(metadata->text().startsWith(QStringLiteral("Cherimoya build ")));
     dialog.findChild<QToolButton*>(QStringLiteral("WhatsNewNext"))->click();
     QVERIFY(metadata->text().startsWith(label));
 }

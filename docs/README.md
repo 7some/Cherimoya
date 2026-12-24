@@ -1,4 +1,4 @@
-# Lichii Developer Documentation
+# Cherimoya Developer Documentation
 
 Looking for user documentation? See the [User Handbook](./user/README.md).
 

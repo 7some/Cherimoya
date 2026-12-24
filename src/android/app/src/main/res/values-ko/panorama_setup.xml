@@ -1,6 +1,6 @@
 <resources>
     <string name="panorama_setup_step">%1$d/%2$d단계</string>
-    <string name="panorama_setup_welcome">Lichii에 오신 것을 환영합니다</string>
+    <string name="panorama_setup_welcome">Cherimoya에 오신 것을 환영합니다</string>
     <string name="panorama_setup_welcome_body">지금 게임을 추가하거나 나중에 설정에서 라이브러리를 구성하세요.</string>
     <string name="panorama_setup_notifications">선택 사항입니다. 알림을 누르면 게임으로 돌아갑니다.</string>
     <string name="panorama_setup_notifications_on">켜짐</string>

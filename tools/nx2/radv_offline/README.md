@@ -1,6 +1,6 @@
 # Offline AMD shader compile (RADV)
 
-Compile Lichii's shaders with AMD's real compiler, Mesa RADV with ACO, for chips we don't have,
+Compile Cherimoya's shaders with AMD's real compiler, Mesa RADV with ACO, for chips we don't have,
 and check their SPIR-V for constructs whose results differ between drivers. Nothing runs on a
 GPU: RADV builds the pipelines on a fake amdgpu device, so this answers "what does AMD's
 compiler make of this shader", not "what does it draw".
@@ -51,11 +51,11 @@ cmake --build build/shader-sweep --target shader-sweep
 
 The pipeline the driver compiles is more than the SPIR-V: specialization constants, the
 descriptor layout, colour formats (they decide how colour is exported), dynamic state and the
-requested subgroup size all change the ISA. The inputs differ in how much of that is Lichii's.
+requested subgroup size all change the ISA. The inputs differ in how much of that is Cherimoya's.
 
 1. **A Fossilize capture** (`foz`) has the best fidelity. The layer records every pipeline
-   Lichii's own creation path made on the tester's machine, with all its state and the SPIR-V
-   Lichii emitted for that device's profile (an AMD card gets the AMD profile). The replay builds
+   Cherimoya's own creation path made on the tester's machine, with all its state and the SPIR-V
+   Cherimoya emitted for that device's profile (an AMD card gets the AMD profile). The replay builds
    exactly those pipelines for any chip. It needs one run of the game with the layer, on Linux:
 
    ```sh
@@ -65,21 +65,21 @@ requested subgroup size all change the ISA. The inputs differ in how much of tha
 
    Fossilize also builds on Windows, but this workflow was only tried on Linux.
 2. **A pipeline cache record** (`record`, `cache`) needs no new run. `shader-sweep` translates
-   the record with Lichii's own code, as `PipelineCache::CreateGraphicsPipeline` does, for the
+   the record with Cherimoya's own code, as `PipelineCache::CreateGraphicsPipeline` does, for the
    RADV device's profile: `radv_pipe --profile` reads the fake device's features and limits into
    the `Shader::Profile` and `HostTranslateInfo` fields `PipelineCache`'s constructor would set
    (SPIR-V 1.6, float controls, demote to helper, subgroup and quad operations, descriptor limits),
    and `shader-sweep --device-profile` translates with them (`device-profile.json` in the
    output). The six chips report the same profile, so one translation serves them all. Shader
    settings stay at their defaults and cooperative matrices off. `radv_pipe` then rebuilds the
-   rest of the state: Lichii's dynamic state set, its robustness
+   rest of the state: Cherimoya's dynamic state set, its robustness
    (`robustBufferAccess` on, `robustness2` access off), and its subgroup rule (32 lanes for
    stages with warp operations, where RADV can size the stage). Colour formats aren't in the
    SPIR-V: they default to `R16G16B16A16_SFLOAT`, so pass the real ones with `--color` (the frame
    dump's manifest has them) when colour export matters. Compute pipelines need no such state.
 3. **SPIR-V modules** (`spirv`), for example from a frame dump, get the same rebuilt state.
 
-Running Lichii's real `GraphicsPipeline::MakePipeline` against the fake device would need its
+Running Cherimoya's real `GraphicsPipeline::MakePipeline` against the fake device would need its
 scheduler, render pass, buffer and texture caches and a full `Vulkan::Device` whose queue never
 runs anything. Fossilize already records the output of that path without changing it, so the
 tool records with Fossilize where it can and rebuilds the state from the record where it can't.
@@ -124,7 +124,7 @@ python3 -I $RO check *.spv -o out
 
 The default is all six chips. `--variant NAME:VAR=VALUE,...` adds a compile with extra driver
 variables, for example `RADV_PERFTEST=pswave32,cswave32`, `RADV_DEBUG=nodcc` or `ACO_DEBUG=novn`,
-to A/B a suspected compiler path. Program hashes are the unique hashes Lichii logs and
+to A/B a suspected compiler path. Program hashes are the unique hashes Cherimoya logs and
 `EDEN_NX2_REJECT_HASH` takes. The cache listing has none, so `cache` translates every record to
 find them.
 
@@ -144,7 +144,7 @@ them when you're done.
 
 ## Checks
 
-`spirv-val --target-env vulkan1.3 --uniform-buffer-standard-layout` (a feature Lichii's device
+`spirv-val --target-env vulkan1.3 --uniform-buffer-standard-layout` (a feature Cherimoya's device
 requires) runs on every module. Then each module gets these checks,
 reported with its hash. They are static and conservative: a finding marks something whose result
 the Vulkan spec leaves to the driver, not a proven bug. Compare its ISA and its frame dump before

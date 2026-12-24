@@ -21,7 +21,7 @@ public:
     ~RyujinxDialog();
 
 private slots:
-    void fromLichii();
+    void fromCherimoya();
     void fromRyujinx();
 
 private:

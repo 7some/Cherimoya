@@ -23,9 +23,9 @@ Cheats can be enabled or disabled per game via right-click → **Game settings �
 
 To back up or import a game's save data on desktop:
 
-- **Back up:** Right-click the game in the library, choose **Open folder → Save data**, and copy its contents to a safe location outside the Lichii data directory.
+- **Back up:** Right-click the game in the library, choose **Open folder → Save data**, and copy its contents to a safe location outside the Cherimoya data directory.
 - **Import:**
-  1. Start the game once so Lichii creates its save directory, then stop the game.
+  1. Start the game once so Cherimoya creates its save directory, then stop the game.
   2. Right-click the game in the library and choose **Open folder → Save data**.
   3. Copy your save file(s) into that directory (some games use a single file, others use multiple files or subfolders).
   4. Close the file manager and launch the game to verify the save loads.

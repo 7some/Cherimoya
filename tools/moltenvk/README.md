@@ -1,6 +1,6 @@
 # The bundled MoltenVK dylib
 
-`cpmfile.json` pins the MoltenVK dylib that Lichii links on macOS
+`cpmfile.json` pins the MoltenVK dylib that Cherimoya links on macOS
 (`LICHII_USE_BUNDLED_MOLTENVK`, on by default). That dylib contains SPIRV-Cross, the SPIR-V to MSL
 translator, so a SPIRV-Cross change reaches us only through a MoltenVK build that pins it.
 
@@ -42,11 +42,11 @@ first two fix how MoltenVK's pipeline cache handles a shader whose MSL Metal doe
   nothing that did not compile.
 
 Without them, one shader Metal rejects poisons the driver pipeline cache file: every later load of
-the file fails, Lichii deletes it (`Driver rejected the Vulkan pipeline cache file`), and the
+the file fails, Cherimoya deletes it (`Driver rejected the Vulkan pipeline cache file`), and the
 pipelines it held are built again. Ocarina of Time does this on an Apple M6 when the shader precache
 is on: two compute programs it builds exceed Metal's bracket nesting limit of 256.
 
-`0003` to `0007` expose `VK_KHR_cooperative_matrix`, which Lichii uses for the guest's HMMA (its
+`0003` to `0007` expose `VK_KHR_cooperative_matrix`, which Cherimoya uses for the guest's HMMA (its
 tensor operations) on Apple GPUs:
 
 - `0003` and `0004` are an earlier revision of KhronosGroup/MoltenVK#2753 (Zain Sharief, open
@@ -70,7 +70,7 @@ Drop `0003`, `0004` and `0007` once a MoltenVK release with #2753 (and an equiva
 pinned.
 
 `0006` changes MoltenVK's serialized pipeline cache. A dylib without it aborts while reading a cache
-the patched one wrote, instead of rejecting it. Lichii keeps no Vulkan driver pipeline cache on
+the patched one wrote, instead of rejecting it. Cherimoya keeps no Vulkan driver pipeline cache on
 MoltenVK (#2785: `Device::DriverCachesPipelines()`), so no such file is written or read and a pin with
 or without these patches needs no `VideoCommon::VulkanPipelineCacheVersion` bump. If that changes,
 the commit that pins a dylib with or without them has to move the cache to a new file version
@@ -128,7 +128,7 @@ A pin is a release tag (`version`), an asset in it (`artifact`) and the asset's 
     "artifact": "MoltenVK-macOS-95fe5ad4-r<recipe>.tar",
     "bundled": true,
     "hash": "<SHA512 of the tar>",
-    "repo": "zortos293/Lichii",
+    "repo": "7some/Cherimoya",
     "version": "moltenvk-1.4.1-ryujinx-spirvcross-95fe5ad4-r<recipe>"
 }
 ```
@@ -182,14 +182,14 @@ a Git repository the hash is empty, and it uses its version number instead. It r
 whose UUID differs as an empty cache, without an error.
 
 Its `CMakeLists.txt` runs `git rev-parse --short HEAD` in CMake's working directory, which is wherever
-`build-dylib.sh` was started. From a Lichii checkout, as in the workflow, that is the Lichii commit:
+`build-dylib.sh` was started. From a Cherimoya checkout, as in the workflow, that is the Cherimoya commit:
 7 characters in the workflow's shallow checkout, and possibly more in a full clone, which gives
 another UUID for the same commit. So every build from a different commit gets a new UUID. On the
 first boot with it:
 
-- `vkCreatePipelineCache` succeeds with an empty cache, and Lichii counts the cache as restored
+- `vkCreatePipelineCache` succeeds with an empty cache, and Cherimoya counts the cache as restored
   (`Loaded Vulkan driver pipeline cache`).
-- With the shader precache off (the default), the pipelines are built again as Lichii's own shader
+- With the shader precache off (the default), the pipelines are built again as Cherimoya's own shader
   cache and the game ask for them, and the driver cache is saved with them from then on.
 - With the shader precache on, its "done" marker does not include MoltenVK's UUID. So if the marker
   still matches, that is, nothing else it records has changed, the precache reports

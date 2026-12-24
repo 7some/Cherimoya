@@ -346,7 +346,7 @@ func readManifest(body io.Reader, size uint64) (map[string]any, error) {
 		return nil, rejection("bundle.json is not valid JSON")
 	}
 	if manifest["format"] != bundleFormat {
-		return nil, rejection("bundle.json is not from Lichii")
+		return nil, rejection("bundle.json is not from Cherimoya")
 	}
 	delete(manifest, "parts")
 	cleaned, _ := cleanJSON(manifest, 0).(map[string]any)
@@ -427,13 +427,13 @@ var breakages = []struct {
 	{"gpu_stopped", "The GPU stopped making progress", regexp.MustCompile(`^GPU unresponsive: `)},
 	{"out_of_memory", "Graphics driver ran out of memory", regexp.MustCompile(`^The GPU driver ran out of host memory|^No memory for a \d+ byte staging buffer`)},
 	{"game_error", "The game stopped itself with error ", regexp.MustCompile(`^Emulated program broke execution! reason=(0x[0-9a-fA-F]+)`)},
-	{"unreachable", "Lichii gave up in ", regexp.MustCompile(`^(?:.*[/\\])?([^/\\:]+): unreachable`)},
+	{"unreachable", "Cherimoya gave up in ", regexp.MustCompile(`^(?:.*[/\\])?([^/\\:]+): unreachable`)},
 }
 
 var (
 	logPattern  = regexp.MustCompile(`^\[ *(\d+\.\d+)\] (\S+) <(\w+)> [^:]*:\d+:.*?: (.*)$`)
 	bootPattern = regexp.MustCompile(`^Booting game: ([0-9A-F]{16})`)
-	namePattern = regexp.MustCompile(`^Release: (Nightly · [0-9]{1,2} [A-Z][a-z]{2} [0-9]{4} · [0-9]{2}:[0-9]{2} UTC|Lichii [0-9.]{6,12}|Test build [0-9]{1,9}) \| (\S+)(?: \| ([0-9a-f]{10,40})\b)?`)
+	namePattern = regexp.MustCompile(`^Release: (Nightly · [0-9]{1,2} [A-Z][a-z]{2} [0-9]{4} · [0-9]{2}:[0-9]{2} UTC|Cherimoya [0-9.]{6,12}|Test build [0-9]{1,9}) \| (\S+)(?: \| ([0-9a-f]{10,40})\b)?`)
 	// The crash handler names the thread and then lists the stack as module+offset.
 	threadPattern = regexp.MustCompile(` on thread \d+ "([^"]*)"`)
 	framePattern  = regexp.MustCompile(`(\S+)\+(0x[0-9a-fA-F]+)`)

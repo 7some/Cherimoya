@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QEvent>
@@ -82,7 +82,7 @@ QString Joined(QStringList parts, const QString& separator) {
 
 AutomaticReportsQuestion::AutomaticReportsQuestion(QWidget* window)
     : QDialog(window, Qt::Dialog | Qt::FramelessWindowHint) {
-    setWindowTitle(tr("Help fix Lichii automatically?"));
+    setWindowTitle(tr("Help fix Cherimoya automatically?"));
     setWindowModality(Qt::WindowModal);
     setAttribute(Qt::WA_StyledBackground, false);
     const qreal scale =
@@ -112,12 +112,12 @@ AutomaticReportsQuestion::AutomaticReportsQuestion(QWidget* window)
     left->setSpacing(0);
     left->addWidget(new Tag(tr("Highly recommended"), scale), 0, Qt::AlignLeft);
     left->addSpacing(px(16));
-    left->addWidget(MakeText(tr("Help fix Lichii automatically?"), Spotlight::DisplayFont(px(40)),
+    left->addWidget(MakeText(tr("Help fix Cherimoya automatically?"), Spotlight::DisplayFont(px(40)),
                              Color::Text()));
     left->addSpacing(px(16));
     left->addWidget(MakeText(
-        tr("Lichii is still improving fast, and every game breaks in its own way. When something "
-           "goes wrong, such as a game that crashes or won’t start, Lichii can send us a small "
+        tr("Cherimoya is still improving fast, and every game breaks in its own way. When something "
+           "goes wrong, such as a game that crashes or won’t start, Cherimoya can send us a small "
            "anonymized report. Reports show us what to fix first and help our tools start on a fix "
            "sooner."),
         Spotlight::Font(px(15), 400), Color::TextSoft()));
@@ -153,9 +153,9 @@ AutomaticReportsQuestion::AutomaticReportsQuestion(QWidget* window)
     list->setSpacing(px(12));
     list->addWidget(MakeText(tr("What’s sent"), Spotlight::DisplayFont(px(18)), Color::Text()));
     for (const auto& [icon, text] : std::initializer_list<std::pair<QStringView, QString>>{
-             {u"warning-circle", tr("What went wrong and where in Lichii’s code")},
+             {u"warning-circle", tr("What went wrong and where in Cherimoya’s code")},
              {u"game-controller", tr("The game and version")},
-             {u"sliders-horizontal", tr("The Lichii settings that affect games")},
+             {u"sliders-horizontal", tr("The Cherimoya settings that affect games")},
              {u"graphics-card",
               tr("Your processor, memory size, graphics card, driver and system type")}}) {
         auto* const row = new QHBoxLayout;
@@ -223,7 +223,7 @@ void AutomaticReportsQuestion::paintEvent(QPaintEvent*) {
     painter.setFont(Spotlight::DisplayFont(18));
     painter.setPen(Color::Text());
     painter.drawText(QRect{24 + side + 10, 18, 200, side}, Qt::AlignVCenter | Qt::AlignLeft,
-                     QStringLiteral("Lichii"));
+                     QStringLiteral("Cherimoya"));
 }
 
 AutomaticReportView::AutomaticReportView(const nlohmann::json& report, const QString& title,
@@ -279,7 +279,7 @@ AutomaticReportView::AutomaticReportView(const nlohmann::json& report, const QSt
         where = Joined({where, QStringLiteral("%1+%2").arg(Text(top, "module"), Text(top, "offset"))},
                        QStringLiteral(", "));
         if (frames.size() > 1) {
-            where = tr("%1 and %n more", "%1 is a place in Lichii's code",
+            where = tr("%1 and %n more", "%1 is a place in Cherimoya's code",
                        static_cast<int>(frames.size() - 1))
                         .arg(where);
         }
@@ -291,7 +291,7 @@ AutomaticReportView::AutomaticReportView(const nlohmann::json& report, const QSt
             Joined({title.isEmpty() ? Text(game, "program_id") : title, Text(game, "version")},
                    QStringLiteral(" ")));
     }
-    add(QStringLiteral("Lichii"),
+    add(QStringLiteral("Cherimoya"),
         tr("%1, changed settings: %2", "%1 is a build, %2 a number")
             .arg(Text(part("build"), "tag"))
             .arg(part("settings").size()));

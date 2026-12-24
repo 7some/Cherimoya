@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -10,7 +10,7 @@ class SettingsPage;
 }
 
 /// What a bug report holds, who sees it and how to get it deleted. The text, with the contact, is
-/// docs/nx2/bug-report-privacy.md, built into Lichii.
+/// docs/nx2/bug-report-privacy.md, built into Cherimoya.
 class BugReportPrivacyDialog final : public Spotlight::Dialog {
     Q_OBJECT
 

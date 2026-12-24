@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <array>
@@ -201,7 +201,7 @@ LibraryHeader::LibraryHeader(QAction* grid, QAction* list, QMenu* artwork_size, 
             [this, menu] { menu->setProperty("spotlightSubtitle", sort->text()); });
     menu->setMinimumWidth(260);
     menu->AddHeading(tr("Sort by"), Menu::Heading::Label);
-    using enum Lichii::LibrarySort;
+    using enum Cherimoya::LibrarySort;
     const std::array options{
         std::tuple{Recent, tr("Recently played"), tr("Recently played")},
         std::tuple{Name, tr("Name"), tr("Name (A–Z)")},

@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Prints the recipe id: 8 hex digits that change whenever build-dylib.sh or patches/ change at HEAD,

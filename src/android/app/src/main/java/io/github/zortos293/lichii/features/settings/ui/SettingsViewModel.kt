@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.settings.model.view.SettingsItem
 import io.github.zortos293.lichii.model.Game
 import io.github.zortos293.lichii.utils.InputHandler
@@ -87,7 +87,7 @@ class SettingsViewModel : ViewModel() {
     fun setSliderTextValue(value: Float, units: String) {
         _sliderProgress.value = value.toInt()
         _sliderTextValue.value = String.format(
-            LichiiApplication.appContext.getString(R.string.value_with_units),
+            CherimoyaApplication.appContext.getString(R.string.value_with_units),
             value.toInt().toString(),
             units
         )

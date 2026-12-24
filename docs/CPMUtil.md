@@ -255,7 +255,7 @@ CPMUtil will create three lists of dependencies where `AddPackage` or similar wa
   - If the package was included as a system package, `(system)` is appended thereafter
   - Packages whose versions can't be deduced will be left as `unknown`.
 
-For an example of how this is implemented in Lichii, see:
+For an example of how this is implemented in Cherimoya, see:
 
 - [`dep_hashes.h.in`](../src/dep_hashes.h.in)
 - [`GenerateDepHashes.cmake`](../CMakeModules/GenerateDepHashes.cmake)

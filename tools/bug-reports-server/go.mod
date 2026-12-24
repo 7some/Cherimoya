@@ -1,4 +1,4 @@
-module github.com/zortos293/lichii/tools/bug-reports-server
+module github.com/7some/Cherimoya/tools/bug-reports-server
 
 go 1.26.0
 

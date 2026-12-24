@@ -179,7 +179,7 @@ android {
         }
     }
 
-    val appName = "Lichii"
+    val appName = "Cherimoya"
     flavorDimensions.add("version")
     productFlavors {
         create("mainline") {

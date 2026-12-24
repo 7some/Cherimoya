@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -9,7 +9,7 @@ namespace Spotlight {
 
 void PreparePopupWindow(QWidget* widget);
 
-/// Switches the application to the Spotlight style for the Lichii theme, or back to the platform
+/// Switches the application to the Spotlight style for the Cherimoya theme, or back to the platform
 /// style. The Spotlight style is Fusion on every platform, so the style sheet draws the same
 /// rounded widgets on Windows, Linux and macOS, with transparent popup windows (tooltips, combo
 /// box lists, completers) so their rounded corners have no square backing, focus rings only after

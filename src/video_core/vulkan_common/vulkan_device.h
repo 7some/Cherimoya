@@ -241,7 +241,7 @@ enum class FormatType { Linear, Optimal, Buffer };
 /// Subgroup size of the guest emulated hardware (Nvidia has 32 threads per subgroup).
 const u32 GuestWarpSize = 32;
 
-/// The most push descriptors Lichii puts in one set on MoltenVK.
+/// The most push descriptors Cherimoya puts in one set on MoltenVK.
 ///
 /// MoltenVK reports maxPushDescriptors as maxPerStageResources (287 on Apple GPUs: 31 buffers and
 /// 256 textures), but it binds a push descriptor set one Metal slot per descriptor, and a stage has
@@ -257,7 +257,7 @@ const u32 GuestWarpSize = 32;
 /// Ryujinx's MoltenVK fork reported the same 16 (a MoltenVK patch, lost in later versions).
 constexpr u32 MoltenVKMaxPushDescriptors = 16;
 
-/// The maxPushDescriptors Lichii uses for a driver that reports `reported`.
+/// The maxPushDescriptors Cherimoya uses for a driver that reports `reported`.
 [[nodiscard]] constexpr u32 UsableMaxPushDescriptors(VkDriverId driver_id, u32 reported) noexcept {
     if (driver_id == VK_DRIVER_ID_MOLTENVK && reported > MoltenVKMaxPushDescriptors) {
         return MoltenVKMaxPushDescriptors;

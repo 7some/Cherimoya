@@ -360,7 +360,7 @@ private:
 };
 
 httplib::Headers BaseHeaders(std::string_view client_id) {
-    return {{"User-Agent", "Lichii"}, {"X-Nextendo-Client-Id", std::string{client_id}}};
+    return {{"User-Agent", "Cherimoya"}, {"X-Nextendo-Client-Id", std::string{client_id}}};
 }
 
 httplib::Headers BearerHeaders(std::string_view client_id, const std::string& token) {
@@ -424,7 +424,7 @@ enum class GameTokenReply {
     Ok,
     // Unreachable, rate limited or an unreadable answer: worth retrying later.
     Failed,
-    // HTTP 401: the access token expired or the player removed Lichii's access.
+    // HTTP 401: the access token expired or the player removed Cherimoya's access.
     Unauthorized,
     // HTTP 403: the sign-in didn't grant game.matchmaking.
     MissingScope,
@@ -563,7 +563,7 @@ bool WritePrivateFile(const std::filesystem::path& path, const std::string& text
 }
 
 // The session stays in memory when the write fails, so a rotated refresh token isn't lost until
-// Lichii exits.
+// Cherimoya exits.
 bool WriteAccountLocked(const Common::UUID& profile, const Account& account) {
     StoredAccount& stored = accounts[profile];
     stored.account = account;
@@ -721,7 +721,7 @@ std::optional<Session> AccessSession(std::string_view client_id, const Common::U
     return session;
 }
 
-// nextendo.network refused scope, so Lichii stops asking for it until the player signs in again.
+// nextendo.network refused scope, so Cherimoya stops asking for it until the player signs in again.
 void DropScope(const Common::UUID& profile, u64 generation, std::string_view scope) {
     std::scoped_lock lock{account_mutex};
     auto account = LoadAccountLocked(profile);
@@ -1239,7 +1239,7 @@ SignInResult SignIn(std::string_view client_id, const Common::UUID& profile,
             }
             response.set_content(parsed.error.empty()
                                      ? "Signed in to Nextendo. You can close this tab and go back "
-                                       "to Lichii."
+                                       "to Cherimoya."
                                      : "Nextendo sign-in failed: " + parsed.error,
                                  "text/plain; charset=utf-8");
             if (!callback) {
@@ -1257,7 +1257,7 @@ SignInResult SignIn(std::string_view client_id, const Common::UUID& profile,
         server = make_server();
         port = server->bind_to_any_port("127.0.0.1");
         if (port <= 0) {
-            out.error = "Lichii could not listen for the sign-in reply on 127.0.0.1.";
+            out.error = "Cherimoya could not listen for the sign-in reply on 127.0.0.1.";
             return out;
         }
         LOG_INFO(Common, "127.0.0.1:{} is taken; the Nextendo sign-in listens on port {}",
@@ -1283,7 +1283,7 @@ SignInResult SignIn(std::string_view client_id, const Common::UUID& profile,
         return out;
     }
     if (!scope) {
-        out.error = "nextendo.network doesn't let Lichii sign in: the app may not use the scopes "
+        out.error = "nextendo.network doesn't let Cherimoya sign in: the app may not use the scopes "
                     "online play needs.";
         return out;
     }
@@ -1294,7 +1294,7 @@ SignInResult SignIn(std::string_view client_id, const Common::UUID& profile,
         const auto pkce = MakePkce();
         auto next_state = RandomToken();
         if (!pkce || !next_state) {
-            out.error = "Lichii could not generate a random sign-in key.";
+            out.error = "Cherimoya could not generate a random sign-in key.";
             return out;
         }
         std::string url;

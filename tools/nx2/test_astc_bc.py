@@ -47,7 +47,7 @@ def main():
             git("show", f"{reference}:src/video_core/surface.h").decode())
     })
     if not footprints:
-        raise RuntimeError("No Lichii ASTC footprints found")
+        raise RuntimeError("No Cherimoya ASTC footprints found")
     if args.quick:
         footprints = [(4, 4), (8, 5), (12, 12)]
 

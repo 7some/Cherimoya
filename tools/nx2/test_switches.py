@@ -177,7 +177,7 @@ int main(int argc, char** argv) {
     def test_untrusted_sidecars_cannot_set_host_environment(self):
         outer = self.root / "app"
         outer.mkdir()
-        image = outer / "Lichii.AppImage"
+        image = outer / "Cherimoya.AppImage"
         image.touch()
         forbidden = ("LD_PRELOAD", "LD_LIBRARY_PATH", "LIBVULKAN_PATH", "QT_PLUGIN_PATH",
                      "PATH", "HOME", "XDG_CONFIG_HOME", "EDEN_APPDATA_ROAMING",
@@ -237,7 +237,7 @@ int main(int argc, char** argv) {
         (self.bin / "nx2_switches.txt").write_text("EDEN_NX2_PRELOAD_ALL_PIPELINES=1\n")
         outer = self.root / "app"
         outer.mkdir()
-        image = outer / "Lichii.AppImage"
+        image = outer / "Cherimoya.AppImage"
         image.touch()
         self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE=str(image)), "1")
         self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE=str(outer / "missing.AppImage")), "1")
@@ -246,7 +246,7 @@ int main(int argc, char** argv) {
         link = self.root / "link.AppImage"
         link.symlink_to(image)
         self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE=str(link)), "2")
-        self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE="app/Lichii.AppImage"), "1")
+        self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE="app/Cherimoya.AppImage"), "1")
         (self.config / "nx2_switches.txt").write_text("EDEN_NX2_PRELOAD_ALL_PIPELINES=3\n")
         self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE=str(image)), "3")
         self.assertEqual(self.run_probe(self.bin / "lichii", APPIMAGE=str(image), EDEN_NX2_PRELOAD_ALL_PIPELINES="4"), "4")

@@ -102,7 +102,7 @@ void Fail(size_t address_space, const void* engine, std::string_view bank, u32 m
         return;
     }
     std::ofstream out{state.path};
-    out << "Lichii MME startup capture v1 (game data; share privately)\n";
+    out << "Cherimoya MME startup capture v1 (game data; share privately)\n";
     out << fmt::format("first compute failure: as={} engine={} bank={} method={:#x} slot={:#x}"
                        " start={:#x} pc={:#x} consumed={} fifo_words={} error={}\n",
                        address_space, engine_id, bank, method, slot, start, result.pc,

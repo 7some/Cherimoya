@@ -26,7 +26,7 @@ import androidx.navigation.findNavController
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.transition.MaterialFadeThrough
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
 import io.github.zortos293.lichii.adapters.SetupAdapter
@@ -347,7 +347,7 @@ class SetupFragment : Fragment() {
         }
 
     private fun finishSetup() {
-        PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+        PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
             .edit()
             .putBoolean(Settings.PREF_FIRST_APP_LAUNCH, false)
             .apply()

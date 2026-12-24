@@ -22,7 +22,7 @@ authorization to use a third party's services.
 ## Id tokens
 
 With the redirect and loopback only both on, nn::account answers `LoadIdTokenCache` with a
-token Lichii makes for the profile the game asked about. Its `sub` is the profile's id (32 hex
+token Cherimoya makes for the profile the game asked about. Its `sub` is the profile's id (32 hex
 digits), it carries the title version (`tv`), and it has no Nextendo account or nx2 token
 (`nnex`). It's signed with a key made for the session, not a Nintendo or Nextendo signing key.
 It is a test identity, not proof of an account or entitlement. Only accept it in an isolated test
@@ -41,6 +41,6 @@ not override those independent checks.
 The `[Host redirect]` mod-folder prefix scopes an existing development mod to sessions with
 Host redirect enabled. Ordinary IPS or IPSwitch mods use `load/<title id>/<mod>/exefs/`; for
 example, a development mod can be named `[Host redirect] Local server`. The log warns for each
-such mod it applies. Lichii does not bundle these redirect-only mods. Use only modifications you
+such mod it applies. Cherimoya does not bundle these redirect-only mods. Use only modifications you
 have permission to make and share; this guide does not provide patches for third-party access
 controls.

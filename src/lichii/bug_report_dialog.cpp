@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QClipboard>
@@ -215,7 +215,7 @@ BugReportDialog::BugReportDialog(Options options_, QWidget* area_, QWidget* pare
 
 QString BugReportDialog::About(Pictures pictures) const {
     QString contents = tr("logs with folder and mod names, the names of your mods’ files, your "
-                          "settings, your PC’s hardware, and what Lichii was doing, with recent "
+                          "settings, your PC’s hardware, and what Cherimoya was doing, with recent "
                           "crashes");
     if (pictures == Pictures::Yes) {
         contents =
@@ -224,11 +224,11 @@ QString BugReportDialog::About(Pictures pictures) const {
         contents = tr("the game’s images and shaders if it still shows a frame, %1").arg(contents);
     }
     return options.can_send
-               ? tr("This sends a ZIP with %1. It isn’t anonymous. Only Lichii maintainers can "
+               ? tr("This sends a ZIP with %1. It isn’t anonymous. Only Cherimoya maintainers can "
                     "open it.")
                      .arg(contents)
                : tr("This saves a ZIP on this PC with %1. It isn’t anonymous, so send it only to "
-                    "the Lichii maintainers.")
+                    "the Cherimoya maintainers.")
                      .arg(contents);
 }
 
@@ -558,7 +558,7 @@ void BugReportCard::ShowPreparing() {
 void BugReportCard::ShowSending(const QString& id, u64 sent, u64 bytes, bool open) {
     if (kind != Kind::Sending || open) {
         Present(Kind::Sending, tr("Sending"),
-                tr("You can keep playing. If you close Lichii, it continues next time."), id);
+                tr("You can keep playing. If you close Cherimoya, it continues next time."), id);
         Fit();
     }
     amount->setText(tr("%1 of %2 MiB").arg(MiB(sent), MiB(bytes)));
@@ -574,8 +574,8 @@ void BugReportCard::ShowWaiting(const QString& id, bool offline) {
     }
     waiting_offline = offline;
     Present(Kind::Waiting, tr("Saved for later"),
-            offline ? tr("No connection right now. Lichii sends it when you’re back online.")
-                    : tr("The server can’t take it right now. Lichii tries again by itself."),
+            offline ? tr("No connection right now. Cherimoya sends it when you’re back online.")
+                    : tr("The server can’t take it right now. Cherimoya tries again by itself."),
             id);
     Fit();
 }
@@ -608,9 +608,9 @@ void BugReportCard::ShowFailed(const QString& body, bool can_retry) {
 
 void BugReportCard::ShowReporting(const QString& what_happened, int seconds) {
     Present(Kind::Reporting, what_happened,
-            seconds == 0   ? tr("Lichii is sending a small anonymized report.")
-            : seconds == 1 ? tr("Lichii sends a small anonymized report in 1 second.")
-                           : tr("Lichii sends a small anonymized report in %1 seconds.")
+            seconds == 0   ? tr("Cherimoya is sending a small anonymized report.")
+            : seconds == 1 ? tr("Cherimoya sends a small anonymized report in 1 second.")
+                           : tr("Cherimoya sends a small anonymized report in %1 seconds.")
                                  .arg(seconds),
             {});
     Fit();

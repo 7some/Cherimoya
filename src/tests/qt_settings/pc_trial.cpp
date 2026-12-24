@@ -136,7 +136,7 @@ int main(int argc, char* argv[]) {
         values.gpu_accuracy.GetValue() != Settings::GpuAccuracy::Low ||
         values.nvdec_emulation.GetValue() != Settings::NvdecEmulation::Gpu ||
         !values.async_presentation.GetValue() || !values.use_asynchronous_shaders.GetValue() ||
-        values.device_name.GetValue() != "Lichii" || values.eden_username.GetValue() != "Lichii") {
+        values.device_name.GetValue() != "Cherimoya" || values.eden_username.GetValue() != "Cherimoya") {
         return 6;
     }
     UISettings::values.recent_files.prepend(QStringLiteral("/game/title.nup"));

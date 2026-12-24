@@ -16,7 +16,7 @@
 
 namespace VideoCore {
 
-/// The current game's shaders that Lichii could not translate, for bug reports: which and why,
+/// The current game's shaders that Cherimoya could not translate, for bug reports: which and why,
 /// never their code.
 class Nx2RefusedShaders {
 public:

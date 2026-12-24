@@ -19,7 +19,7 @@ const (
 	bars          = 24
 	shownBuilds   = 12
 	minExpected   = 3
-	repositoryURL = "https://github.com/zortos293/lichii"
+	repositoryURL = "https://github.com/7some/Cherimoya"
 )
 
 // fact is what one report adds to the counts. Its tag is the build the problem happened in, or empty when that is unknown.
@@ -165,7 +165,7 @@ type problemItem struct {
 	FixedIn    string `json:"fixed_in"`
 	ReopenedIn string `json:"reopened_in"`
 	Issue      string `json:"issue"`
-	// Players is what Lichii gets for a report in this problem.
+	// Players is what Cherimoya gets for a report in this problem.
 	Players  outcome `json:"players"`
 	AnswerAt *string `json:"answer_at"`
 

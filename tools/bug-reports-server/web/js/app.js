@@ -40,8 +40,8 @@ function drawTopbar(page) {
     if (open) search.focus();
   } } }, "tools-button");
   topbar.replaceChildren(
-    h("a", { class: "brand", href: "/" }, h("img", { src: "/lichii.png", alt: phone.matches ? "Lichii" : "" }), " ",
-      phone.matches ? h("span", { class: "display" }, "Bug reports") : [h("span", { class: "display" }, "Lichii"), " ", h("span", { class: "rule" }), h("span", { class: "product" }, "Bug reports")]),
+    h("a", { class: "brand", href: "/" }, h("img", { src: "/lichii.png", alt: phone.matches ? "Cherimoya" : "" }), " ",
+      phone.matches ? h("span", { class: "display" }, "Bug reports") : [h("span", { class: "display" }, "Cherimoya"), " ", h("span", { class: "rule" }), h("span", { class: "product" }, "Bug reports")]),
     ...(phone.matches ? [h("span", { class: "grow" }), badge() || "", tools, form, nav] : [nav, h("span", { class: "grow" }), badge() || "", form,
       me ? h("span", { class: "avatar", role: "img", "aria-label": `Signed in as ${clean(me)}`, title: clean(me) }, [...clean(me)][0].toUpperCase()) : ""]));
   document.body.dataset.page = page;
@@ -89,7 +89,7 @@ async function load({ quiet, moved, scroll } = {}) {
   if (!(quiet && (data === shown || busy()))) {
     const key = document.activeElement?.dataset?.key;
     shown = data;
-    document.title = `${view.title} · Lichii bug reports`;
+    document.title = `${view.title} · Cherimoya bug reports`;
     drawTopbar(view.page ?? "list");
     main.replaceChildren(...view.nodes.flat(Infinity).filter(Boolean));
     if (moved) main.focus({ preventScroll: true });

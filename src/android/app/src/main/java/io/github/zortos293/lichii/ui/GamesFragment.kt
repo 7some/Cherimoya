@@ -33,7 +33,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import io.github.zortos293.lichii.HomeNavigationDirections
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.adapters.GameAdapter
 import io.github.zortos293.lichii.databinding.FragmentGamesBinding
 import io.github.zortos293.lichii.features.settings.ui.useSettingsMotion
@@ -75,7 +75,7 @@ class GamesFragment : Fragment() {
     private lateinit var gameAdapter: GameAdapter
 
     private val preferences =
-        PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+        PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
 
     private lateinit var mainActivity: MainActivity
     private val getGamesDirectory =

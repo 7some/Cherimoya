@@ -14,7 +14,7 @@ namespace {
 constexpr int GAP = 4;
 constexpr int ICON_SIZE = 16;
 
-/// The icon Lichii's menus give their Configure entries, grey and white when hovered.
+/// The icon Cherimoya's menus give their Configure entries, grey and white when hovered.
 QIcon ConfigureIcon() {
     QIcon icon;
     icon.addFile(QStringLiteral(":/lichii/icons/menu_sliders.png"));

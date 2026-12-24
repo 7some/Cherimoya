@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -394,7 +394,7 @@ private slots:
 
         Spotlight::LoadFonts();
 
-        const QString sample = QStringLiteral("Lichii \u4e2d\u6587");
+        const QString sample = QStringLiteral("Cherimoya \u4e2d\u6587");
         const auto verify_fallback = [&](const QFont& font, const QString& expected_latin) {
             QTextLayout layout(sample, font);
             layout.beginLayout();

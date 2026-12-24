@@ -1,6 +1,6 @@
-# Lichii report upload API, version 1
+# Cherimoya report upload API, version 1
 
-What the Lichii app and this server agree on. The server implements all of it.
+What the Cherimoya app and this server agree on. The server implements all of it.
 
 ## In short
 
@@ -16,7 +16,7 @@ Why these numbers: Cloudflare Free and Pro refuse a request body over 100 MB, so
 
 - **Base URL:** one build-time value, `https://lichii-bugs.zortos.me`. Empty means uploading is off and Ctrl+F12 saves to disk as today. Release builds accept `https` only. Plain `http` is for tests against 127.0.0.1.
 - **TLS:** normal certificate checks. Do not follow redirects.
-- **Headers on every call:** `User-Agent: Lichii/<build tag>` and `Accept: application/json`.
+- **Headers on every call:** `User-Agent: Cherimoya/<build tag>` and `Accept: application/json`.
 - **Unknown response fields:** ignore them.
 - **Times:** UTC, RFC 3339. **Sizes:** bytes. **Hashes:** SHA-256, lower-case hex.
 

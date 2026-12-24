@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -97,10 +97,10 @@ std::string RedactHomeFolders(const std::string& text) {
     return out;
 }
 
-/// Whether the player chose this name. New configurations start with "Lichii", older ones with the
+/// Whether the player chose this name. New configurations start with "Cherimoya", older ones with the
 /// setting's default.
 bool IsChosenName(std::string_view name) {
-    return !name.empty() && name != "Lichii" && name != "Eden";
+    return !name.empty() && name != "Cherimoya" && name != "Eden";
 }
 
 void RedactChosenNames(std::string& text) {
@@ -384,7 +384,7 @@ std::string CrashRecord(std::string_view log) {
     size_t crash_lines = 0;
     for (std::string_view rest = log; !rest.empty();) {
         const std::string_view line = NextLine(rest);
-        if (version.empty() && line.find("Lichii Version:") != std::string_view::npos) {
+        if (version.empty() && line.find("Cherimoya Version:") != std::string_view::npos) {
             version = line;
         } else if (line.find("Booting game:") != std::string_view::npos) {
             boot = line;

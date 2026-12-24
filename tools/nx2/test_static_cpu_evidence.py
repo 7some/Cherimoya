@@ -36,7 +36,7 @@ class StaticEvidenceTest(unittest.TestCase):
         pid = row["program_id"]
         log = f"private-{row['run_id']}\n"
         if qt:
-            log += "Lichii Version: Lichii Development Build | nx2-abcde12345-nx2\n"
+            log += "Cherimoya Version: Cherimoya Development Build | nx2-abcde12345-nx2\n"
             log += f"Booting game: {pid} | private-title | 1.0\n"
         for event in events:
             log += PREFIX + json.dumps({"program_id": pid, **event}) + "\n"
@@ -129,7 +129,7 @@ class StaticEvidenceTest(unittest.TestCase):
         self.rows = self.title(PID)
         self.write(self.rows[0], PREP)
         self.gap("StaticCPU in baseline")
-        self.write(self.rows[0], extra="Lichii Version: Lichii dev | nx2-7654321", qt=False)
+        self.write(self.rows[0], extra="Cherimoya Version: Cherimoya dev | nx2-7654321", qt=False)
         self.gap("wrong build")
 
     def test_cli_compilation_can_precede_core_load_message(self):
@@ -145,10 +145,10 @@ class StaticEvidenceTest(unittest.TestCase):
         for label in ["20260101-abcde12345-20260101", "test-deadbeef-nightly-abcde12345",
                       "20260101-build-12345678"]:
             with self.subTest(label=label):
-                self.write(self.rows[0], qt=False, extra=f"Lichii Version: Lichii Development Build | {label}")
+                self.write(self.rows[0], qt=False, extra=f"Cherimoya Version: Cherimoya Development Build | {label}")
                 self.assertEqual(self.report()["passing_games"], 1)
         self.write(self.rows[0], qt=False,
-                   extra="Lichii Version: Lichii Development Build | abcde12345-2026010100-abcde12345")
+                   extra="Cherimoya Version: Cherimoya Development Build | abcde12345-2026010100-abcde12345")
         self.gap("wrong build")
 
     def test_last_mode_before_boot_is_effective(self):

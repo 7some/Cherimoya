@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eglantine Emulator Project
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once

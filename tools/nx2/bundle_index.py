@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Unpacks a Lichii bug bundle and builds index.html for it.
+"""Unpacks a Cherimoya bug bundle and builds index.html for it.
 
 Usage: python3 -I tools/nx2/bundle_index.py <bundle.zip> [--out DIR]
 
@@ -47,13 +47,13 @@ def read_manifest(archive):
     try:
         data = archive.read("bundle.json")
     except KeyError:
-        raise BundleError('no bundle.json at the zip root, so this is not a Lichii bug bundle') from None
+        raise BundleError('no bundle.json at the zip root, so this is not a Cherimoya bug bundle') from None
     try:
         manifest = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise BundleError(f"bundle.json is not valid JSON ({error}), so this is not a Lichii bug bundle") from None
+        raise BundleError(f"bundle.json is not valid JSON ({error}), so this is not a Cherimoya bug bundle") from None
     if not isinstance(manifest, dict) or manifest.get("format") != FORMAT:
-        raise BundleError(f'bundle.json does not have "format": "{FORMAT}", so this is not a Lichii bug bundle')
+        raise BundleError(f'bundle.json does not have "format": "{FORMAT}", so this is not a Cherimoya bug bundle')
     return manifest
 
 
@@ -238,8 +238,8 @@ def build_page(out, manifest, frame_index):
         pass
     game = manifest.get("game") if isinstance(manifest.get("game"), dict) else {}
     summary = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in summary_rows(manifest, frame_times))
-    parts = [f"<!doctype html><meta charset=utf-8><title>Lichii bug bundle</title><style>{STYLE}</style>",
-             f"<h1>Lichii bug bundle: {esc(game.get('title') or game.get('program_id'))}</h1>",
+    parts = [f"<!doctype html><meta charset=utf-8><title>Cherimoya bug bundle</title><style>{STYLE}</style>",
+             f"<h1>Cherimoya bug bundle: {esc(game.get('title') or game.get('program_id'))}</h1>",
              f"<table>{summary}</table>",
              "<h2>Reporter's description (untrusted)</h2>",
              f'<pre class="desc">{html.escape(str(manifest.get("description") or "")) or "(empty)"}</pre>']
@@ -289,7 +289,7 @@ def build(bundle, out):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Unpack a Lichii bug bundle and build index.html for it.")
+    parser = argparse.ArgumentParser(description="Unpack a Cherimoya bug bundle and build index.html for it.")
     parser.add_argument("bundle", type=Path, help="lichii-bug-*.zip")
     parser.add_argument("--out", type=Path, help="where to unpack it (default: the zip path without .zip)")
     args = parser.parse_args(argv)

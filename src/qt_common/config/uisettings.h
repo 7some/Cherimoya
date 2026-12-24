@@ -116,7 +116,7 @@ struct Values {
 
     Setting<bool> first_start{linkage, true, "firstStart", Category::Ui};
     Setting<u32> last_seen_release{linkage, 0, "last_seen_release", Category::Ui};
-    /// Whether Lichii sends automatic reports (docs/nx2/automatic-reports.md), and whether the
+    /// Whether Cherimoya sends automatic reports (docs/nx2/automatic-reports.md), and whether the
     /// player was asked.
     Setting<bool> automatic_reports{linkage, false, "automatic_reports", Category::Ui};
     Setting<bool> automatic_reports_asked{linkage, false, "automatic_reports_asked", Category::Ui};

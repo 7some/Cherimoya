@@ -54,7 +54,7 @@ constexpr std::string_view Scopes = "identity game.matchmaking friends presence 
 constexpr std::string_view OnlineScopes = "identity game.matchmaking";
 constexpr u16 CallbackPort = 47823;
 
-// nextendo.network allows 20 API calls a minute per client; Lichii keeps to fewer.
+// nextendo.network allows 20 API calls a minute per client; Cherimoya keeps to fewer.
 constexpr std::size_t RequestsPerMinute = 15;
 // The game token is renewed this long before it expires. More than the session heartbeat's
 // two minutes, so a heartbeat always renews it in time.
@@ -119,7 +119,7 @@ struct Account {
     // Unix times; the access token lasts an hour and the game token a day.
     s64 access_expires{};
     s64 nex_expires{};
-    // What the sign-in granted, space separated. Empty for sign-ins from before Lichii kept it.
+    // What the sign-in granted, space separated. Empty for sign-ins from before Cherimoya kept it.
     std::string scope;
     // The account's BAAS user id ("nsa" from /api/me), the account id a Switch has. 0 when unknown.
     u64 baas_nsa{};
@@ -160,12 +160,12 @@ void ConfigureClient(httplib::Client& client, time_t timeout_seconds);
 // the last minute is spent, in which case the request must not be sent.
 bool TakeRequestSlot();
 
-// Why Lichii last signed the account out by itself. None after a sign-in or a sign-out.
+// Why Cherimoya last signed the account out by itself. None after a sign-in or a sign-out.
 enum class SignOutReason {
     None,
     // nextendo.network refused the refresh token (invalid_grant).
     SessionExpired,
-    // The session was ended on nextendo.network, or the player removed Lichii's access.
+    // The session was ended on nextendo.network, or the player removed Cherimoya's access.
     SessionRevoked,
     // The sign-in didn't grant game.matchmaking, so nextendo.network won't issue a game token.
     MissingScope,
@@ -249,7 +249,7 @@ struct SignInResult {
 // refresh token, but only logs a failed revoke, so the token may stay valid there until it expires.
 // A session that a renewal signed out in the meantime (the site ended it, or refused its refresh
 // token) doesn't count: the new sign-in replaces it. A scope the app may not use makes the
-// authorize page fail without coming back to Lichii, so the sign-in checks the page first and
+// authorize page fail without coming back to Cherimoya, so the sign-in checks the page first and
 // retries with OnlineScopes if it refuses the default scopes.
 SignInResult SignIn(std::string_view client_id, const Common::UUID& profile,
                     const std::function<void(const std::string&)>& open_url, std::stop_token stop);
@@ -331,7 +331,7 @@ SocialResult AnswerFriend(std::string_view client_id, const Common::UUID& profil
                           FriendAction action, u64 pid);
 
 struct Presence {
-    // nn::friends PresenceStatus; Lichii sends 2 while a game runs and 0 when it stops.
+    // nn::friends PresenceStatus; Cherimoya sends 2 while a game runs and 0 when it stops.
     s32 status{};
     u64 app_id{};
     std::string app_field;

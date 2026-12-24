@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.settings.model.BooleanSetting
 import io.github.zortos293.lichii.features.settings.model.StringSetting
 import io.github.zortos293.lichii.features.settings.utils.SettingsFile
@@ -82,7 +82,7 @@ class DriverViewModel : ViewModel() {
     fun updateDriverList() {
         val selectedDriver = GpuDriverHelper.customDriverSettingData
         val systemDriverData = GpuDriverHelper.getSystemDriverInfo()
-        val systemDriverTitle = LichiiApplication.appContext.getString(R.string.system_gpu_driver)
+        val systemDriverTitle = CherimoyaApplication.appContext.getString(R.string.system_gpu_driver)
         val newDriverList = mutableListOf(
             Driver(
                 selectedDriver == GpuDriverMetadata(),
@@ -260,7 +260,7 @@ class DriverViewModel : ViewModel() {
     }
 
     private fun updateName() {
-        val systemDriverTitle = LichiiApplication.appContext.getString(R.string.system_gpu_driver)
+        val systemDriverTitle = CherimoyaApplication.appContext.getString(R.string.system_gpu_driver)
         //val systemDriverVersion = GpuDriverHelper.getSystemDriverInfo()?.get(0) ?: systemDriverTitle //title as fallback just in case
         val systemDriverVersion = NativeLibrary.getVulkanDriverVersion().takeIf { !it.isNullOrEmpty() } ?: systemDriverTitle
         val customDriver = GpuDriverHelper.customDriverSettingData

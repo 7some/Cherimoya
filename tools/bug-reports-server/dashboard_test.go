@@ -166,7 +166,7 @@ func TestEditingAReport(t *testing.T) {
 	s := startServer(t, testConfig(t.TempDir()))
 	id := s.submit(bundle(), nil)
 	path := "/reports/" + id
-	issue := "https://github.com/zortos293/lichii/issues/3790"
+	issue := "https://github.com/7some/Cherimoya/issues/3790"
 	got := s.api("PATCH", path, `{"status":"investigating","issue":"`+issue+`","pinned":true}`).want(200, "").json()
 	if got["status"] != "investigating" || got["issue"] != issue || got["pinned"] != true {
 		t.Fatalf("edited: %v", got)
@@ -327,7 +327,7 @@ func TestSharedCrashCodeNeedsTheSameStack(t *testing.T) {
 		}
 		seen = append(seen, got)
 	}
-	// Another thread number and another version of a Windows file don't matter. Where a crash is in Lichii's own code,
+	// Another thread number and another version of a Windows file don't matter. Where a crash is in Cherimoya's own code,
 	// its address is enough.
 	if got := problem(fmt.Sprintf(abort, 2, 9, " lichii.exe+0x30 lichii.exe+0x40")); got != seen[0] {
 		t.Fatalf("the same abort went to %v, not %v", got, seen[0])
@@ -561,12 +561,12 @@ func (s *testServer) buildCounts(path string) map[string]float64 {
 }
 
 func TestEarlierFailuresCountForTheirOwnBuild(t *testing.T) {
-	const old = namedLog + "Lichii 2026.12.2 | build-731 | 4c0e80c1aa4c0e80c1aa4c0e80c1aa4c0e80c1aa\n"
+	const old = namedLog + "Cherimoya 2026.12.2 | build-731 | 4c0e80c1aa4c0e80c1aa4c0e80c1aa4c0e80c1aa\n"
 	s := startServer(t, testConfig(t.TempDir()))
 	id := s.submit(earlier(old), inBuild("build-740"))
 	path := fmt.Sprintf("/problems/%v", s.get("/reports/"+id, "problem_id"))
 	first := s.get(path, "builds", "first").(map[string]any)
-	if first["tag"] != "build-731" || first["name"] != "Lichii 2026.12.2" || first["channel"] != "stable" || first["commit"] != "4c0e80c1aa4c0e80c1aa4c0e80c1aa4c0e80c1aa" {
+	if first["tag"] != "build-731" || first["name"] != "Cherimoya 2026.12.2" || first["channel"] != "stable" || first["commit"] != "4c0e80c1aa4c0e80c1aa4c0e80c1aa4c0e80c1aa" {
 		t.Fatalf("a build known only from a log: %v", first)
 	}
 	if got := s.get("/reports/"+id, "build", "tag"); got != "build-740" {
@@ -581,7 +581,7 @@ func TestEarlierFailuresCountForTheirOwnBuild(t *testing.T) {
 	if got, want := s.buildCounts(path), map[string]float64{"build-731": 2, "unknown": 1}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("builds: %v, want %v", got, want)
 	}
-	s.submit(earlier(namedLog+"Lichii 2026.12.3 | build-740 | 0123456789\n"), inBuild("build-741"))
+	s.submit(earlier(namedLog+"Cherimoya 2026.12.3 | build-740 | 0123456789\n"), inBuild("build-741"))
 	if s.get(path, "status") != "new" || s.get(path, "reopened_in") != "build-740" {
 		t.Fatalf("a crash in the build with the fix: %v", s.get(path))
 	}
@@ -618,7 +618,7 @@ func TestStartedInUsesTheBuildThatFailed(t *testing.T) {
 }
 
 func TestUpgradeCorrectsStoredReports(t *testing.T) {
-	const old = namedLog + "Lichii 2026.12.2 | build-731 | 4c0e80c1aa\n"
+	const old = namedLog + "Cherimoya 2026.12.2 | build-731 | 4c0e80c1aa\n"
 	c := testConfig(t.TempDir())
 	s := startServer(t, c)
 	id := s.submit(earlier(old), inBuild("build-740"))

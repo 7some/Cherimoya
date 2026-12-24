@@ -28,7 +28,7 @@ namespace Vulkan {
 // uses them, while the cheap vertex input and fragment output libraries are linked in a fraction
 // of a millisecond.
 //
-// Adapted from Lichii PR #1177 (PantACRO4life) onto Lichii's shared PipelineLayoutCache and
+// Adapted from Cherimoya PR #1177 (PantACRO4life) onto Cherimoya's shared PipelineLayoutCache and
 // fast-linked library builder.
 
 enum class GplPart : u32 {

@@ -36,7 +36,7 @@
 #include "qt_common/discord/discord.h"
 #include "ui_main.h"
 
-// Other Lichii stuff //
+// Other Cherimoya stuff //
 #include "debugger/console.h"
 #include "debugger/controller.h"
 
@@ -148,6 +148,8 @@
 #include <QPalette>
 #include <QPlainTextEdit>
 #include <QPointer>
+#include <QProcess>
+#include <QProcessEnvironment>
 #include <QProgressDialog>
 #include <QScreen>
 #include <QSet>
@@ -341,7 +343,7 @@ using Spotlight::BorderlessFullscreenProperty;
 
 static inline void ApplyWindowsTitleBarDarkMode(HWND hwnd, bool enabled) {
     BOOL val = enabled ? TRUE : FALSE;
-    // 35 = DWMWA_CAPTION_COLOR: the Lichii window colour, so the title bar matches the dialog
+    // 35 = DWMWA_CAPTION_COLOR: the Cherimoya window colour, so the title bar matches the dialog
     const QColor window = Spotlight::Color::Window();
     const COLORREF caption = RGB(window.red(), window.green(), window.blue());
     DwmSetWindowAttribute(hwnd, 35, &caption, sizeof(caption));
@@ -479,7 +481,7 @@ constexpr int default_input_update_timeout = 1;
 constexpr int idle_input_update_timeout = 16;
 constexpr int EmuThreadStopTimeoutMs = 10'000;
 // A teardown that keeps making progress (Common::ShutdownProgress) is waited for this long at
-// most before Lichii gives up on it and exits.
+// most before Cherimoya gives up on it and exits.
 constexpr qint64 MaxEmuThreadShutdownMs = 180'000;
 
 constexpr size_t CopyBufferSize = 1_MiB;
@@ -578,7 +580,7 @@ bool WriteNextendoProfile(Service::Account::ProfileManager& manager, const Commo
     QImage image;
     if (!image.loadFromData(reinterpret_cast<const uchar*>(pull.avatar->data()),
                             static_cast<int>(pull.avatar->size()))) {
-        LOG_WARNING(Frontend, "nextendo.network sent a profile picture Lichii can't read");
+        LOG_WARNING(Frontend, "nextendo.network sent a profile picture Cherimoya can't read");
         return true;
     }
     constexpr int size = 256;
@@ -679,14 +681,14 @@ MainWindow::MainWindow(bool has_broken_vulkan)
                 case Common::Nextendo::SignOutReason::None:
                     return;
                 case Common::Nextendo::SignOutReason::SessionExpired:
-                    why = tr("Your Nextendo session expired, so Lichii signed you out.");
+                    why = tr("Your Nextendo session expired, so Cherimoya signed you out.");
                     break;
                 case Common::Nextendo::SignOutReason::SessionRevoked:
-                    why = tr("Your session was ended on nextendo.network, so Lichii signed you "
+                    why = tr("Your session was ended on nextendo.network, so Cherimoya signed you "
                              "out.");
                     break;
                 case Common::Nextendo::SignOutReason::MissingScope:
-                    why = tr("Your Nextendo sign-in didn't allow online play, so Lichii signed "
+                    why = tr("Your Nextendo sign-in didn't allow online play, so Cherimoya signed "
                              "you out.");
                     break;
                 }
@@ -882,7 +884,7 @@ MainWindow::MainWindow(bool has_broken_vulkan)
 
     // Set a screensaver inhibition reason string. Currently passed to DBus by SDL and visible to
     // the user through their desktop environment.
-    //: TRANSLATORS: This string is shown to the user to explain why Lichii needs to prevent the
+    //: TRANSLATORS: This string is shown to the user to explain why Cherimoya needs to prevent the
     //: computer from sleeping
     QByteArray wakelock_reason = tr("Running a game").toUtf8();
     SDL_SetHint(SDL_HINT_SCREENSAVER_INHIBIT_ACTIVITY_NAME, wakelock_reason.data());
@@ -2708,6 +2710,7 @@ void MainWindow::ConnectMenuEvents() {
     connect_menu(ui->action_Firmware_From_ZIP, &MainWindow::OnInstallFirmwareFromZIP);
     connect_menu(ui->action_Install_Keys, &MainWindow::OnInstallDecryptionKeys);
     connect_menu(ui->action_Mod_Store, &MainWindow::OnOpenModStore);
+    connect_menu(ui->action_RomConverto, &MainWindow::OnOpenRomConverto);
 #ifdef ENABLE_UPDATE_CHECKER
     connect_menu(ui->action_Check_For_Updates, [this] { CheckForUpdates(true); });
 #else
@@ -2840,6 +2843,7 @@ void MainWindow::UpdateMenuState() {
     ui->action_Firmware_From_ZIP->setEnabled(!emulation_running);
     ui->action_Install_Keys->setEnabled(!emulation_running);
     ui->action_Mod_Store->setEnabled(!emulation_running);
+    ui->action_RomConverto->setEnabled(!emulation_running);
 
     for (QAction* action : applet_actions) {
         action->setEnabled(is_firmware_available && !emulation_running);
@@ -2944,7 +2948,7 @@ void MainWindow::OnSigInterruptNotifierActivated() {
     sig_interrupt_notifier->setEnabled(true);
 
     // An external SIGTERM (Steam's "Exit game" in Game Mode, a session or bench ending) is a
-    // stop that was already confirmed: close without the "Close Lichii?" card (confirmStop), which
+    // stop that was already confirmed: close without the "Close Cherimoya?" card (confirmStop), which
     // nobody may be there to answer and which Steam's later SIGKILL would cut short. Closing from
     // the UI still asks. When that card is already open, its close() is still running (a second
     // close() would return at once), so accept the card and let that close go on.
@@ -3163,7 +3167,7 @@ bool MainWindow::LoadROM(const QString& filename, Service::AM::FrontendAppletPar
             reason = "memory";
             QMessageBox::critical(
                 this, tr("Not enough memory to start the game"),
-                tr("Lichii could not allocate the game's memory. Close other applications and "
+                tr("Cherimoya could not allocate the game's memory. Close other applications and "
                    "check that your system has enough available memory and paging-file space, "
                    "then try again."));
             break;
@@ -3443,7 +3447,7 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
     if (close_pending) {
         return;
     }
-    LOG_INFO(Frontend, "Lichii starting...");
+    LOG_INFO(Frontend, "Cherimoya starting...");
     report_session.reset();
     game_list->SetReportableProgramId(0);
 
@@ -3643,7 +3647,7 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
         }
         session.mods = CompatibilityReporting::SummarizeEnabledAddons(mods);
         session.updates = CompatibilityReporting::SummarizeEnabledAddons(updates);
-        session.build = QStringLiteral("Lichii %1 (%2)")
+        session.build = QStringLiteral("Cherimoya %1 (%2)")
                             .arg(QString::fromUtf8(Common::g_build_version),
                                  QString::fromUtf8(Common::g_scm_rev).left(12));
 #ifdef ARCHITECTURE_x86_64
@@ -3858,7 +3862,7 @@ bool MainWindow::OnShutdownBegin() {
         return false;
     }
 
-    // Closing Lichii itself (e.g. Alt+F4) leaves from fullscreen; only Stop returns to the list.
+    // Closing Cherimoya itself (e.g. Alt+F4) leaves from fullscreen; only Stop returns to the list.
     if ((ui->action_Fullscreen->isChecked() || ingame_fullscreen) && !close_pending) {
         HideFullscreen();
     }
@@ -5470,7 +5474,7 @@ void MainWindow::OnMenuReportCompatibility() {
     //         !Settings::values.eden_username.GetValue().empty()) {
     //     } else {
     //         QMessageBox::critical(
-    //             this, tr("Missing Lichii Account"),
+    //             this, tr("Missing Cherimoya Account"),
     //             tr("In order to submit a game compatibility test case, you must set up your web
     //             token "
     //                "and "
@@ -6514,6 +6518,67 @@ static u64 ParseModStoreTitleId(const QString& title_id) {
                : 0;
 }
 
+namespace {
+QString BundledRomConvertoPath() {
+    const QString base = QCoreApplication::applicationDirPath();
+    const auto find = [&base](const QStringList& relatives) {
+        for (const QString& relative : relatives) {
+            const QString path = QDir::cleanPath(base + QLatin1Char('/') + relative);
+            if (QFileInfo::exists(path)) {
+                return path;
+            }
+        }
+        return QString{};
+    };
+#if defined(Q_OS_WIN)
+    return find({QStringLiteral("rom-converto-gui-windows-x64.exe"),
+                 QStringLiteral("rom-converto-gui.exe")});
+#elif defined(Q_OS_MACOS)
+    return find(
+        {QStringLiteral("../Resources/tools/rom-converto.app/Contents/MacOS/rom-converto-gui"),
+         QStringLiteral("rom-converto.app/Contents/MacOS/rom-converto-gui")});
+#else
+#if defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)
+    constexpr auto arch_name = "rom-converto-gui-linux-arm64.AppImage";
+#else
+    constexpr auto arch_name = "rom-converto-gui-linux-x64.AppImage";
+#endif
+    return find({QStringLiteral("../share/lichii/tools/") + QString::fromLatin1(arch_name),
+                 QString::fromLatin1(arch_name), QStringLiteral("rom-converto-gui")});
+#endif
+}
+
+QProcessEnvironment BundledRomConvertoEnvironment() {
+    auto environment = QProcessEnvironment::systemEnvironment();
+#if defined(Q_OS_LINUX)
+    if (qEnvironmentVariableIsSet("APPIMAGE") || qEnvironmentVariableIsSet("APPDIR")) {
+        for (const char* name : {"APPIMAGE", "APPDIR", "OWD", "ARGV0", "PATH", "XDG_DATA_DIRS",
+                                 "XDG_CONFIG_DIRS", "LD_LIBRARY_PATH"}) {
+            environment.remove(QString::fromLatin1(name));
+        }
+    }
+#endif
+    return environment;
+}
+} // namespace
+
+void MainWindow::OnOpenRomConverto() {
+    const QString program = BundledRomConvertoPath();
+    if (program.isEmpty()) {
+        QMessageBox::warning(this, tr("RomConverto"),
+                             tr("Bundled RomConverto was not found in this Cherimoya build."));
+        return;
+    }
+    QProcess process;
+    process.setProgram(program);
+    process.setWorkingDirectory(QDir::homePath());
+    process.setProcessEnvironment(BundledRomConvertoEnvironment());
+    if (!process.startDetached()) {
+        QMessageBox::warning(this, tr("RomConverto"),
+                             tr("Failed to launch %1:\n%2").arg(program, process.errorString()));
+    }
+}
+
 void MainWindow::OnOpenModStore() {
     QSet<QString> store_toggled;
     if (OpenModStore(this, 0, {}, store_toggled) || !store_toggled.isEmpty()) {
@@ -7067,7 +7132,7 @@ void MainWindow::OnExportSettings() {
             .filePath(QStringLiteral("lichii-settings-%1.%2")
                           .arg(QDate::currentDate().toString(Qt::ISODate), extension));
     QString path = QtCommon::FilePicker::ChooseSaveFile(
-        this, tr("Export Settings"), suggested, tr("Lichii settings (*.%1)").arg(extension));
+        this, tr("Export Settings"), suggested, tr("Cherimoya settings (*.%1)").arg(extension));
     if (path.isEmpty()) {
         return;
     }
@@ -7090,7 +7155,7 @@ void MainWindow::OnImportSettings() {
     const QString path = QtCommon::FilePicker::ChooseOpenFile(
         this, tr("Import Settings"),
         QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
-        tr("Lichii settings (*.%1);;All files (*)").arg(QString::fromLatin1(ST::Extension)));
+        tr("Cherimoya settings (*.%1);;All files (*)").arg(QString::fromLatin1(ST::Extension)));
     if (path.isEmpty()) {
         return;
     }
@@ -8211,7 +8276,7 @@ void MainWindow::OnEmulatorUpdateAvailable() {
     }
     if (result.failure == UpdateChecker::Failure::RateLimited) {
         statusBar()->showMessage(
-            tr("Could not check for updates: GitHub rate limit reached. Lichii will try again at "
+            tr("Could not check for updates: GitHub rate limit reached. Cherimoya will try again at "
                "the next start."),
             15000);
         return;
@@ -8689,7 +8754,7 @@ void MainWindow::UpdateFrameGenButton() {
 
     const Settings::FrameGenType selected_type = Settings::values.frame_gen_type.GetValue();
     // Once a game runs, NVIDIA DLSS Frame Generation that isn't this session's generator gives
-    // way to Lichii Optical Flow.
+    // way to Cherimoya Optical Flow.
     const bool dlssg_fallback = selected_type == Settings::FrameGenType::NvidiaDlssG &&
                                 emulation_running &&
                                 frame_gen_state == VideoCore::FrameGenState::Running;
@@ -8734,7 +8799,7 @@ void MainWindow::UpdateFrameGenButton() {
         break;
     case VideoCore::FrameGenState::UnsupportedGpu:
         unavailable = tr("This GPU lacks Vulkan features LSFG needs (Vulkan memory model and null "
-                         "descriptors). Lichii Optical Flow Frame Generation may still work.");
+                         "descriptors). Cherimoya Optical Flow Frame Generation may still work.");
         break;
     case VideoCore::FrameGenState::UnsupportedSurface:
         unavailable = tr("This GPU can't write to the window's swapchain format from a shader, so "
@@ -8760,10 +8825,10 @@ void MainWindow::UpdateFrameGenButton() {
 
     const QString fallback =
         dlssg_fallback ? tr(" NVIDIA DLSS Frame Generation can't run for this game or setup, so "
-                            "Lichii Optical Flow Frame Generation runs instead; the log says why.")
+                            "Cherimoya Optical Flow Frame Generation runs instead; the log says why.")
         : flyhigh_fallback
             ? tr(" FlyHigh can't run yet (its model is not downloaded, or the log says why), so "
-                 "Lichii Optical Flow runs instead. Use the gear next to FlyHigh to open its "
+                 "Cherimoya Optical Flow runs instead. Use the gear next to FlyHigh to open its "
                  "settings.")
             : QString();
     if (frame_gen_generating) {
@@ -9057,7 +9122,7 @@ void MainWindow::OnCheckGraphicsBackend() {
         GraphicsBackend::SetForceX11(true);
         Spotlight::StartupPrompt::Notify(this, Spotlight::StartupPrompt::Tone::Info,
                                          tr("Restart Required"),
-                                         tr("Restart Lichii to apply the X11 backend."));
+                                         tr("Restart Cherimoya to apply the X11 backend."));
     }
 }
 #endif
@@ -9145,7 +9210,7 @@ bool MainWindow::ConfirmClose() {
         UISettings::values.confirm_before_stopping.GetValue() == ConfirmStop::Ask_Based_On_Game)
         return true;
 
-    return ConfirmCard(this, tr("Close Lichii?"),
+    return ConfirmCard(this, tr("Close Cherimoya?"),
                        tr("The game is still running. Any unsaved progress will be lost."),
                        tr("Close"), QStringLiteral("x"), &close_confirmation);
 }
@@ -9271,7 +9336,7 @@ bool MainWindow::ConfirmForceLockedExit() {
         return true;
 
     return ConfirmCard(this, tr("Exit anyway?"),
-                       tr("The running game asked Lichii not to exit. Any unsaved progress will "
+                       tr("The running game asked Cherimoya not to exit. Any unsaved progress will "
                           "be lost."),
                        tr("Exit anyway"), QStringLiteral("stop-fill"));
 }
@@ -9286,7 +9351,7 @@ void MainWindow::RequestGameExit() {
 
 // Spotlight styles most widgets through its stylesheet; the palette covers what Qt draws
 // without one: item view text, disabled text, links and the native parts of dialogs.
-static QPalette LichiiPalette() {
+static QPalette CherimoyaPalette() {
     using namespace Spotlight::Color;
     QPalette palette;
     palette.setColor(QPalette::Window, Window());
@@ -9316,7 +9381,7 @@ static QPalette LichiiPalette() {
 }
 
 void MainWindow::UpdateMenuIcons() {
-    const std::array<std::pair<QAction*, const char*>, 59> icons{{
+    const std::array<std::pair<QAction*, const char*>, 60> icons{{
         {ui->action_Install_File_NAND, "download"},
         {ui->action_Load_File, "file"},
         {ui->action_Load_Folder, "folder"},
@@ -9354,6 +9419,7 @@ void MainWindow::UpdateMenuIcons() {
         {ui->action_Import_Settings, "download"},
         {ui->action_Undo_Settings_Import, "restart"},
         {ui->action_Mod_Store, "puzzle"},
+        {ui->action_RomConverto, "refresh"},
         {ui->menu_cabinet_applet->menuAction(), "star"},
         {ui->menu_Applets->menuAction(), "apps"},
         {ui->menu_Create_Shortcuts->menuAction(), "share"},
@@ -9388,7 +9454,7 @@ void MainWindow::UpdateUITheme() {
     const bool light = UISettings::values.theme == Spotlight::LightTheme;
     Spotlight::SetLight(light);
     Spotlight::ApplyAppStyle(true);
-    qApp->setPalette(LichiiPalette());
+    qApp->setPalette(CherimoyaPalette());
     qApp->setFont(Spotlight::Font(13));
 
     const QString current_theme = QLatin1String(Spotlight::DarkTheme);

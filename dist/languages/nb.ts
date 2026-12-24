@@ -331,7 +331,7 @@ Dette vil bannlyse både deres forum brukernavn og deres IP adresse.</translatio
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="60"/>
         <source>Mute audio when in background</source>
-        <translation>Demp lyden når Lichii kjører i bakgrunnen</translation>
+        <translation>Demp lyden når Cherimoya kjører i bakgrunnen</translation>
     </message>
     <message>
         <location filename="../../src/qt_common/config/shared_translation.cpp" line="63"/>
@@ -2599,8 +2599,8 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="449"/>
-        <source>When checked, Lichii will log statistics about the compiled pipeline cache</source>
-        <translation>Når det er merket av, vil Lichii logge statistikk om den kompilerte rørledningsbufferen</translation>
+        <source>When checked, Cherimoya will log statistics about the compiled pipeline cache</source>
+        <translation>Når det er merket av, vil Cherimoya logge statistikk om den kompilerte rørledningsbufferen</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="452"/>
@@ -2634,8 +2634,8 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="488"/>
-        <source>Enables Lichii to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing Lichii.</source>
-        <translation>Gjør det mulig for Lichii å se etter et fungerende Vulkan-miljø når programmet starter opp. Deaktiver dette hvis dette forårsaker problemer ved at eksterne programmer ser Lichii.</translation>
+        <source>Enables Cherimoya to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing Cherimoya.</source>
+        <translation>Gjør det mulig for Cherimoya å se etter et fungerende Vulkan-miljø når programmet starter opp. Deaktiver dette hvis dette forårsaker problemer ved at eksterne programmer ser Cherimoya.</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="491"/>
@@ -6830,8 +6830,8 @@ Debug Message: </source>
     <name>MainWindow</name>
     <message>
         <location filename="../../src/lichii/main.ui" line="14"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
     <message>
         <location filename="../../src/lichii/main.ui" line="53"/>
@@ -7281,7 +7281,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/lichii/main_window.cpp" line="503"/>
         <source>Running a game</source>
-        <extracomment>TRANSLATORS: This string is shown to the user to explain why Lichii needs to prevent the computer from sleeping</extracomment>
+        <extracomment>TRANSLATORS: This string is shown to the user to explain why Cherimoya needs to prevent the computer from sleeping</extracomment>
         <translation>Kjører et spill</translation>
     </message>
     <message>

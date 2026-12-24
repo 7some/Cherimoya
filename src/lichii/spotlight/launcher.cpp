@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -125,8 +125,8 @@ protected:
 class BigPictureMenuOverlay final : public QWidget {
 public:
     struct Callbacks {
-        std::function<void(Lichii::LibraryPlatform)> set_platform;
-        std::function<void(Lichii::LibrarySort)> set_sort;
+        std::function<void(Cherimoya::LibraryPlatform)> set_platform;
+        std::function<void(Cherimoya::LibrarySort)> set_sort;
         std::function<void()> open_search;
         std::function<void()> add_folder;
         std::function<void()> rescan;
@@ -157,7 +157,7 @@ public:
         auto* title_col = new QVBoxLayout;
         title_col->setContentsMargins(0, 0, 0, 0);
         title_col->setSpacing(1);
-        auto* title = new QLabel(tr("Lichii"), panel);
+        auto* title = new QLabel(tr("Cherimoya"), panel);
         title->setFont(DisplayFont(17));
         SetTextColor(title, Color::Text());
         auto* subtitle = new QLabel(tr("Big Picture Menu"), panel);
@@ -200,7 +200,7 @@ public:
                 return;
             }
             if (callbacks.set_platform) {
-                callbacks.set_platform(static_cast<Lichii::LibraryPlatform>(idx));
+                callbacks.set_platform(static_cast<Cherimoya::LibraryPlatform>(idx));
             }
         });
         body_layout->addWidget(platform_control);
@@ -215,10 +215,10 @@ public:
                 return;
             }
             if (callbacks.set_sort) {
-                const auto sort = idx == 0   ? Lichii::LibrarySort::Recent
-                                  : idx == 1 ? Lichii::LibrarySort::Name
-                                  : idx == 2 ? Lichii::LibrarySort::PlayTime
-                                             : Lichii::LibrarySort::Size;
+                const auto sort = idx == 0   ? Cherimoya::LibrarySort::Recent
+                                  : idx == 1 ? Cherimoya::LibrarySort::Name
+                                  : idx == 2 ? Cherimoya::LibrarySort::PlayTime
+                                             : Cherimoya::LibrarySort::Size;
                 callbacks.set_sort(sort);
             }
         });
@@ -346,16 +346,16 @@ public:
         panel_layout->addWidget(cue_bar);
     }
 
-    void Open(Lichii::LibraryPlatform current_platform, Lichii::LibrarySort current_sort,
+    void Open(Cherimoya::LibraryPlatform current_platform, Cherimoya::LibrarySort current_sort,
               BigPictureFormFactor factor) {
         syncing = true;
         if (platform_control != nullptr) {
             platform_control->SetCurrentIndex(static_cast<int>(current_platform));
         }
         if (sort_control != nullptr) {
-            const int sort_idx = current_sort == Lichii::LibrarySort::Recent     ? 0
-                                 : current_sort == Lichii::LibrarySort::Name     ? 1
-                                 : current_sort == Lichii::LibrarySort::PlayTime ? 2
+            const int sort_idx = current_sort == Cherimoya::LibrarySort::Recent     ? 0
+                                 : current_sort == Cherimoya::LibrarySort::Name     ? 1
+                                 : current_sort == Cherimoya::LibrarySort::PlayTime ? 2
                                                                                  : 3;
             sort_control->SetCurrentIndex(sort_idx);
         }
@@ -612,11 +612,11 @@ Launcher::Launcher(QMainWindow* window, GameList* games_, GameListPlaceholder* p
     bp_menu = new BigPictureMenuOverlay(
         actions,
         {.set_platform =
-             [this](Lichii::LibraryPlatform platform) {
+             [this](Cherimoya::LibraryPlatform platform) {
                  SetPlatform(platform);
              },
          .set_sort =
-             [this](Lichii::LibrarySort sort) {
+             [this](Cherimoya::LibrarySort sort) {
                  games->SetLibrarySort(sort);
              },
          .open_search = [this] { OpenBigPictureSearch(); },
@@ -910,7 +910,7 @@ void Launcher::LayoutBigPictureOverlays() {
     }
 }
 
-void Launcher::SetPlatform(Lichii::LibraryPlatform platform) {
+void Launcher::SetPlatform(Cherimoya::LibraryPlatform platform) {
     if (top != nullptr) {
         top->SetPlatform(platform);
     } else {
@@ -1151,7 +1151,7 @@ void Launcher::UpdateSelection(const QModelIndex& game, int count) {
     }
     const u64 id = game.data(GameListItemPath::ProgramIdRole).toULongLong();
     if (game.isValid()) {
-        hero->SetGame(title, Lichii::PlatformOf(game), playtime.GetPlayTime(id), id,
+        hero->SetGame(title, Cherimoya::PlatformOf(game), playtime.GetPlayTime(id), id,
                       game.data(GameListItemPath::VersionRole).toString());
     } else {
         hero->SetEmpty(library_available, count == 0 && !games->IsPopulating());

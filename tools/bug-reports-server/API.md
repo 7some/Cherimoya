@@ -70,7 +70,7 @@ Answer: `{"problems": [...], "total": 7, "next_offset": null}`. Each problem has
 | `reopened_in` | Tag of the build that brought a fixed problem back, or empty |
 | `issue` | GitHub URL, or empty |
 | `note` | Free text from a person, for example how far the fix is. Only for maintainers: the upload API never reads it |
-| `players` | What Lichii gets for a report in this problem: the `outcome` in [UPLOAD-API.md](UPLOAD-API.md#4-get-v1reportsid), with the answer for players |
+| `players` | What Cherimoya gets for a report in this problem: the `outcome` in [UPLOAD-API.md](UPLOAD-API.md#4-get-v1reportsid), with the answer for players |
 | `answer_at` | When the answer for players was last changed, or `null` without one |
 | `game` | `{"program_id", "title"}` of the game with the most reports, or `null` |
 | `reports`, `reports_today`, `reports_7_days` | Counts |
@@ -100,7 +100,7 @@ reopen a problem.
 
 ```json
 { "build": { "tag": "..." }, "previous_build": { "tag": "..." }, "previous_build_reports": 46,
-  "older_reports": 77, "compare_url": "https://github.com/zortos293/lichii/compare/a...b" }
+  "older_reports": 77, "compare_url": "https://github.com/7some/Cherimoya/compare/a...b" }
 ```
 
 It is `null` unless older builds sent enough reports about the game that at least 3 of them should have been about this
@@ -152,7 +152,7 @@ Any of `title`, `note` (up to 2,000 characters), `answer` (up to 280), `issue`, 
   Unpublished builds (channel `dev`) don't count as newer.
 - `fixed_in` can also be `next-nightly`. It becomes the tag of the first nightly with the fix once that is out. See
   [Which release has a fix](README.md#which-release-has-a-fix).
-- A player who has the fix can also reopen the problem, with "Still happens" in Lichii. That fills `reopened_in` too.
+- A player who has the fix can also reopen the problem, with "Still happens" in Cherimoya. That fills `reopened_in` too.
 - `answer` is plain text that every player with a report in this problem can read. `""` takes it back.
 - `fixed` without `fixed_in` never reopens by a new report. `ignored` never reopens.
 - `issue` is a GitHub issue or pull request URL. `""` removes it.
@@ -193,7 +193,7 @@ and answers `{"accepted": true}`. The same `request_id` starts at most one threa
 
 The automatic rule: same game and same failure line. If the log has no known failure, a game that was loading or stuck when
 the player reported it groups with the same state. Otherwise the previous session's log is checked, because most fatal errors
-close Lichii. An `abort()` or a crash inside Windows' own code also needs the same Lichii addresses in its stack, because
+close Cherimoya. An `abort()` or a crash inside Windows' own code also needs the same Cherimoya addresses in its stack, because
 unrelated failures end there. Without them it is not grouped. Anything else stays without a problem until a person groups it. After a merge, later reports with either
 failure join the merged problem. A problem disappears with its last report.
 

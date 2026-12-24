@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-/// Moves Lichii's settings to another install through one file: the global settings (controls and
+/// Moves Cherimoya's settings to another install through one file: the global settings (controls and
 /// hotkeys included), every game's own settings, the input profiles and nx2_switches.txt. Saves,
 /// keys, firmware, NAND, shader caches, logs and sign-ins stay behind.
 namespace FrontendCommon::SettingsTransfer {
@@ -54,7 +54,7 @@ enum class OpenError {
     None,
     /// No manifest: not a settings file, or a damaged one.
     NotSettingsFile,
-    /// Written by a newer Lichii in a format this build does not read.
+    /// Written by a newer Cherimoya in a format this build does not read.
     NewerFormat,
 };
 

@@ -476,7 +476,7 @@ if (ENABLE_QT_TRANSLATION)
     set(QT_LANGUAGES_QRC ${CMAKE_CURRENT_BINARY_DIR}/qt_languages.qrc)
     file(WRITE ${QT_LANGUAGES_QRC} "<RCC><qresource prefix=\"qt_languages\">\n")
     # Not Arabic: qtbase_ar.qm translates QT_LAYOUT_DIRECTION to RTL, so installing it would turn
-    # the whole UI right-to-left. Lichii runs left-to-right in Arabic today and its custom-painted
+    # the whole UI right-to-left. Cherimoya runs left-to-right in Arabic today and its custom-painted
     # parts are untested mirrored; a right-to-left UI is a change of its own.
     set(QT_LANGUAGES_SKIPPED ar)
     set(QT_LANGUAGES_EMBEDDED)
@@ -524,7 +524,7 @@ target_sources(lichii
 if (APPLE)
     target_sources(lichii PRIVATE util/macos_sleep.cpp util/macos_sleep.h)
 
-    # Use the supplied Lichii artwork for all macOS generators.
+    # Use the supplied Cherimoya artwork for all macOS generators.
     set(_dist "${CMAKE_SOURCE_DIR}/dist")
     set(_icons "${_dist}/lichii.icns")
     if (CMAKE_GENERATOR MATCHES "Xcode")

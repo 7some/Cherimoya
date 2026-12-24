@@ -6,12 +6,12 @@ import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import java.util.Locale
 import kotlin.math.ceil
 
 object MemoryUtil {
-    private val context get() = LichiiApplication.appContext
+    private val context get() = CherimoyaApplication.appContext
 
     private val Float.hundredths: String
         get() = String.format(Locale.ROOT, "%.2f", this)

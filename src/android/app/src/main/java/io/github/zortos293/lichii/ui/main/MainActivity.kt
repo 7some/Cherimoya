@@ -51,7 +51,7 @@ import androidx.core.net.toUri
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.textview.MaterialTextView
 import io.github.zortos293.lichii.features.settings.model.BooleanSetting
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.updater.APKDownloader
 import io.github.zortos293.lichii.updater.APKInstaller
 import kotlinx.coroutines.CoroutineScope
@@ -75,7 +75,7 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
     private var darkBackdrop = false
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(LichiiApplication.applyLanguage(base))
+        super.attachBaseContext(CherimoyaApplication.applyLanguage(base))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -343,7 +343,7 @@ class MainActivity : AppCompatActivity(), ThemeProvider {
 
     private fun setUpNavigation(navController: NavController) {
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            darkBackdrop = themeId == R.style.Theme_Lichii_Panorama ||
+            darkBackdrop = themeId == R.style.Theme_Cherimoya_Panorama ||
                 destination.id == R.id.firstTimeSetupFragment || destination.id == R.id.panoramaFragment ||
                 destination.id == R.id.gamesFragment || destination.id == R.id.homeSettingsFragment ||
                 destination.id == R.id.perGamePropertiesFragment

@@ -245,7 +245,7 @@ void Lobby::PrepareForShow() {
 }
 
 void Lobby::UpdateGameList(QStandardItemModel* list) {
-    Lichii::CopyLibraryGames(*game_list, *list);
+    Cherimoya::CopyLibraryGames(*game_list, *list);
     if (proxy)
         proxy->UpdateGameList(game_list);
     ui->room_list->sortByColumn(Column::GAME_NAME, Qt::AscendingOrder);

@@ -972,7 +972,7 @@ static void RunKeyScript(InputCommon::InputSubsystem& input_subsystem) {
 extern "C" SDL_AppResult SDL_AppIterate(void *appstate) {
     SdlState *state = (SdlState *)appstate;
     if (state->system.IsPoweredOn() && state->system.GPU().HasSyncRequestFailed()) {
-        std::fputs("Stopping emulation: GPU sync request failed; see the Lichii log\n", stderr);
+        std::fputs("Stopping emulation: GPU sync request failed; see the Cherimoya log\n", stderr);
         return SDL_APP_FAILURE;
     }
     RunKeyScript(state->input_subsystem);

@@ -1,4 +1,4 @@
-# Lichii Optical Flow Frame Generation regression checks
+# Cherimoya Optical Flow Frame Generation regression checks
 
 This port adapts Frizti/Lichii `a605fac744b2e20202165d4b8c100d735cd39987`
 from the pinned `oot-gather-fix` tip `765659af4ccb7201d1145c57f3b45ce84653cea0`.

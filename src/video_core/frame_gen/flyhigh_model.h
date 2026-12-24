@@ -48,7 +48,7 @@ inline constexpr std::array FILES{
 /// Whether every model file is in FlyHighModelDir() with its pinned size (not hashed).
 [[nodiscard]] bool FlyHighModelInstalled();
 
-/// Whether the library beside the executable loads and has everything this Lichii calls.
+/// Whether the library beside the executable loads and has everything this Cherimoya calls.
 [[nodiscard]] bool FlyHighLibraryPresent();
 
 } // namespace VideoCore::FrameGen

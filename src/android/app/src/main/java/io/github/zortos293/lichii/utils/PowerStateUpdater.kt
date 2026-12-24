@@ -6,7 +6,7 @@ package io.github.zortos293.lichii.utils
 import android.os.Handler
 import android.os.Looper
 import io.github.zortos293.lichii.NativeLibrary
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 
 object PowerStateUpdater {
 
@@ -20,7 +20,7 @@ object PowerStateUpdater {
             return
         }
 
-        val context = LichiiApplication.appContext
+        val context = CherimoyaApplication.appContext
 
         handler = Handler(Looper.getMainLooper())
         runnable = Runnable {

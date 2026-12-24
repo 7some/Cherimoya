@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Shown under the frame generation type while FlyHigh is chosen: whether its library is beside
-// Lichii and its model in the user folder, and a button that downloads the model from the
+// Cherimoya and its model in the user folder, and a button that downloads the model from the
 // FlyHigh engine's repository at a pinned release.
 
 #pragma once

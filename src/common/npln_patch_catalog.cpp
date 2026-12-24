@@ -168,7 +168,7 @@ std::optional<Response> Get(const std::string& path, const std::string& tag,
     Nextendo::ConfigureClient(client, 5);
     client.set_max_timeout(left);
     client.set_follow_location(false);
-    httplib::Headers headers{{"User-Agent", "Lichii"},
+    httplib::Headers headers{{"User-Agent", "Cherimoya"},
                              {"Accept", "application/json"},
                              {"Cache-Control", "no-cache"}};
     if (!tag.empty()) {

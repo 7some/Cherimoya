@@ -32,7 +32,7 @@ import io.github.zortos293.lichii.applets.web.WebBrowser
 
 /**
  * Class which contains methods that interact
- * with the native side of the Lichii code.
+ * with the native side of the Cherimoya code.
  */
 object NativeLibrary {
     @Keep
@@ -66,7 +66,7 @@ object NativeLibrary {
     @JvmStatic
     fun openContentUri(path: String?, openmode: String?): Int {
         return if (DocumentsTree.isNativePath(path!!)) {
-            LichiiApplication.documentsTree!!.openContentUri(path, openmode)
+            CherimoyaApplication.documentsTree!!.openContentUri(path, openmode)
         } else {
             FileUtil.openContentUri(path, openmode)
         }
@@ -76,7 +76,7 @@ object NativeLibrary {
     @JvmStatic
     fun getSize(path: String?): Long {
         return if (DocumentsTree.isNativePath(path!!)) {
-            LichiiApplication.documentsTree!!.getFileSize(path)
+            CherimoyaApplication.documentsTree!!.getFileSize(path)
         } else {
             FileUtil.getFileSize(path)
         }
@@ -86,7 +86,7 @@ object NativeLibrary {
     @JvmStatic
     fun exists(path: String?): Boolean {
         return if (DocumentsTree.isNativePath(path!!)) {
-            LichiiApplication.documentsTree!!.exists(path)
+            CherimoyaApplication.documentsTree!!.exists(path)
         } else {
             FileUtil.exists(path, suppressLog = true)
         }
@@ -96,7 +96,7 @@ object NativeLibrary {
     @JvmStatic
     fun isDirectory(path: String?): Boolean {
         return if (DocumentsTree.isNativePath(path!!)) {
-            LichiiApplication.documentsTree!!.isDirectory(path)
+            CherimoyaApplication.documentsTree!!.isDirectory(path)
         } else {
             FileUtil.isDirectory(path)
         }
@@ -106,7 +106,7 @@ object NativeLibrary {
     @JvmStatic
     fun getParentDirectory(path: String): String =
         if (DocumentsTree.isNativePath(path)) {
-            LichiiApplication.documentsTree!!.getParentDirectory(path)
+            CherimoyaApplication.documentsTree!!.getParentDirectory(path)
         } else {
             path
         }
@@ -115,7 +115,7 @@ object NativeLibrary {
     @JvmStatic
     fun getFilename(path: String): String =
         if (DocumentsTree.isNativePath(path)) {
-            LichiiApplication.documentsTree!!.getFilename(path)
+            CherimoyaApplication.documentsTree!!.getFilename(path)
         } else {
             FileUtil.getFilename(Uri.parse(path))
         }
@@ -466,7 +466,7 @@ object NativeLibrary {
     }
 
     /**
-     * Logs the Lichii version, Android version and, CPU.
+     * Logs the Cherimoya version, Android version and, CPU.
      */
     external fun logDeviceInfo()
 

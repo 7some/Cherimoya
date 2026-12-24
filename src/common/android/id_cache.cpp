@@ -382,35 +382,35 @@ namespace Common::Android {
         return s_player_input_use_system_vibrator_field;
     }
 
-    jclass GetLichiiInputDeviceInterface() {
+    jclass GetCherimoyaInputDeviceInterface() {
         return s_lichii_input_device_interface;
     }
 
-    jmethodID GetLichiiDeviceGetName() {
+    jmethodID GetCherimoyaDeviceGetName() {
         return s_lichii_input_device_get_name;
     }
 
-    jmethodID GetLichiiDeviceGetGUID() {
+    jmethodID GetCherimoyaDeviceGetGUID() {
         return s_lichii_input_device_get_guid;
     }
 
-    jmethodID GetLichiiDeviceGetPort() {
+    jmethodID GetCherimoyaDeviceGetPort() {
         return s_lichii_input_device_get_port;
     }
 
-    jmethodID GetLichiiDeviceGetSupportsVibration() {
+    jmethodID GetCherimoyaDeviceGetSupportsVibration() {
         return s_lichii_input_device_get_supports_vibration;
     }
 
-    jmethodID GetLichiiDeviceVibrate() {
+    jmethodID GetCherimoyaDeviceVibrate() {
         return s_lichii_input_device_vibrate;
     }
 
-    jmethodID GetLichiiDeviceGetAxes() {
+    jmethodID GetCherimoyaDeviceGetAxes() {
         return s_lichii_input_device_get_axes;
     }
 
-    jmethodID GetLichiiDeviceHasKeys() {
+    jmethodID GetCherimoyaDeviceHasKeys() {
         return s_lichii_input_device_has_keys;
     }
 
@@ -611,7 +611,7 @@ void Initialize(JavaVM* vm, JNIEnv *env) {
     env->DeleteLocalRef(player_input_class);
 
     const jclass lichii_input_device_interface =
-        env->FindClass("io/github/zortos293/lichii/features/input/LichiiInputDevice");
+        env->FindClass("io/github/zortos293/lichii/features/input/CherimoyaInputDevice");
     s_lichii_input_device_interface =
         reinterpret_cast<jclass>(env->NewGlobalRef(lichii_input_device_interface));
     s_lichii_input_device_get_name =

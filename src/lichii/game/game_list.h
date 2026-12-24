@@ -88,8 +88,8 @@ public:
     void SetFilterFocus();
     GameListSearchField* SearchField() const;
     void SetFilterText(const QString& text);
-    void SetPlatform(Lichii::LibraryPlatform platform);
-    void SetLibrarySort(Lichii::LibrarySort sort);
+    void SetPlatform(Cherimoya::LibraryPlatform platform);
+    void SetLibrarySort(Cherimoya::LibrarySort sort);
     void RefreshLibraryOrder();
     void PlaySelected();
     QModelIndex SelectedGame() const;
@@ -128,10 +128,10 @@ public:
     [[nodiscard]] int BigPictureCarouselTileSize() const;
     [[nodiscard]] int BigPictureCarouselBadgeRow() const;
     void SetFormFactor(Spotlight::BigPictureFormFactor factor, qreal tv_scale = 1.0);
-    [[nodiscard]] Lichii::LibraryPlatform CurrentPlatform() const {
+    [[nodiscard]] Cherimoya::LibraryPlatform CurrentPlatform() const {
         return platform;
     }
-    [[nodiscard]] Lichii::LibrarySort CurrentSort() const;
+    [[nodiscard]] Cherimoya::LibrarySort CurrentSort() const;
     QAbstractItemView* CurrentView() const {
         return m_currentView;
     }
@@ -274,7 +274,7 @@ private:
     QPersistentModelIndex first_result;
     int result_count = 0;
     QString filter_text;
-    Lichii::LibraryPlatform platform = Lichii::LibraryPlatform::All;
+    Cherimoya::LibraryPlatform platform = Cherimoya::LibraryPlatform::All;
 
     struct ArtworkLookup {
         u64 program_id;

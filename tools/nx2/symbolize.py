@@ -5,7 +5,7 @@
   symbolize.py nx2-nightly-a80f231c6b -p windows-x86_64 --stack eden_log.txt
   symbolize.py --symbols <dir with the symbol files> 0x286f759
 
-Addresses are hex offsets from the module's load address, as in Lichii's "Host crash" line."""
+Addresses are hex offsets from the module's load address, as in Cherimoya's "Host crash" line."""
 
 import argparse
 import json
@@ -19,7 +19,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-REPO = "zortos293/lichii"
+REPO = "7some/Cherimoya"
 WORKFLOW = "release-binaries.yml"
 DRAFT = "symbols"
 MACHO_BASE = 0x100000000
@@ -316,7 +316,7 @@ def main():
     modules = load(args.symbols or fetch(args.items[0], args.platform, args.id), args.id)
     for (module, offset, _), symbols in zip(frames, symbolize(modules, frames)):
         print(f"{module}+{offset:#x}")
-        for function, position in symbols or [("??", "not in Lichii's symbols")]:
+        for function, position in symbols or [("??", "not in Cherimoya's symbols")]:
             print(f"    {function}\n        {position}")
 
 

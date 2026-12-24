@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -117,7 +117,7 @@ public:
 
         const QRect console = ConsoleRect(option, index);
         if (!console.isEmpty()) {
-            ConsoleBadge::Paint(*painter, console, Lichii::PlatformOf(index));
+            ConsoleBadge::Paint(*painter, console, Cherimoya::PlatformOf(index));
             rect.setRight(console.left() - 10);
         }
 
@@ -178,7 +178,7 @@ public:
             return true;
         }
         if (event->type() == QEvent::ToolTip && ConsoleRect(option, index).contains(event->pos())) {
-            QToolTip::showText(event->globalPos(), ConsoleBadge::Name(Lichii::PlatformOf(index)),
+            QToolTip::showText(event->globalPos(), ConsoleBadge::Name(Cherimoya::PlatformOf(index)),
                                view);
             return true;
         }
@@ -207,13 +207,13 @@ private:
     /// the symbols line up in a column.
     QRect ConsoleRect(const QStyleOptionViewItem& option, const QModelIndex& index) const {
         if (!console_badges || index.column() != GameListModel::COLUMN_NAME ||
-            Lichii::PlatformOf(index) == Lichii::LibraryPlatform::All) {
+            Cherimoya::PlatformOf(index) == Cherimoya::LibraryPlatform::All) {
             return {};
         }
-        const QSize widest = ConsoleBadge::Size(Lichii::LibraryPlatform::Switch2, false);
+        const QSize widest = ConsoleBadge::Size(Cherimoya::LibraryPlatform::Switch2, false);
         return {{option.rect.right() - 7 - widest.width(),
                  option.rect.center().y() - widest.height() / 2},
-                ConsoleBadge::Size(Lichii::PlatformOf(index), false)};
+                ConsoleBadge::Size(Cherimoya::PlatformOf(index), false)};
     }
 
     /// The library folder badge at the right of the name cell, before the Nextendo badge. It takes

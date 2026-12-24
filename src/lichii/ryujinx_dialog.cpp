@@ -181,7 +181,7 @@ RyujinxDialog::RyujinxDialog(std::filesystem::path lichii_path, std::filesystem:
         }
         return new SaveCard(label, SaveSummary(path), tint);
     };
-    m_keep_lichii = make_card(tr("Keep Lichii\u2019s save"), m_lichii, Spotlight::Color::Accent());
+    m_keep_lichii = make_card(tr("Keep Cherimoya\u2019s save"), m_lichii, Spotlight::Color::Accent());
     m_keep_lichii->setEnabled(std::filesystem::is_directory(m_lichii, ec));
     auto* keep_ryujinx = make_card(tr("Keep Ryujinx\u2019s save"), m_ryu, Spotlight::Color::Info());
     auto* group = new QButtonGroup(this);
@@ -215,7 +215,7 @@ RyujinxDialog::RyujinxDialog(std::filesystem::path lichii_path, std::filesystem:
     connect(buttons, &QDialogButtonBox::rejected, this, &RyujinxDialog::reject);
     connect(buttons, &QDialogButtonBox::accepted, this, [this] {
         if (m_keep_lichii->isChecked()) {
-            fromLichii();
+            fromCherimoya();
         } else {
             fromRyujinx();
         }
@@ -225,8 +225,8 @@ RyujinxDialog::RyujinxDialog(std::filesystem::path lichii_path, std::filesystem:
 
 RyujinxDialog::~RyujinxDialog() = default;
 
-void RyujinxDialog::fromLichii() {
-    if (QtCommon::FS::LinkRyujinx(m_lichii, m_ryu, Common::FS::RyujinxSaveOperation::FromLichii)) {
+void RyujinxDialog::fromCherimoya() {
+    if (QtCommon::FS::LinkRyujinx(m_lichii, m_ryu, Common::FS::RyujinxSaveOperation::FromCherimoya)) {
         accept();
     }
 }

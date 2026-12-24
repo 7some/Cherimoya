@@ -148,7 +148,7 @@ void DataDialog::UpdateTotal() {
     for (DataWidget* row : rows) {
         row->SetTotal(total);
     }
-    SetSubtitle(measured ? tr("%1 used by Lichii")
+    SetSubtitle(measured ? tr("%1 used by Cherimoya")
                                .arg(QString::fromStdString(
                                    FrontendCommon::DataManager::ReadableBytesSize(total)))
                          : tr("Calculating\u2026"));

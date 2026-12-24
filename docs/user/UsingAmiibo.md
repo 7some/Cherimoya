@@ -4,8 +4,8 @@ Use this guide to load Amiibo data into games on desktop.
 
 ## Prerequisites
 
-- Lichii configured for your platform.
-- Amiibo data in `.bin` format that you are authorized to copy and use (Lichii does not support `.nfc` files and does not provide Amiibo files).
+- Cherimoya configured for your platform.
+- Amiibo data in `.bin` format that you are authorized to copy and use (Cherimoya does not support `.nfc` files and does not provide Amiibo files).
 
 ## Steps
 

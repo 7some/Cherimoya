@@ -12,7 +12,7 @@ import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.activities.EmulationActivity
 import io.github.zortos293.lichii.utils.DirectoryInitialization
 import io.github.zortos293.lichii.utils.FileUtil
@@ -54,7 +54,7 @@ class Game(
         }
 
     val saveZipName: String
-        get() = "$title ${LichiiApplication.appContext.getString(R.string.save_data).lowercase()} - ${
+        get() = "$title ${CherimoyaApplication.appContext.getString(R.string.save_data).lowercase()} - ${
         LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
         }.zip"
 
@@ -65,7 +65,7 @@ class Game(
         get() = DirectoryInitialization.userDirectory + "/load/" + programIdHex + "/"
 
     val launchIntent: Intent
-        get() = Intent(LichiiApplication.appContext, EmulationActivity::class.java).apply {
+        get() = Intent(CherimoyaApplication.appContext, EmulationActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = Uri.parse(path)
         }

@@ -51,7 +51,7 @@ inline std::optional<Report> Decode(std::span<const std::uint8_t> bytes) {
     return report;
 }
 
-// J2LR v1, 28 little-endian bytes, Lichii -> JoyCon2Link on the sender's port:
+// J2LR v1, 28 little-endian bytes, Cherimoya -> JoyCon2Link on the sender's port:
 // magic, version, side (0=L, 1=R), u16 sequence, u16 time-to-live ms, u16 reserved,
 // f32 low amplitude, f32 low frequency Hz, f32 high amplitude, f32 high frequency Hz.
 // Amplitudes are 0..1 after the per-player vibration strength. The receiver stops the

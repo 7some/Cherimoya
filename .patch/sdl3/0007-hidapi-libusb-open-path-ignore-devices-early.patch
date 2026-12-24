@@ -1,4 +1,4 @@
-From: Lichii
+From: Cherimoya
 Subject: [PATCH] hidapi: skip ignored devices in the libusb hid_open_path too
 
 hid_open_path() reads the active configuration of every USB device until one

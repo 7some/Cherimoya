@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -13,7 +13,7 @@
 class QAbstractButton;
 class QLabel;
 
-/// The question whether Lichii may send automatic reports (Paper: 07 · Lichii · First start). It
+/// The question whether Cherimoya may send automatic reports (Paper: 07 · Cherimoya · First start). It
 /// covers the window, and no answer has the focus, so a stray key can't give one.
 class AutomaticReportsQuestion final : public QDialog {
     Q_OBJECT
@@ -31,7 +31,7 @@ private:
     void Follow();
 };
 
-/// Everything an automatic report holds (Paper: 10 · Lichii · After a crash, View report).
+/// Everything an automatic report holds (Paper: 10 · Cherimoya · After a crash, View report).
 class AutomaticReportView final : public Spotlight::Dialog {
     Q_OBJECT
 

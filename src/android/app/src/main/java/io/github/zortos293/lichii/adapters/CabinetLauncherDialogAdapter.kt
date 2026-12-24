@@ -10,7 +10,7 @@ import androidx.navigation.fragment.findNavController
 import io.github.zortos293.lichii.HomeNavigationDirections
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.DialogListItemBinding
 import io.github.zortos293.lichii.model.CabinetMode
 import io.github.zortos293.lichii.adapters.CabinetLauncherDialogAdapter.CabinetModeViewHolder
@@ -48,7 +48,7 @@ class CabinetLauncherDialogAdapter(val fragment: Fragment) :
             NativeLibrary.setCurrentAppletId(AppletInfo.Cabinet.appletId)
             NativeLibrary.setCabinetMode(mode.id)
             val appletGame = Game(
-                title = LichiiApplication.appContext.getString(R.string.cabinet_applet),
+                title = CherimoyaApplication.appContext.getString(R.string.cabinet_applet),
                 path = appletPath
             )
             val action = HomeNavigationDirections.actionGlobalEmulationActivity(appletGame)

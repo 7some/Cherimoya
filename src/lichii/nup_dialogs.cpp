@@ -1067,7 +1067,7 @@ ArchiveConvertDialog::ArchiveConvertDialog(Format format_, bool offer_other, QWi
     if (metrics.active) {
         setWindowTitle(tr("Convert to a single file · %1").arg(nup ? tr("NUP") : tr("NX")));
         auto* nup_choice = new Spotlight::GameDialogChoice(
-            metrics, tr("NUP"), tr("Lichii archive for loose dumps. Fast to load, keeps updates."),
+            metrics, tr("NUP"), tr("Cherimoya archive for loose dumps. Fast to load, keeps updates."),
             card);
         auto* nx_choice = new Spotlight::GameDialogChoice(
             metrics, tr("NX"), tr("Compressed archive from a dump, NUP, NSP or XCI."), card);
@@ -1088,7 +1088,7 @@ ArchiveConvertDialog::ArchiveConvertDialog(Format format_, bool offer_other, QWi
     formats->setSpacing(12);
     auto* nup_card = new FormatCard(
         QStringLiteral("archive"), tr("NUP"),
-        tr("Lichii archive for loose dumps. Fast to load, keeps updates."), nup, card);
+        tr("Cherimoya archive for loose dumps. Fast to load, keeps updates."), nup, card);
     auto* nx_card = new FormatCard(QStringLiteral("cube"), tr("NX"),
                                    tr("Compressed archive from a dump, NUP, NSP or XCI."), !nup,
                                    card);
@@ -1691,7 +1691,7 @@ ArchiveEditDialog::ArchiveEditDialog(Format format_, const std::filesystem::path
     body->addLayout(details);
 
     body->addWidget(NoteStrip(tr("Writes into the archive file. Game data stays untouched. "
-                                 "Lichii-only artwork lives in Game settings → Artwork."),
+                                 "Cherimoya-only artwork lives in Game settings → Artwork."),
                               card));
     AddButtons(tr("Save to file"), QStringLiteral("floppy-disk"),
                metrics.active ? nullptr

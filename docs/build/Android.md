@@ -12,10 +12,10 @@
 * **[Vulkan SDK](https://vulkan.lunarg.com/sdk/home#windows)** - **Make sure to select Latest SDK.**
   * A convenience script to install the latest SDK is provided in `tools\windows\install-vulkan-sdk.ps1`.
 
-## Cloning Lichii with Git
+## Cloning Cherimoya with Git
 
 ```sh
-git clone https://github.com/zortos293/Lichii.git
+git clone https://github.com/7some/Cherimoya.git
 ```
 
 ## Building

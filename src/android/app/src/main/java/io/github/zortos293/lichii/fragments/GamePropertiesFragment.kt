@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 import io.github.zortos293.lichii.HomeNavigationDirections
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.adapters.GamePropertiesAdapter
 import io.github.zortos293.lichii.databinding.FragmentGamePropertiesBinding
 import io.github.zortos293.lichii.features.DocumentProvider
@@ -463,7 +463,7 @@ class GamePropertiesFragment : Fragment() {
                                     negativeAction = {
                                         File(args.game.saveDir).deleteRecursively()
                                         Toast.makeText(
-                                            LichiiApplication.appContext,
+                                            CherimoyaApplication.appContext,
                                             R.string.save_data_deleted_successfully,
                                             Toast.LENGTH_SHORT
                                         ).show()
@@ -502,7 +502,7 @@ class GamePropertiesFragment : Fragment() {
                                     positiveAction = {
                                         shaderCacheDir.deleteRecursively()
                                         Toast.makeText(
-                                            LichiiApplication.appContext,
+                                            CherimoyaApplication.appContext,
                                             R.string.cleared_shaders_successfully,
                                             Toast.LENGTH_SHORT
                                         ).show()
@@ -527,7 +527,7 @@ class GamePropertiesFragment : Fragment() {
                                     positiveAction = {
                                         NativeLibrary.playTimeManagerResetProgramPlayTime(args.game.programId)
                                         Toast.makeText(
-                                            LichiiApplication.appContext,
+                                            CherimoyaApplication.appContext,
                                             R.string.playtime_reset_successfully,
                                             Toast.LENGTH_SHORT
                                         ).show()
@@ -617,7 +617,7 @@ class GamePropertiesFragment : Fragment() {
                             return@withContext
                         }
                         Toast.makeText(
-                            LichiiApplication.appContext,
+                            CherimoyaApplication.appContext,
                             getString(R.string.save_file_imported_success),
                             Toast.LENGTH_LONG
                         ).show()
@@ -627,7 +627,7 @@ class GamePropertiesFragment : Fragment() {
                     cacheSaveDir.deleteRecursively()
                 } catch (e: Exception) {
                     Toast.makeText(
-                        LichiiApplication.appContext,
+                        CherimoyaApplication.appContext,
                         getString(R.string.fatal_error),
                         Toast.LENGTH_LONG
                     ).show()

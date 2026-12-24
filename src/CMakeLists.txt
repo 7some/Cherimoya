@@ -6,7 +6,7 @@
 # Enable modules to include each other's files
 include_directories(.)
 
-# Extra compiler options scoped strictly to Lichii's own targets (including dynarmic) so CI can
+# Extra compiler options scoped strictly to Cherimoya's own targets (including dynarmic) so CI can
 # apply ThinLTO, PGO, and embedded debug symbols to src/ without compiling bundled third-party
 # externals into bitcode or emitting thousands of external PGO warnings. Appended directly to
 # directory-scoped CMAKE_{C,CXX}_FLAGS rather than add_compile_options so repeated flags like
@@ -355,16 +355,16 @@ endfunction()
 if (LICHII_CMD)
     add_subdirectory(lichii_cmd)
     set_target_properties(lichii-cmd PROPERTIES OUTPUT_NAME "eden-cli")
-    lichii_add_version_info(lichii-cmd "Lichii command line" eden-cli.exe)
+    lichii_add_version_info(lichii-cmd "Cherimoya command line" eden-cli.exe)
 endif()
 
 if (ENABLE_QT)
     add_subdirectory(qt_common)
     add_subdirectory(lichii)
-    lichii_add_version_info(lichii "Lichii" lichii.exe)
+    lichii_add_version_info(lichii "Cherimoya" lichii.exe)
     if (WIN32 AND ENABLE_UPDATE_CHECKER)
         add_subdirectory(updater)
-        lichii_add_version_info(lichii-updater "Lichii update installer" lichii-updater.exe)
+        lichii_add_version_info(lichii-updater "Cherimoya update installer" lichii-updater.exe)
     endif()
 endif()
 

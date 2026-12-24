@@ -109,8 +109,8 @@ void CheckFreshProfile() {
     CHECK(values.nvdec_emulation.GetValue() == Settings::NvdecEmulation::Gpu);
     CHECK(values.async_presentation.GetValue());
     CHECK(values.use_asynchronous_shaders.GetValue());
-    CHECK(values.device_name.GetValue() == "Lichii");
-    CHECK(values.eden_username.GetValue() == "Lichii");
+    CHECK(values.device_name.GetValue() == "Cherimoya");
+    CHECK(values.eden_username.GetValue() == "Cherimoya");
 }
 
 void CheckLegacyProfile() {
@@ -270,8 +270,8 @@ TEST_CASE("Existing default markers and missing keys keep their historical value
                         "nvdec_emulation={}\nnvdec_emulation\\default=true\n"
                         "async_presentation=true\nasync_presentation\\default=true\n"
                         "use_asynchronous_shaders=true\nuse_asynchronous_shaders\\default=true\n"
-                        "[System]\ndevice_name=Lichii\ndevice_name\\default=true\n"
-                        "[WebService]\neden_username=Lichii\neden_username\\default=true\n",
+                        "[System]\ndevice_name=Cherimoya\ndevice_name\\default=true\n"
+                        "[WebService]\neden_username=Cherimoya\neden_username\\default=true\n",
                         u32(Settings::ScalingFilter::Fsr3), u32(Settings::GpuAccuracy::Low),
                         u32(Settings::NvdecEmulation::Gpu));
     }

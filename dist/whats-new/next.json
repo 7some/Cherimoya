@@ -1,15 +1,15 @@
 {
-  "summary": "Send bug reports from inside Lichii, fixes for Hogwarts Legacy, Super Mario Galaxy 2, Minecraft and Fast Fusion, an optional Big Picture mode, and less CPU work in many games.",
+  "summary": "Send bug reports from inside Cherimoya, fixes for Hogwarts Legacy, Super Mario Galaxy 2, Minecraft and Fast Fusion, an optional Big Picture mode, and less CPU work in many games.",
   "changes": [
     {
       "icon": "bug",
-      "title": "Send a bug report from inside Lichii",
-      "body": "Press Ctrl+F12 or choose Help → Report a Bug to send a report straight to Lichii's private server. It is not anonymous: the panel lists what is in it before you send. You can save it on your PC instead."
+      "title": "Send a bug report from inside Cherimoya",
+      "body": "Press Ctrl+F12 or choose Help → Report a Bug to send a report straight to Cherimoya's private server. It is not anonymous: the panel lists what is in it before you send. You can save it on your PC instead."
     },
     {
       "icon": "bug",
       "title": "Automatic reports, if you want them",
-      "body": "Lichii asks once whether it may send a small anonymized report when a game crashes or won't start. It is off until you say yes. You can read and delete sent reports, or change your answer, in Settings under Diagnostics."
+      "body": "Cherimoya asks once whether it may send a small anonymized report when a game crashes or won't start. It is off until you say yes. You can read and delete sent reports, or change your answer, in Settings under Diagnostics."
     },
     {
       "icon": "gamepad",

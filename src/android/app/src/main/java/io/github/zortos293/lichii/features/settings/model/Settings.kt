@@ -4,7 +4,7 @@
 package io.github.zortos293.lichii.features.settings.model
 
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 
 object Settings {
     enum class MenuTag(val titleId: Int = 0) {
@@ -34,7 +34,7 @@ object Settings {
     }
 
     fun getPlayerString(player: Int): String =
-        LichiiApplication.appContext.getString(R.string.preferences_player, player)
+        CherimoyaApplication.appContext.getString(R.string.preferences_player, player)
 
     fun GetDebugKnobAt(index: Int): Boolean {
         return io.github.zortos293.lichii.NativeLibrary.GetDebugKnobAt(index)

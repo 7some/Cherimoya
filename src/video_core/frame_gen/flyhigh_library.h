@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // FlyHigh frame generation (https://github.com/getflyhigh/flyhigh-engine) runs in its own library,
-// flyhigh.dll / libflyhigh.so beside Lichii, loaded when the frame generation type is chosen. The
+// flyhigh.dll / libflyhigh.so beside Cherimoya, loaded when the frame generation type is chosen. The
 // library is Apache-2.0; its model is CC BY-NC 4.0 and is kept in the user directory.
 
 #pragma once

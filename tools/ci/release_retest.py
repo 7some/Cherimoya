@@ -148,7 +148,7 @@ def retest_issue(api, number, release, dry_run):
     if not notified_at and not dry_run:
         tag, url = release["tag_name"], release["html_url"]
         body = (
-            f"Lichii [{tag}]({url}) is out. Please check whether this still happens on {tag}.\n\n"
+            f"Cherimoya [{tag}]({url}) is out. Please check whether this still happens on {tag}.\n\n"
             "If it does, reply here within 7 days. A new log from **Help → Report a Bug** helps. "
             "Otherwise we'll close this issue as not planned. If it still happens later, "
             f"you can ask us to reopen it or file a new issue.\n\n{marker}"

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -102,7 +102,7 @@ constexpr auto LinuxModules = std::to_array<std::string_view>({
     "libQt6Widgets", "libQt6WaylandClient", "libQt6XcbQpa", "libcrypto", "libssl",
 });
 
-/// The names Lichii gives its threads.
+/// The names Cherimoya gives its threads.
 constexpr auto ThreadNames = std::to_array<std::string_view>({
     "main", "AudioManager", "AudioRenderSystemManager", "BugReportUpload", "CPUCore_0",
     "CPUCore_1", "CPUCore_2", "CPUCore_3", "CPUThread", "DSP_AudioRenderer_Main",
@@ -320,7 +320,7 @@ std::string Code(std::string_view text) {
     return exception || Holds(names, text) ? std::string{text} : std::string{};
 }
 
-/// A source file of Lichii, which all have such names.
+/// A source file of Cherimoya, which all have such names.
 std::string Source(std::string_view text) {
     const std::string_view name = text.substr(0, text.find('.'));
     const std::string_view type = text.substr(name.size());

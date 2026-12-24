@@ -40,16 +40,16 @@ is reached. Little of it is ever written to disk: what runs out is the limit, no
    use the system-wide figure.
 
 On an RX 6750 GRE with 16 GB of RAM, a 31.9 GB commit limit failed 25 pipelines in Ocarina of
-Time's intro, and 53.9 GB failed none ([#462](https://github.com/zortos293/Lichii/issues/462)).
+Time's intro, and 53.9 GB failed none ([#462](https://github.com/7some/Cherimoya/issues/462)).
 
 ## Linux / Steam Deck: crashes on loading screens
 
 *Platform(s) Affected*: **Linux**, especially the Steam Deck (SteamOS) and other
 16 GB handhelds.
 
-**Symptoms:** Lichii closes during a loading screen or when entering a new zone
+**Symptoms:** Cherimoya closes during a loading screen or when entering a new zone
 (in Ocarina of Time, a zone load). The process is gone rather than frozen, and
-the journal shows earlyoom sending SIGTERM/SIGKILL to `AppRun` (the Lichii
+the journal shows earlyoom sending SIGTERM/SIGKILL to `AppRun` (the Cherimoya
 AppImage) with swap essentially full, for example:
 
 ```text
@@ -58,12 +58,12 @@ earlyoom: low memory! at or below SIGTERM limits: mem  2.70%, swap  4.75%
 earlyoom: sending SIGTERM to process ... uid 1000 "AppRun": ... VmRSS 5445 MiB, cmdline ".../lichii.AppImage"
 ```
 
-**Cause:** A Switch 2 game can push Lichii's resident memory to around 5.5–6.5
+**Cause:** A Switch 2 game can push Cherimoya's resident memory to around 5.5–6.5
 GiB during loads. On a Steam Deck, usable RAM is about 14.5 GiB, zram is about
 7.2 GB, and the stock `/home/swapfile` is only 1 GiB (8.2 GB of swap in total).
-When that swap fills, earlyoom kills Lichii.
+When that swap fills, earlyoom kills Cherimoya.
 
-**Fix:** enlarge `/home/swapfile` to 16 GiB. Leave zram alone. Close Lichii
+**Fix:** enlarge `/home/swapfile` to 16 GiB. Leave zram alone. Close Cherimoya
 first, and make sure `/home` has enough free space for a fully allocated 16 GiB
 file.
 
@@ -101,16 +101,16 @@ Do not change `vm.compaction_proactiveness`, `vm.page_lock_unfairness`, or
 `khugepaged` defrag. Setting those to 0, 1, and 0 caused heavy stutter on a
 Steam Deck; the SteamOS defaults (20, 5, and 1) should be left alone.
 
-On a Steam Deck with SteamOS 3.9.5 and Lichii nx2 build 386, growing
+On a Steam Deck with SteamOS 3.9.5 and Cherimoya nx2 build 386, growing
 `/home/swapfile` to 16 GiB stopped the loading-screen earlyoom kills, with zram
-left at 7.2 GB ([#2172](https://github.com/zortos293/Lichii/issues/2172)).
+left at 7.2 GB ([#2172](https://github.com/7some/Cherimoya/issues/2172)).
 
 ## This mod only works on an Emulator
 
 - Enable RNG seed
 - Set RNG seed to 0
 
-## Lichii Fails to Launch on Windows and Leaves No Logs
+## Cherimoya Fails to Launch on Windows and Leaves No Logs
 
 *Platform(s) Affected*: **Windows**
 
@@ -120,7 +120,7 @@ left at 7.2 GB ([#2172](https://github.com/zortos293/Lichii/issues/2172)).
 
 #### Missing Microsoft Visual C++ Redistributable
 
-Lichii requires the latest Microsoft Visual C++ Redistributable runtime on Windows.
+Cherimoya requires the latest Microsoft Visual C++ Redistributable runtime on Windows.
 
 1. Download and install the [Latest Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022) for your architecture.
 2. Reboot Windows and launch `lichii.exe` again.

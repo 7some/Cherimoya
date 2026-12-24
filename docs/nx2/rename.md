@@ -1,7 +1,7 @@
 # Renaming inherited yuzu names
 
-Lichii inherits code from yuzu through Eden and Eglantine. The yuzu project name is replaced
-with Lichii in code, build files, paths, user-visible text and documentation. Copyright and
+Cherimoya inherits code from yuzu through Eden and Eglantine. The yuzu project name is replaced
+with Cherimoya in code, build files, paths, user-visible text and documentation. Copyright and
 licence notices stay exactly as they are, and so does anything that existing user data,
 caches or build directories depend on.
 
@@ -37,7 +37,7 @@ there are renamed).
 - **attribution**: copyright notices and statements of where the code comes from. Removing
   them would break the GPL.
 - **compat**: on-disk names, file magics, protocol strings and old option names that existing
-  installs depend on. Lichii keeps reading them.
+  installs depend on. Cherimoya keeps reading them.
 - **removed**: text that was deleted rather than renamed. A KEEP pattern stops `apply` from
   rewriting it if an upstream sync brings it back, and `check --strict` fails on it, with the
   reason saying what to delete.
@@ -101,15 +101,15 @@ example `YUZU_TESTS` -> `LICHII_TESTS`, `YUZU_CMD` -> `LICHII_CMD`, `YUZU_ROOM` 
 |---|---|
 | package and namespace `org.yuzu.yuzu_emu` | `io.github.zortos293.lichii` |
 | JNI exports `Java_org_yuzu_yuzu_1emu_*` | `Java_io_github_zortos293_lichii_*` |
-| `YuzuApplication`, `Yuzu*` classes, `Theme.Yuzu.*` | `LichiiApplication`, `Lichii*`, `Theme.Lichii.*` |
+| `YuzuApplication`, `Yuzu*` classes, `Theme.Yuzu.*` | `CherimoyaApplication`, `Cherimoya*`, `Theme.Cherimoya.*` |
 | `ic_yuzu`, `ic_yuzu_splash` | `ic_lichii`, `ic_lichii_splash` |
 
 The applicationId `dev.eden.eden_emulator` was never a yuzu name and is unchanged.
 
 ### Identifiers and text
 
-Identifiers become `lichii`, `Lichii` and `LICHII` in the case they had, or a neutral name where
-Lichii reads wrong. In documentation and comments the project name yuzu or Yuzu becomes Lichii.
+Identifiers become `lichii`, `Cherimoya` and `LICHII` in the case they had, or a neutral name where
+Cherimoya reads wrong. In documentation and comments the project name yuzu or Yuzu becomes Cherimoya.
 
 ## Kept names
 
@@ -118,7 +118,7 @@ Each remaining yuzu is listed by `check -v` with its class and reason.
 - `YUZU_<name>`, `-DYUZU_*`: old CMake option names `LegacyOptions.cmake` still reads (compat).
 - `YuzuRoom-BanList-1`: ban list file magic of existing room ban lists (compat).
 - `yuzucach`: shader cache file magic in existing caches (compat).
-- Lineage statements naming yuzu among the projects Lichii builds on, and copyright notices
+- Lineage statements naming yuzu among the projects Cherimoya builds on, and copyright notices
   (attribution).
 - References to the separate yuzu emulator in the user docs: Steam ROM Manager's
   "Nintendo Switch - Yuzu" preset, the `ikuzen/yuzu-hdr-multiplayer-dedicated` Docker image,

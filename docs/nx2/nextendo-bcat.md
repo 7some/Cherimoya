@@ -2,7 +2,7 @@
 
 BCAT is the Switch service that keeps a per-game delivery cache: battle schedules, news,
 events and data tables that change without a game update. With online play through Nextendo
-on (Configure > Network > "Play online through Nextendo Network"), Lichii downloads each game's
+on (Configure > Network > "Play online through Nextendo Network"), Cherimoya downloads each game's
 cache from nextendo.network before the game boots. The game reads it through the `bcat:*`
 services. With Nextendo off, nothing is downloaded and the services read whatever the cache folder
 already holds, as before.
@@ -15,22 +15,22 @@ service fixes follow citron-nextendo's `src/core/hle/service/bcat/`.
 
 ```
 GET https://nextendo.network/api/bcat/<title id, 16 hex digits>
-User-Agent: Lichii/<version>
+User-Agent: Cherimoya/<version>
 X-Nextendo-Client-Id: <nextendo_client_id>
 ```
 
-The route is public. Lichii sends no account token, and a sign-in changes nothing here. The
+The route is public. Cherimoya sends no account token, and a sign-in changes nothing here. The
 request goes from the host directly over HTTPS with certificate checks. It doesn't go through the
 emulated network or its DNS redirection, and it counts against the Nextendo request budget.
 The whole check, a Scarlet fallback included, has 15 seconds.
 
-| Status | Meaning | What Lichii does |
+| Status | Meaning | What Cherimoya does |
 | --- | --- | --- |
 | 200 | `application/zip`: the title's whole delivery cache | Installs it when its SHA-256 differs from the installed one, or the cache has no directories |
 | 204 | Nothing is published for the title | Keeps the local cache |
 | other, or unreachable | | Keeps the local cache and boots anyway |
 
-Pokémon Scarlet (`0100A3D008C5C000`) shares Violet's event: when Scarlet gets 204 or 404, Lichii
+Pokémon Scarlet (`0100A3D008C5C000`) shares Violet's event: when Scarlet gets 204 or 404, Cherimoya
 asks for Violet's (`01008F6008C5E000`) and installs it into Scarlet's folder. System titles
 (`0100000000000000` to `0100000000001FFF`) are never asked for.
 
@@ -38,7 +38,7 @@ asks for Violet's (`01008F6008C5E000`) and installs it into Scarlet's folder. Sy
 
 A ZIP whose entries are `<directory>/<file>`, nothing at the root and nothing deeper. There is
 no encryption or signature at this layer; files the game encrypts itself (Splatoon 3's
-`.pack.zs.enc`) are stored unchanged. Lichii rejects the whole package, and keeps the old cache,
+`.pack.zs.enc`) are stored unchanged. Cherimoya rejects the whole package, and keeps the old cache,
 when any of these holds:
 
 - a name is empty, over 31 characters, ends with `.`, or uses a character the bcat services

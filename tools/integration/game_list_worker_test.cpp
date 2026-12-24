@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii contributors
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // A cold scan adds each game's row, and its path for HOME, as soon as it is read, and says the

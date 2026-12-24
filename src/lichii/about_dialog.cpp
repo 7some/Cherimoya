@@ -146,7 +146,7 @@ AboutDialog::AboutDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     const auto lichii_build_version = override_build.empty() ? lichii_build : override_build;
 
     setObjectName(QStringLiteral("AboutDialog"));
-    setWindowTitle(tr("About Lichii"));
+    setWindowTitle(tr("About Cherimoya"));
     const Spotlight::ToolsDialogLayout look(this);
     if (look.active) {
         SetIcon(u"info", Spotlight::Color::Accent());
@@ -169,7 +169,7 @@ AboutDialog::AboutDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     auto* identity = new QVBoxLayout;
     identity->setSpacing(4);
     const auto label = QString::fromUtf8(Common::g_build_label);
-    auto* name = new QLabel(label.isEmpty() ? QStringLiteral("Lichii") : label, this);
+    auto* name = new QLabel(label.isEmpty() ? QStringLiteral("Cherimoya") : label, this);
     name->setFont(Spotlight::DisplayFont(look.active ? look.Px(25, 17, 18)
                                                      : label.isEmpty() ? 34 : 19));
     name->setWordWrap(true);
@@ -200,7 +200,7 @@ AboutDialog::AboutDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     const auto copy = Spotlight::Font(look.active ? look.Px(21, 14, 15) : 13, 400);
     const auto ink = look.active ? Spotlight::Color::TextSoft() : Spotlight::Color::TextSecondary();
     auto* about = AboutLabel(this, QStringLiteral("labelAbout"), copy, ink);
-    about->setText(tr("Lichii is an experimental open-source emulator for the Nintendo Switch 2, "
+    about->setText(tr("Cherimoya is an experimental open-source emulator for the Nintendo Switch 2, "
                       "based on Eglantine and Eden.\n\nThis software should not be used to play "
                       "games you have not legally obtained."));
     layout->addWidget(about);
@@ -238,7 +238,7 @@ AboutDialog::AboutDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     layout->addWidget(links);
 
     auto* liability = AboutLabel(this, QStringLiteral("labelLiability"), copy, ink);
-    liability->setText(tr("\"Nintendo Switch\" is a trademark of Nintendo. Lichii is not "
+    liability->setText(tr("\"Nintendo Switch\" is a trademark of Nintendo. Cherimoya is not "
                           "affiliated with Nintendo in any way."));
     layout->addWidget(liability);
 

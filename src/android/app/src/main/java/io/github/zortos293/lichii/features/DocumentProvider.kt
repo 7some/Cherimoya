@@ -15,13 +15,13 @@ import android.webkit.MimeTypeMap
 import java.io.*
 import io.github.zortos293.lichii.BuildConfig
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.getPublicFilesDir
 import io.github.zortos293.lichii.utils.FileUtil
 
 class DocumentProvider : DocumentsProvider() {
     private val baseDirectory: File
-        get() = File(LichiiApplication.application.getPublicFilesDir().canonicalPath)
+        get() = File(CherimoyaApplication.application.getPublicFilesDir().canonicalPath)
 
     companion object {
         private val DEFAULT_ROOT_PROJECTION: Array<String> = arrayOf(

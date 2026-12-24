@@ -47,7 +47,7 @@ struct DlssgSession {
 }
 
 /// The frame generation that runs: the chosen type, except that NVIDIA DLSS Frame Generation
-/// gives way to Lichii Optical Flow Frame Generation while it is blocked.
+/// gives way to Cherimoya Optical Flow Frame Generation while it is blocked.
 [[nodiscard]] constexpr Settings::FrameGenType ActiveFrameGenType(Settings::FrameGenType chosen,
                                                                   DlssgBlock block) {
     if (chosen == Settings::FrameGenType::NvidiaDlssG && block != DlssgBlock::None) {

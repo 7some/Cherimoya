@@ -214,7 +214,7 @@ HttpResult HttpGet(const std::string& full_url, std::chrono::steady_clock::time_
         client.set_follow_location(true);
         Common::Net::ConfigureCaStore(client);
         const httplib::Headers headers{
-            {"User-Agent", fmt::format("Lichii/{}", Common::g_build_version)}};
+            {"User-Agent", fmt::format("Cherimoya/{}", Common::g_build_version)}};
         // Stops a download in progress as soon as cancel is set, not only at the deadline.
         auto res = client.Get(path, headers, [&cancel](size_t, size_t) { return !cancel.load(); });
         if (!res) {

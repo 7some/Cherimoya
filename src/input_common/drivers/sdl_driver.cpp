@@ -127,7 +127,7 @@ SDL_GamepadBinding FindBinding(const GamepadBindings& bindings, Predicate matche
 
 /// Bit mask of the joystick axes the gamepad mapping reads reversed for a stick. Apple's
 /// GameController backend reports stick Y up-positive and reverses it in the mapping it
-/// generates, while Lichii reads joystick axes in SDL's down-positive convention (#1399).
+/// generates, while Cherimoya reads joystick axes in SDL's down-positive convention (#1399).
 u64 GetReversedStickAxes([[maybe_unused]] const GamepadBindings& bindings) {
 #ifdef __APPLE__
     u64 reversed = 0;
@@ -1303,15 +1303,15 @@ namespace {
 // JoyCon2Link Direct: leave the Joy-Con 2 hands to JoyCon2Link.
 //
 // With Controls -> Advanced -> JoyCon2Link Direct on, JoyCon2Link owns the Joy-Con 2 hands and sends
-// their buttons, sticks and motion to Lichii itself. SDL's Switch 2 HIDAPI driver would also open the
+// their buttons, sticks and motion to Cherimoya itself. SDL's Switch 2 HIDAPI driver would also open the
 // hands' USB vendor interface (MI_01) through libusb, which stops JoyCon2Link from setting the player
 // LEDs and starting USB motion while the hands sit in the charging grip, and would add a second copy of
 // their input. So, only while that setting is on, SDL is told in code, before SDL_Init, to ignore the
 // two Joy-Con 2 devices (SDL's Switch 2 HIDAPI driver stays on: it also serves the USB Switch 2 Pro
 // Controller and the Switch 2 GameCube controller, which JoyCon2Link does not replace). Override
-// priority makes this hold however Lichii is launched (a Steam non-Steam game, a shortcut, a script),
+// priority makes this hold however Cherimoya is launched (a Steam non-Steam game, a shortcut, a script),
 // whatever the environment says. With Direct off none of this runs and SDL behaves as stock. SDL
-// starts once per Lichii start, so a change of the setting applies the next time Lichii starts.
+// starts once per Cherimoya start, so a change of the setting applies the next time Cherimoya starts.
 constexpr const char* kJoyCon2LinkHidapiIgnoreHint = "SDL_HIDAPI_IGNORE_DEVICES";
 constexpr const char* kJoyCon2LinkGamepadIgnoreHint = "SDL_GAMECONTROLLER_IGNORE_DEVICES";
 // Joy-Con 2 (R) 057E:2066 and Joy-Con 2 (L) 057E:2067. USB and Bluetooth LE use the same IDs.
@@ -1374,7 +1374,7 @@ void ApplyJoyCon2LinkDirectHints(bool direct) {
 SDLDriver::SDLDriver(std::string input_engine_) : InputEngine(std::move(input_engine_)) {
     // Set our application name. Passed to DBus by SDL and visible to the user through their
     // desktop environment, and read by the audio backends to name the audio stream.
-    SDL_SetHint(SDL_HINT_APP_NAME, "Lichii");
+    SDL_SetHint(SDL_HINT_APP_NAME, "Cherimoya");
 
     // Disable raw input. When enabled this setting causes SDL to die when a web applet opens
     SDL_SetHint(SDL_HINT_JOYSTICK_RAWINPUT, Settings::values.enable_raw_input ? "1" : "0");

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <catch2/catch_test_macros.hpp>
@@ -86,7 +86,7 @@ FileSys::Nup::GameSource MakeSource() {
     base.exefs = exefs("base main");
     base.romfs = Dir("romfs", {File("a.bin", "base a"), File("same.bin", "unchanged")},
                      {Dir("data", {File("x.txt", "x")}), Dir("empty", {})});
-    base.nacp = Nacp("Fixture Game", "Lichii Fixtures", "1.0.0");
+    base.nacp = Nacp("Fixture Game", "Cherimoya Fixtures", "1.0.0");
     base.icon = Bytes("\xFF\xD8\xFF\xE0 icon");
     // The update's tree is the base with the update applied.
     FileSys::Nup::SourcePackage update{.kind = FileSys::Nup::SourceKind::Update,
@@ -97,7 +97,7 @@ FileSys::Nup::GameSource MakeSource() {
                        {File("a.bin", "update a"), File("same.bin", "unchanged"),
                         File("new.bin", "new")},
                        {Dir("data", {File("x.txt", "x")})});
-    update.nacp = Nacp("Fixture Game", "Lichii Fixtures", "1.1.0");
+    update.nacp = Nacp("Fixture Game", "Cherimoya Fixtures", "1.1.0");
     FileSys::Nup::SourcePackage addon{.kind = FileSys::Nup::SourceKind::AddOn,
                                       .title_id = AddOnId,
                                       .version = 1};
@@ -153,7 +153,7 @@ TEST_CASE("Convert to NUP keeps the base, the changed update files and the add-o
     REQUIRE(packages[0].kind == NupContainer::PackageKind::Base);
     REQUIRE(packages[0].title_id == ProgramId);
     REQUIRE(packages[0].title_name == "Fixture Game");
-    REQUIRE(packages[0].publisher == "Lichii Fixtures");
+    REQUIRE(packages[0].publisher == "Cherimoya Fixtures");
     REQUIRE(packages[0].icon == Bytes("\xFF\xD8\xFF\xE0 icon"));
     REQUIRE(packages[1].kind == NupContainer::PackageKind::Update);
     REQUIRE(packages[1].version == 65536);

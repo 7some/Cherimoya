@@ -9,13 +9,13 @@ This FAQ will serve as a general quick question and answer simple questions.
 No - The only emulator that has this kind of functionality is *Ryujinx* and it's forks.  This solution requires loading a custom module on a modded switch console to work.
 
 ### Can I Play Online Games?
-Lichii's local-wireless rooms and third-party online services are separate features. Nextendo is
+Cherimoya's local-wireless rooms and third-party online services are separate features. Nextendo is
 an independently operated community service, not Nintendo's online service. When enabled,
 supported games connect to Nextendo and send it a Nextendo game token. Compatibility and account
 requirements depend on that service. This does not grant access to Nintendo's services or imply
 Nintendo's authorization or endorsement.
 
-When Lichii detects a connection to Nextendo game services, it sets game speed to 100% and
+When Cherimoya detects a connection to Nextendo game services, it sets game speed to 100% and
 Switch 2 guest VSync to 60 Hz. This includes online menus and lobbies. The lock stays on while
 those connections or replies from their peers are active and for 10 seconds after the last activity.
 Your speed and FPS settings return after that. Host refresh rate and frame generation are not
@@ -213,7 +213,7 @@ Use this guide when you need to determine the connection information for the Pub
 ### Method 1: Grabbing the Address from the Log File
 1. Open Eden and Connect to the room you want to identify.
     1. See the *Joining a Multiplayer Room* section for instructions on how to do so if you need them.
-2. Open your Lichii configuration directory (`%APPDATA%\lichii\config` on Windows, `~/.config/lichii` on Linux/macOS, or `user/config` for portable installs; see [The Basics](./Basics.md#configuration-directories)).
+2. Open your Cherimoya configuration directory (`%APPDATA%\lichii\config` on Windows, `~/.config/lichii` on Linux/macOS, or `user/config` for portable installs; see [The Basics](./Basics.md#configuration-directories)).
 3. Open the the **qt-config.ini** file in a text editor.
 4. Search for the following keys: 
     1. `Multiplayer\ip=` 

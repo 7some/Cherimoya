@@ -33,7 +33,7 @@ PREP = ("text_bytes", "planned", "compiled", "guest_instructions", "native_bytes
 EXEC = ("executed", "jit_compiled", "invalidations", "cache_clears")
 RECORD = re.compile(r"\[\s*\d+\.\d+\] \S+ <\w+> .+:\d+:\S+: StaticCPU (.+)")
 FAILURES = ("Emulation thread failed to stop", "exiting without emulation cleanup",
-            "Closing Lichii: the GPU", "Host crash:", "exit watchdog", "SIGTERM:",
+            "Closing Cherimoya: the GPU", "Host crash:", "exit watchdog", "SIGTERM:",
             "PC trial refused", "Device lost", "VK_ERROR_DEVICE_LOST",
             "Restarted by the game:", "ExecuteProgram: program index",
             "Reloading disk shader cache for ", "Failed to find program id for ROM!")
@@ -121,8 +121,8 @@ def check_log(path, run, pid, result):
                 require(match[1].upper() == pid, "wrong loader program")
             if match := re.search(r"\bstatic_cpu[:=]\s*(\S+)", line):
                 mode_matches = match[1].lower() in expected
-            if "Lichii Version:" in line or ("Release: " in line and " | " in line):
-                versions += int("Lichii Version:" in line)
+            if "Cherimoya Version:" in line or ("Release: " in line and " | " in line):
+                versions += int("Cherimoya Version:" in line)
                 require(versions <= 1, "repeated build header")
                 label = line.rsplit(" | ", 1)[-1]
                 dev = re.fullmatch(r"(.+)-([0-9a-fA-F]{7,40})-\1", label)

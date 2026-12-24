@@ -22,16 +22,16 @@ TEXT = [
     # two characters the name gains come out of the padding before the line's backslash.
     (MACROS + r"(.*?)  \\$", r"LICHII_\1\2\\"),
     (MACROS, r"LICHII_\1"),
-    (r"\bGetYuzuVersionData\b", "GetLichiiVersionData"),
+    (r"\bGetYuzuVersionData\b", "GetCherimoyaVersionData"),
     # The raw CNMTs installed into the NAND's yuzu_meta directory. The directory keeps its name.
     (r"\bAccumulateYuzuMeta\b", "AccumulateRawMeta", {"files": REGISTERED_CACHE}),
     (r"\bRawInstallYuzuMeta\b", "RawInstallMeta", {"files": REGISTERED_CACHE}),
     (r"\byuzu_meta(_iter)?\b", r"raw_meta\1", {"files": REGISTERED_CACHE}),
     (r"\bin yuzu meta\b", "in the yuzu_meta directory", {"files": REGISTERED_CACHE}),
     # The project name in prose, log text and user-visible strings, then identifiers.
-    (r"(?<![A-Za-z0-9_])[yY]uzu(?![A-Za-z0-9_])", "Lichii", LIBS),
+    (r"(?<![A-Za-z0-9_])[yY]uzu(?![A-Za-z0-9_])", "Cherimoya", LIBS),
     (r"yuzu", "lichii", LIBS),
-    (r"Yuzu", "Lichii", LIBS),
+    (r"Yuzu", "Cherimoya", LIBS),
     (r"YUZU", "LICHII", LIBS),
 ]
 

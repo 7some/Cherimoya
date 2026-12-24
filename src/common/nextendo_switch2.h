@@ -22,7 +22,7 @@ struct Switch2Title {
     // The one version the servers accept. The signed game catalogue lists no Switch 2 title.
     std::string_view version;
     // A scope the sign-in needs besides game.matchmaking, empty when none. The player also turns
-    // the service on in the Nextendo App, which Lichii can't see.
+    // the service on in the Nextendo App, which Cherimoya can't see.
     std::string_view scope;
 };
 

@@ -238,14 +238,14 @@ void Init(QWidget* root) {
     const auto build_id = std::string(Common::g_build_id);
 
     const auto lichii_build =
-        fmt::format("Lichii Development Build | {}-{}", branch_name, description);
+        fmt::format("Cherimoya Development Build | {}-{}", branch_name, description);
     const auto override_build =
         fmt::format(fmt::runtime(std::string(Common::g_title_bar_format_idle)), build_id);
     const auto lichii_build_version = override_build.empty() ? lichii_build : override_build;
     const auto processor_count = std::thread::hardware_concurrency();
 
     // info logging
-    LOG_INFO(Frontend, "Lichii Version: {}", lichii_build_version);
+    LOG_INFO(Frontend, "Cherimoya Version: {}", lichii_build_version);
     if (Common::g_build_label[0]) {
         LOG_INFO(Frontend, "Release: {} | {} | {}", Common::g_build_label,
                  Common::g_build_release_tag, Common::g_scm_rev);

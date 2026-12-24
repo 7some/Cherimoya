@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Runs the Qt frontend with -h/--help and -v/--version: each prints to stdout and exits 0
@@ -34,10 +34,10 @@ set(help "Display this help and exit")
 set(ENV{QT_QPA_PLATFORM} offscreen)
 expect_output("${help}" ARGS --help)
 expect_output("${help}" ARGS -h)
-expect_output("Lichii " NOT "${help}" ARGS --version)
-expect_output("Lichii " NOT "${help}" ARGS -v)
-# Arguments QApplication takes for itself are not read as Lichii's options: -stylesheet as -h.
-expect_output("Lichii " NOT "${help}" ARGS -platform offscreen -stylesheet none.qss --version)
+expect_output("Cherimoya " NOT "${help}" ARGS --version)
+expect_output("Cherimoya " NOT "${help}" ARGS -v)
+# Arguments QApplication takes for itself are not read as Cherimoya's options: -stylesheet as -h.
+expect_output("Cherimoya " NOT "${help}" ARGS -platform offscreen -stylesheet none.qss --version)
 
 if(CMAKE_HOST_UNIX AND NOT CMAKE_HOST_APPLE)
     # With no display to connect to, creating the QApplication would abort: --help must answer

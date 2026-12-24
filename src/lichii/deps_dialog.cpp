@@ -118,7 +118,7 @@ public:
 } // namespace
 
 DepsDialog::DepsDialog(QWidget* parent) : Spotlight::Dialog(parent) {
-    setWindowTitle(tr("Lichii Dependencies"));
+    setWindowTitle(tr("Cherimoya Dependencies"));
     const Spotlight::ToolsDialogLayout look(this);
     SetCardWidth(look.CardWidth(509));
 
@@ -126,7 +126,7 @@ DepsDialog::DepsDialog(QWidget* parent) : Spotlight::Dialog(parent) {
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(14);
 
-    const QString description = tr("The projects that make Lichii possible");
+    const QString description = tr("The projects that make Cherimoya possible");
     if (look.active) {
         SetIcon(u"package", Spotlight::Color::Accent());
         SetSubtitle(description);

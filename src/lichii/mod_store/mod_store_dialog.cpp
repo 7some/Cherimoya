@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "lichii/mod_store/mod_store_dialog.h"
@@ -2546,7 +2546,7 @@ private:
             add_row(tr("Title ID"), version->title_id);
             add_row(tr("Target game version"), version->game_version);
             add_row(tr("Target build ID"), short_build(version->build_id), version->build_id);
-            add_row(tr("Minimum Lichii"), version->min_lichii_build);
+            add_row(tr("Minimum Cherimoya"), version->min_lichii_build);
         }
         if (github_build) {
             add_row(github_build->main && github_build->id.size() == 16 ? tr("Main build ID prefix")
@@ -2562,7 +2562,7 @@ private:
             add_row(tr("Installed build ID"),
                     KnownBuild(identity.build_id) ? short_build(identity.build_id) : unknown,
                     KnownBuild(identity.build_id) ? identity.build_id : QString{});
-            add_row(tr("Running Lichii"),
+            add_row(tr("Running Cherimoya"),
                     Common::g_build_release_tag[0]
                         ? QString::fromLatin1(Common::g_build_release_tag)
                         : tr("Release number unavailable"));
@@ -2648,14 +2648,14 @@ private:
                 hint->setText(tr("This listing does not target the selected game."));
             } else if (offer->compatibility == Compatibility::Mismatch) {
                 hint->setText(
-                    tr("This release does not match the installed game or Lichii build."));
+                    tr("This release does not match the installed game or Cherimoya build."));
             } else if (!offer->supported) {
                 hint->setText(tr("The Mod Store installs ZIP, RAR and 7z archives up to 2 GiB. "
                                  "Choose another file."));
             } else if (!Identity(local_title).installed) {
                 hint->setText(tr("Add this game to your library to install its mods."));
             } else if (!CanInstall(*offer)) {
-                hint->setText(tr("The installed game or Lichii build could not be verified."));
+                hint->setText(tr("The installed game or Cherimoya build could not be verified."));
             } else if (failed_offer && failed_offer == offer) {
                 hint->setText(failed_reason);
             } else if (installed && !local->components.isEmpty() && (current || reinstall)) {
@@ -2844,7 +2844,7 @@ private:
         if ((external || patch) && !unverified && !same_file &&
             chosen.compatibility == Compatibility::Unknown &&
             !Confirm(QMessageBox::Warning, tr("Compatibility unverified"),
-                     tr("Lichii could not confirm that this file works with your game version. "
+                     tr("Cherimoya could not confirm that this file works with your game version. "
                         "It will check the download's SHA-256 before installing. Continue?"),
                      QStringLiteral("primary"))) {
             return;
@@ -3090,7 +3090,7 @@ private:
         }
         Status(preference_reset
                    ? tr("Mod uninstalled.")
-                   : tr("Mod uninstalled, but Lichii could not clear its saved disabled state."));
+                   : tr("Mod uninstalled, but Cherimoya could not clear its saved disabled state."));
     }
 
     const bool big_picture = Spotlight::IsBigPictureActive();

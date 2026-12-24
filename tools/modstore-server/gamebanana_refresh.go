@@ -80,7 +80,7 @@ func getGameBanana(ctx context.Context, client *http.Client, url string, out any
 		return err
 	}
 	r.Header.Set("Accept", "application/json")
-	r.Header.Set("User-Agent", "Lichii-ModStore/1 (+https://github.com/zortos293/lichii)")
+	r.Header.Set("User-Agent", "Cherimoya-ModStore/1 (+https://github.com/7some/Cherimoya)")
 	res, err := client.Do(r)
 	if err != nil {
 		return err

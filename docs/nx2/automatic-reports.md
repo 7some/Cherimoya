@@ -1,10 +1,10 @@
 # Automatic reports
 
-A small anonymized report that Lichii sends by itself when a game crashes, the graphics driver fails or runs out of memory, or a game doesn't start. It is off until the player says yes. The Ctrl+F12 report is something else: see [bug-bundle.md](bug-bundle.md).
+A small anonymized report that Cherimoya sends by itself when a game crashes, the graphics driver fails or runs out of memory, or a game doesn't start. It is off until the player says yes. The Ctrl+F12 report is something else: see [bug-bundle.md](bug-bundle.md).
 
 ## What is reported
 
-| What happened | How Lichii knows | Windows | Linux | macOS |
+| What happened | How Cherimoya knows | Windows | Linux | macOS |
 |---|---|---|---|---|
 | Crash | The crash handler | Yes | Yes, with glibc | No |
 | The graphics driver lost the device | `Device::ReportLoss` | Yes | Yes | Yes |
@@ -20,11 +20,11 @@ Only published builds report (`BugReports::CanReportAutomatically`): the address
 ## How it goes
 
 1. `Common::CrashRecord` keeps one line about the session in memory: the report without its failure.
-2. A failing process writes that line and the failure to `bug-reports/crashes/crash-<process>.txt`. It allocates nothing and takes no lock of Lichii's. On Linux it is written from a signal handler, which is installed at every start and before the CPU backends install theirs, on Windows by `Common::Windows::InstallCrashHandler`.
-3. The next start turns each record into a report (`BugReports::ReadCrashRecord`) and shows a card, one at a time, that gives the player 8 seconds to stop it. If Lichii closes before that, the record stays for the next start.
+2. A failing process writes that line and the failure to `bug-reports/crashes/crash-<process>.txt`. It allocates nothing and takes no lock of Cherimoya's. On Linux it is written from a signal handler, which is installed at every start and before the CPU backends install theirs, on Windows by `Common::Windows::InstallCrashHandler`.
+3. The next start turns each record into a report (`BugReports::ReadCrashRecord`) and shows a card, one at a time, that gives the player 8 seconds to stop it. If Cherimoya closes before that, the record stays for the next start.
 4. The record is deleted, and the report goes through the queue that also sends Ctrl+F12 reports to `POST /v1/auto-reports` ([UPLOAD-API.md](../../tools/bug-reports-server/UPLOAD-API.md)). When the first try fails, the card says that the report is saved for later. The queue goes on trying, also at the next start.
 
-A failed launch leaves no record: its card appears when the player closes the error message. If Lichii closes within the 8 seconds, it isn't reported.
+A failed launch leaves no record: its card appears when the player closes the error message. If Cherimoya closes within the 8 seconds, it isn't reported.
 
 The same failure in the same build and game is sent once a day. Deleting its report allows it again. A no in Settings deletes the records and drops what is still waiting.
 
@@ -49,7 +49,7 @@ A thread reads the counters of `Common::Nx2Activity` once a second, without any 
 |---|---|---|
 | `freeze`: no new frame from the game | 20 s | 120 s |
 | `no_first_frame`: none since the last loading step | 60 s | 180 s |
-| `ui_freeze`: Lichii's window doesn't react | 15 s | |
+| `ui_freeze`: Cherimoya's window doesn't react | 15 s | |
 
 What can move: guest cores that run the game's code, bytes the game reads, GPU ticks and GPU commands.
 

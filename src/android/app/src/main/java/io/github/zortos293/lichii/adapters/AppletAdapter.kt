@@ -14,7 +14,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.navigation.findNavController
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.CardSimpleOutlinedBinding
 import io.github.zortos293.lichii.model.Applet
 import io.github.zortos293.lichii.model.AppletInfo
@@ -66,7 +66,7 @@ class AppletAdapter(val activity: FragmentActivity, applets: List<Applet>) :
 
             NativeLibrary.setCurrentAppletId(applet.appletInfo.appletId)
             val appletGame = Game(
-                title = LichiiApplication.appContext.getString(applet.titleId),
+                title = CherimoyaApplication.appContext.getString(applet.titleId),
                 path = appletPath
             )
             binding.root.findNavController().navigate(

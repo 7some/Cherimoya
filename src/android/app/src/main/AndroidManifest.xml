@@ -33,7 +33,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <application
-        android:name="io.github.zortos293.lichii.LichiiApplication"
+        android:name="io.github.zortos293.lichii.CherimoyaApplication"
         android:label="${appNameBase}${appNameSuffix}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -57,7 +57,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <activity
             android:name="io.github.zortos293.lichii.ui.main.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Lichii.Splash.Main">
+            android:theme="@style/Theme.Cherimoya.Splash.Main">
             <intent-filter>
                 <action android:name="com.miui.gamecenter.GAME_BOOSTER_LAUNCH"/>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,17 +69,17 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
         <activity
             android:name="io.github.zortos293.lichii.features.settings.ui.SettingsActivity"
-            android:theme="@style/Theme.Lichii.Main"
+            android:theme="@style/Theme.Cherimoya.Main"
             android:label="@string/preferences_settings"/>
 
         <activity
             android:name="io.github.zortos293.lichii.features.settings.ui.SettingsSubscreenActivity"
-            android:theme="@style/Theme.Lichii.Main"
+            android:theme="@style/Theme.Cherimoya.Main"
             android:label="@string/preferences_settings"/>
 
         <activity
             android:name="io.github.zortos293.lichii.activities.EmulationActivity"
-            android:theme="@style/Theme.Lichii.Main"
+            android:theme="@style/Theme.Cherimoya.Main"
             android:screenOrientation="sensorLandscape"
             android:launchMode="singleTop"
             android:supportsPictureInPicture="true"

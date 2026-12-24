@@ -48,7 +48,7 @@ EXPECTED = {name: str(TRIAL / "user" / subdir) for name, subdir in PATHS.items()
 
 
 def release_number(image):
-    tags = set(re.findall(rb"Lichii build-([^\0 ]*) ", image))
+    tags = set(re.findall(rb"Cherimoya build-([^\0 ]*) ", image))
     if len(tags) == 1:
         tag = tags.pop()
         if re.fullmatch(rb"[1-9][0-9]{0,9}", tag) and int(tag) <= 0xFFFFFFFF:
@@ -66,8 +66,8 @@ def qt_config(build):
             "enable_discord_presence": False,
         },
         "Services": {"airplane_mode": True, "nextendo_enabled": False},
-        "System": {"device_name": "Lichii"},
-        "WebService": {"eden_username": "Lichii"},
+        "System": {"device_name": "Cherimoya"},
+        "WebService": {"eden_username": "Cherimoya"},
         "Renderer": {
             "scaling_filter": 15, "gpu_accuracy": 0, "nvdec_emulation": 2,
             "async_presentation": True,

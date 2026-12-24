@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <atomic>
@@ -623,11 +623,11 @@ TEST_CASE("Discord IPC handshake, atomic arRPC frames, SET_ACTIVITY, clear on sh
 
         DiscordRPC::Ipc::Activity activity;
         activity.state = "The Legend of Zelda: Ocarina of Time";
-        activity.details = "Version 1.0.0 | Lichii";
+        activity.details = "Version 1.0.0 | Cherimoya";
         activity.large_image = "https://example.invalid/cover.png";
         activity.large_text = "The Legend of Zelda: Ocarina of Time";
         activity.small_image = "https://example.invalid/lichii.png";
-        activity.small_text = "Lichii";
+        activity.small_text = "Cherimoya";
         activity.start_timestamp = 1700000000;
         activity.status_display_type = DiscordRPC::Ipc::StatusDisplayType::State;
         client.SetActivity(activity);
@@ -651,7 +651,7 @@ TEST_CASE("Discord IPC handshake, atomic arRPC frames, SET_ACTIVITY, clear on sh
     const auto set_cmd = nlohmann::json::parse(frames[1].body);
     CHECK(set_cmd["cmd"] == "SET_ACTIVITY");
     CHECK(set_cmd["args"]["activity"]["state"] == "The Legend of Zelda: Ocarina of Time");
-    CHECK(set_cmd["args"]["activity"]["details"] == "Version 1.0.0 | Lichii");
+    CHECK(set_cmd["args"]["activity"]["details"] == "Version 1.0.0 | Cherimoya");
     CHECK(set_cmd["args"]["activity"]["timestamps"]["start"] == 1700000000);
     CHECK(set_cmd["args"]["activity"]["status_display_type"] == 1);
 
@@ -805,7 +805,7 @@ TEST_CASE("Discord IPC Windows socket paths and named pipe handshake/activity/cl
 
         DiscordRPC::Ipc::Activity activity;
         activity.state = "Windows Pipe Game";
-        activity.details = "Version 1.0.0 | Lichii";
+        activity.details = "Version 1.0.0 | Cherimoya";
         activity.start_timestamp = 1700000000;
         activity.status_display_type = DiscordRPC::Ipc::StatusDisplayType::State;
         client.SetActivity(activity);

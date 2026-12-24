@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -424,7 +424,7 @@ QPixmap MakeTile(const QPixmap& artwork) {
 }
 
 const QString& BrandName() {
-    static const QString name = QStringLiteral("Lichii");
+    static const QString name = QStringLiteral("Cherimoya");
     return name;
 }
 

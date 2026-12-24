@@ -11,14 +11,14 @@
 # without the converter.
 #
 # The static library is linked into the executable, so there is no shared
-# library to ship: a missing one stopped Lichii from starting. Its variant
-# without Zstandard is used, so the converter runs on Lichii's own bundled zstd
+# library to ship: a missing one stopped Cherimoya from starting. Its variant
+# without Zstandard is used, so the converter runs on Cherimoya's own bundled zstd
 # and the executable holds a single copy of it.
 #
 # MinGW cannot link the Windows release, which is built with MSVC (__chkstk,
 # _fltused). MinGW builds load its nxformat.dll at run time instead
 # (src/lichii/nx_tools_loader.cpp): the DLL is copied next to lichii.exe, and
-# Lichii still starts without it.
+# Cherimoya still starts without it.
 #
 # Defines lichii_nxformat when the converter is built, and LICHII_NXFORMAT_DLL
 # for MinGW builds.

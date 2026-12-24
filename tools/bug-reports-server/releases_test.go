@@ -84,7 +84,7 @@ func (g *github) nightly(tag string, n int) {
 
 func (g *github) build(tag string, n int) {
 	g.stable[tag] = n
-	g.releases = append(g.releases, map[string]any{"tag_name": tag, "name": "Lichii " + tag, "body": "Fixes.", "published_at": hour(n + 1),
+	g.releases = append(g.releases, map[string]any{"tag_name": tag, "name": "Cherimoya " + tag, "body": "Fixes.", "published_at": hour(n + 1),
 		"assets": []any{map[string]any{"name": "lichii.zip"}}})
 }
 
@@ -153,7 +153,7 @@ func (c *sender) wantOutcome(want string) {
 	}
 }
 
-const pullURL = "https://github.com/zortos293/lichii/pull/"
+const pullURL = "https://github.com/7some/Cherimoya/pull/"
 
 func TestFixIsFoundInReleases(t *testing.T) {
 	s := startReleaseServer(t)
@@ -214,7 +214,7 @@ func TestFixWithoutAPullRequest(t *testing.T) {
 
 	// Without one, the first nightly built from nx2 as it was when a person said fixed. The link is an issue here.
 	s.advance(time.Hour)
-	s.set(problem, `{"status":"fixed","fixed_in":"next-nightly","issue":"https://github.com/zortos293/lichii/issues/14"}`)
+	s.set(problem, `{"status":"fixed","fixed_in":"next-nightly","issue":"https://github.com/7some/Cherimoya/issues/14"}`)
 	s.look()
 	c.wantOutcome("should_be_fixed - -")
 	s.github.nightly("nightly-2026-12-24", now+5)

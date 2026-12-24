@@ -5,8 +5,8 @@ import { plural } from "./format.js";
 import { buttonLink, copy, dialogActions, openDialog, openMenu, outside, tile, time, toast } from "./parts.js";
 import { buildDetail, buildName, fixedIn, gameName, issueName, NEXT_NIGHTLY, playersRead, quote, STATUS } from "./words.js";
 
-const NEW_ISSUE = "https://github.com/zortos293/lichii/issues/new";
-const ISSUES = "https://github.com/zortos293/lichii/issues/";
+const NEW_ISSUE = "https://github.com/7some/Cherimoya/issues/new";
+const ISSUES = "https://github.com/7some/Cherimoya/issues/";
 
 const field = (label, input) => h("label", {}, label, input);
 

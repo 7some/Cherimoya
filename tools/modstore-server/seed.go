@@ -44,11 +44,11 @@ func (s *store) seedDemo(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		const summary = "An inert sample for testing the Lichii Mod Store."
+		const summary = "An inert sample for testing the Cherimoya Mod Store."
 		const description = "This demo has a README and a uniquely named text marker. It contains no game assets, cheats or functional changes. The listed compatibility target is synthetic."
 		result, err := tx.ExecContext(ctx, `INSERT INTO mods (id,name,summary,description,author,type,demo,preview_sha,preview_type,status,updated_at)
 		    VALUES (?,?,?,?,?,?,1,?,'image/png','approved',?) ON CONFLICT DO NOTHING`,
-			f.id, f.name, summary, description, "Lichii", f.category, preview.digest, demoPublishedAt)
+			f.id, f.name, summary, description, "Cherimoya", f.category, preview.digest, demoPublishedAt)
 		if err != nil {
 			return err
 		}
@@ -76,7 +76,7 @@ func (s *store) seedDemo(ctx context.Context) error {
 			return err
 		}
 		v := version{ID: "1.0.0-demo", TitleID: f.title, GameVersion: demoGameVersion, BuildID: demoBuildID,
-			MinLichiiBuild: "build-1", SHA256: archive.digest, SizeBytes: archive.size,
+			MinCherimoyaBuild: "build-1", SHA256: archive.digest, SizeBytes: archive.size,
 			UnpackedSizeBytes: unpacked, Status: "approved"}
 		if err := insertVersion(ctx, tx, f.id, v, demoPublishedAt); err != nil {
 			return err
@@ -93,8 +93,8 @@ func writeDemoZIP(w io.Writer, id string) (int64, error) {
 	z := zip.NewWriter(w)
 	var size int64
 	for _, file := range []struct{ name, content string }{
-		{"README.txt", "Lichii Mod Store demo. This is test data and does not modify game behavior.\n"},
-		{"romfs/lichii-modstore-" + id + "-marker.txt", "Inert Lichii Mod Store test marker.\n"},
+		{"README.txt", "Cherimoya Mod Store demo. This is test data and does not modify game behavior.\n"},
+		{"romfs/lichii-modstore-" + id + "-marker.txt", "Inert Cherimoya Mod Store test marker.\n"},
 	} {
 		h := cleanZIPHeader(file.name, false)
 		h.Method = zip.Store

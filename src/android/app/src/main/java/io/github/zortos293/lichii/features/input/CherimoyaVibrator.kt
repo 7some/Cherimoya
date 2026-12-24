@@ -11,32 +11,32 @@ import android.os.VibratorManager
 import android.view.InputDevice
 import androidx.annotation.Keep
 import androidx.annotation.RequiresApi
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 
 @Keep
 @Suppress("DEPRECATION")
-interface LichiiVibrator {
+interface CherimoyaVibrator {
     fun supportsVibration(): Boolean
 
     fun vibrate(intensity: Float)
 
     companion object {
-        fun getControllerVibrator(device: InputDevice): LichiiVibrator =
+        fun getControllerVibrator(device: InputDevice): CherimoyaVibrator =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                LichiiVibratorManager(device.vibratorManager)
+                CherimoyaVibratorManager(device.vibratorManager)
             } else {
-                LichiiVibratorManagerCompat(device.vibrator)
+                CherimoyaVibratorManagerCompat(device.vibrator)
             }
 
-        fun getSystemVibrator(): LichiiVibrator =
+        fun getSystemVibrator(): CherimoyaVibrator =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val vibratorManager = LichiiApplication.appContext
+                val vibratorManager = CherimoyaApplication.appContext
                     .getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-                LichiiVibratorManager(vibratorManager)
+                CherimoyaVibratorManager(vibratorManager)
             } else {
-                val vibrator = LichiiApplication.appContext
+                val vibrator = CherimoyaApplication.appContext
                     .getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-                LichiiVibratorManagerCompat(vibrator)
+                CherimoyaVibratorManagerCompat(vibrator)
             }
 
         fun getVibrationEffect(intensity: Float): VibrationEffect? {
@@ -52,24 +52,24 @@ interface LichiiVibrator {
 }
 
 @RequiresApi(Build.VERSION_CODES.S)
-class LichiiVibratorManager(private val vibratorManager: VibratorManager) : LichiiVibrator {
+class CherimoyaVibratorManager(private val vibratorManager: VibratorManager) : CherimoyaVibrator {
     override fun supportsVibration(): Boolean {
         return vibratorManager.vibratorIds.isNotEmpty()
     }
 
     override fun vibrate(intensity: Float) {
-        val vibration = LichiiVibrator.getVibrationEffect(intensity) ?: return
+        val vibration = CherimoyaVibrator.getVibrationEffect(intensity) ?: return
         vibratorManager.vibrate(CombinedVibration.createParallel(vibration))
     }
 }
 
-class LichiiVibratorManagerCompat(private val vibrator: Vibrator) : LichiiVibrator {
+class CherimoyaVibratorManagerCompat(private val vibrator: Vibrator) : CherimoyaVibrator {
     override fun supportsVibration(): Boolean {
         return vibrator.hasVibrator()
     }
 
     override fun vibrate(intensity: Float) {
-        val vibration = LichiiVibrator.getVibrationEffect(intensity) ?: return
+        val vibration = CherimoyaVibrator.getVibrationEffect(intensity) ?: return
         vibrator.vibrate(vibration)
     }
 }

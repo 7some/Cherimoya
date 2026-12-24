@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -740,12 +740,12 @@ GetStarted::GetStarted(QWidget* parent, Core::System& system_, Setup setup_)
 
 void GetStarted::SetStep(int step) {
     const std::array<std::pair<QString, QString>, StepCount> texts{{
-        {tr("Add your keys"), tr("Lichii needs the keys from your own Switch to read games. They "
+        {tr("Add your keys"), tr("Cherimoya needs the keys from your own Switch to read games. They "
                                  "stay on this computer.")},
         {tr("Add firmware"), tr("Some games need the system files from your own Switch. Choose "
                                 "the folder or ZIP you dumped.")},
         {tr("Add game folders"),
-         tr("Lichii looks for games in these folders and shows them in your library.")},
+         tr("Cherimoya looks for games in these folders and shows them in your library.")},
         {tr("Check your controller"),
          tr("Player 1 plays with this controller. Map its buttons if they don't match.")},
         {tr("Pick a preset"), tr("Sets resolution, scaling and anti-aliasing for this computer. "
@@ -854,7 +854,7 @@ void GetStarted::ShowStep() {
         options.append({QStringLiteral("folder-open"),
                         Color::Accent(),
                         tr("Add a game folder"),
-                        tr("Lichii scans it and lists its games in your library"),
+                        tr("Cherimoya scans it and lists its games in your library"),
                         {},
                         false,
                         false,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Run the production Lichii Optical Flow Frame Generation shaders on Vulkan, including lavapipe.
+"""Run the production Cherimoya Optical Flow Frame Generation shaders on Vulkan, including lavapipe.
 
 Requires glslangValidator, spirv-val, the Vulkan validation layer, and Python
 packages vulkan==1.3.275.1, numpy and pillow. Run with --out <evidence directory>.

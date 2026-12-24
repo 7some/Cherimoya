@@ -52,7 +52,7 @@ std::string Base64Url(std::string_view text) {
 
 // Nextendo's NEX servers don't check this signature, so a key made for the session will do.
 // Titles that verify it against Nextendo's JWKS (Splatoon 2's membership check) need Nextendo's
-// own key, which Lichii doesn't have.
+// own key, which Cherimoya doesn't have.
 std::string SignRs256(std::string_view input) {
     static EVP_PKEY* const key = EVP_RSA_gen(2048);
     if (key == nullptr) {
@@ -102,7 +102,7 @@ bool NeedsAppId(u64 program_id) {
 }
 
 // The claims a title reads from its BAAS id_token, signed with the session key. nnex carries the
-// Nextendo account's nx2 token, and is left out of tokens Lichii makes for the user's own server.
+// Nextendo account's nx2 token, and is left out of tokens Cherimoya makes for the user's own server.
 std::string SignedIdToken(const std::string& sub, const std::optional<std::string>& nnex,
                           u64 program_id, std::string_view version) {
     static const std::string device_id = RandomHex(0x10);

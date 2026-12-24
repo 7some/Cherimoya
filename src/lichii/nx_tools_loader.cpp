@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // MinGW builds cannot link the MSVC-built nxformat library, so they load the pinned nxformat.dll
-// from the executable's folder when the NX tools are first used. Lichii starts without it.
+// from the executable's folder when the NX tools are first used. Cherimoya starts without it.
 
 #include <string>
 #include <type_traits>
@@ -69,7 +69,7 @@ std::string LoadApi() {
     get(loaded.source_free, "nxformat_source_free");
     if (!found || loaded.abi_version() != NXFORMAT_ABI_VERSION) {
         FreeLibrary(module);
-        return "nxformat.dll is not the version this build of Lichii expects (1.0.3).";
+        return "nxformat.dll is not the version this build of Cherimoya expects (1.0.3).";
     }
     api = loaded;
     return {};

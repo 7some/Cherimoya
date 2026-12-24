@@ -61,7 +61,7 @@ def nightly(days_ago):
 
 def stable(number, version, days_ago):
     return {"tag": f"build-{number}", "commit": hashlib.sha1(str(number).encode()).hexdigest(), "channel": "stable",
-            "release": f"Lichii {version} | build-{number}", "at": NOW - days_ago * DAY}
+            "release": f"Cherimoya {version} | build-{number}", "at": NOW - days_ago * DAY}
 
 
 BUILDS = [stable(701, "2026.12.1", 16), stable(731, "2026.12.2", 6), nightly(4), nightly(3), nightly(2), nightly(1), nightly(0)]
@@ -277,7 +277,7 @@ def main():
 
     problem = {name: api("GET", f"/reports/{reports[0]['id']}")["problem_id"] for name, reports in sets.items()}
     edit = lambda name, **change: api("PATCH", f"/problems/{problem[name]}", change)
-    issue = "https://github.com/zortos293/lichii/issues/"
+    issue = "https://github.com/7some/Cherimoya/issues/"
     edit("joining", title="Crash while joining textures")
     edit("launching", title="Never gets past Launching", status="investigating", issue=issue + "9003",
          note="Reproduced on a test machine. Now checking why the first frame never finishes.",

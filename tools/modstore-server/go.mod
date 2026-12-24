@@ -1,4 +1,4 @@
-module github.com/zortos293/lichii/tools/modstore-server
+module github.com/7some/Cherimoya/tools/modstore-server
 
 go 1.26.0
 

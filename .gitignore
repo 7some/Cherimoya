@@ -61,6 +61,8 @@ Thumbs.db
 eden-windows-msvc
 artifacts
 *.AppImage*
+!.github/tools/*.AppImage
+/cherimoya-linux-x86_64-test.AppImage
 /install*
 vulkansdk*.exe
 *.tar.zst

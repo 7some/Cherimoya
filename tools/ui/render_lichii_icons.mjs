@@ -1,4 +1,4 @@
-// Renders the Lichii theme's SVG sources to the PNGs the stylesheet and dialogs load,
+// Renders the Cherimoya theme's SVG sources to the PNGs the stylesheet and dialogs load,
 // at 1x and @2x, and lists them in style.qrc. Qt picks the @2x file on high-DPI screens.
 // Menu icons (menu_*) also get a white _white variant for the highlighted menu row.
 // Needs @resvg/resvg-js:

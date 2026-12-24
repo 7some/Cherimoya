@@ -178,7 +178,7 @@ jobs:
       # Report a Bug sends to this server. Runs started on nx2 get it, published or not; forks and
       # other branches leave it empty, and then a report is only saved on the PC. So do scheduled
       # runs: they have no "Test build" label, so their reports would say they are stable builds.
-      LICHII_BUG_REPORT_URL: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/nx2' && github.repository == 'zortos293/lichii' && 'https://lichii-bugs.zortos.me' || '' }}
+      LICHII_BUG_REPORT_URL: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/nx2' && github.repository == '7some/Cherimoya' && 'https://lichii-bugs.zortos.me' || '' }}
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_MAXSIZE: 3000M
       CCACHE_COMPILERCHECK: content
@@ -980,6 +980,13 @@ jobs:
           cp build/release/bin/nx2_switches.txt AppDir/usr/bin/
           mkdir -p AppDir/usr/share/lichii
           cp -r build/release/bin/fonts AppDir/usr/share/lichii/
+          case "$arch" in
+            x86_64) romconverto=rom-converto-gui-linux-x64.AppImage ;;
+            aarch64|arm64) romconverto=rom-converto-gui-linux-arm64.AppImage ;;
+            *) echo "::error::No RomConverto AppImage for $arch"; exit 1 ;;
+          esac
+          mkdir -p AppDir/usr/share/lichii/tools
+          install -Dm755 ".github/tools/$romconverto" "AppDir/usr/share/lichii/tools/$romconverto"
           # The emulator loads fsr4-vk from <exe dir>/../lib (FfxRuntime::PortLibrary).
           fsr4=amd_fidelityfx_upscaler_vk.so
           fsr4_library=()
@@ -1021,6 +1028,13 @@ jobs:
           arch=$(uname -m)
           fsr4=amd_fidelityfx_upscaler_vk.so
           LDAI_OUTPUT="lichii-${GITHUB_SHA}-${{ matrix.platform }}.AppImage"
+          case "$arch" in
+            x86_64) romconverto=rom-converto-gui-linux-x64.AppImage ;;
+            aarch64|arm64) romconverto=rom-converto-gui-linux-arm64.AppImage ;;
+            *) echo "::error::No RomConverto AppImage for $arch"; exit 1 ;;
+          esac
+          tar -tzf "lichii-${GITHUB_SHA}-${{ matrix.platform }}.tar.gz" |
+            grep -Fx "lichii/usr/share/lichii/tools/$romconverto" > /dev/null
           if tar -tzf "lichii-${GITHUB_SHA}-${{ matrix.platform }}.tar.gz" | grep '/libvulkan\.so'; then
             echo "::error::The package bundles the Vulkan loader"
             exit 1
@@ -1055,6 +1069,10 @@ jobs:
             Copy-Item "build/release/bin/$($pdb.BaseName).exe" build/release/symbols/
           }
           windeployqt --release --no-translations build/release/bin/lichii.exe
+          Copy-Item -LiteralPath '.github/tools/rom-converto-gui-windows-x64.exe' -Destination 'build/release/bin/rom-converto-gui-windows-x64.exe'
+          if (-not (Test-Path 'build/release/bin/rom-converto-gui-windows-x64.exe' -PathType Leaf)) {
+            throw 'build/release/bin/rom-converto-gui-windows-x64.exe was not bundled'
+          }
           if (Get-ChildItem -Recurse build/release/bin -Filter 'GFSDK_*') {
             throw 'build/release/bin holds Nsight Aftermath files, which must not ship'
           }
@@ -1168,6 +1186,19 @@ jobs:
             echo "::error::these link /usr/lib/libhvf.dylib, which macOS 15.0 to 15.3 lack: $hvf"
             exit 1
           fi
+          # Bundle RomConverto from the DMG matching this build's architecture.
+          case "$(uname -m)" in
+            arm64|aarch64) romconverto_dmg=.github/tools/rom-converto-gui-macos-arm64.dmg ;;
+            x86_64) romconverto_dmg=.github/tools/rom-converto-gui-macos-x64.dmg ;;
+            *) echo "::error::No RomConverto DMG for $(uname -m)"; exit 1 ;;
+          esac
+          romconverto_mount=$(mktemp -d "$RUNNER_TEMP/rom-converto.XXXXXX")
+          hdiutil attach "$romconverto_dmg" -nobrowse -readonly -noautoopen -mountpoint "$romconverto_mount" > /dev/null
+          mkdir -p "$app/Contents/Resources/tools"
+          ditto "$romconverto_mount/rom-converto.app" "$app/Contents/Resources/tools/rom-converto.app"
+          test -x "$app/Contents/Resources/tools/rom-converto.app/Contents/MacOS/rom-converto-gui"
+          hdiutil detach "$romconverto_mount" > /dev/null
+          rmdir "$romconverto_mount"
           # macdeployqt invalidates the signatures. The programs get the entitlements when the
           # tree has them (the Hypervisor CPU backend needs com.apple.security.hypervisor).
           codesign --force --deep --sign - "$app"
@@ -1184,7 +1215,7 @@ jobs:
           zip_pid=$!
           ditto "$app" "$dmgdir/lichii.app"
           ln -s /Applications "$dmgdir/Applications"
-          tools/ci/create-dmg.sh "Lichii" "$dmgdir" \
+          tools/ci/create-dmg.sh "Cherimoya" "$dmgdir" \
             "lichii-${GITHUB_SHA}-${{ matrix.platform }}.dmg" &
           dmg_pid=$!
           zip_status=0
@@ -1360,7 +1391,7 @@ jobs:
             built="${BUILT:-$(date -u '+%Y-%m-%d %H:%M UTC')}"
             intro="Nightly build of \`${GITHUB_REF_NAME}\` at ${GITHUB_SHA}, built ${built}.
 
-          **Untested.** A nightly can break games or settings. Today's \`nightly\` release updates in place when \`${GITHUB_REF_NAME}\` changes (checked every 4 hours), and each UTC day publishes a new daily release while archiving the previous day under \`nightly-YYYY-MM-DD\`. The numbered build-N releases are the stable channel. In Lichii, **Settings › General › General › Updates › Update channel** picks Stable or Nightly."
+          **Untested.** A nightly can break games or settings. Today's \`nightly\` release updates in place when \`${GITHUB_REF_NAME}\` changes (checked every 4 hours), and each UTC day publishes a new daily release while archiving the previous day under \`nightly-YYYY-MM-DD\`. The numbered build-N releases are the stable channel. In Cherimoya, **Settings › General › General › Updates › Update channel** picks Stable or Nightly."
           else
             tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/build-${GITHUB_RUN_NUMBER}" --jq '.object.sha')
             if [ "$tag_sha" != "$GITHUB_SHA" ]; then
@@ -1405,7 +1436,7 @@ jobs:
           }
           pgo_note=""
           if [[ -n "$has_pgo" ]]; then
-            pgo_note="The PGO builds are the same programs compiled with profile-guided optimization. Linux uses clang with Eglantine's profile; Windows uses clang-cl and ThinLTO with a profile trained in Lichii on Ocarina of Time, so other games gain less. Prefer them when your CPU supports it."
+            pgo_note="The PGO builds are the same programs compiled with profile-guided optimization. Linux uses clang with Eglantine's profile; Windows uses clang-cl and ThinLTO with a profile trained in Cherimoya on Ocarina of Time, so other games gain less. Prefer them when your CPU supports it."
           fi
 
           cat > notes.md <<EOF
@@ -1439,14 +1470,14 @@ jobs:
 
           if [ "$NIGHTLY" = true ]; then
             ci-src/tools/ci/publish-nightly.sh "$GITHUB_SHA" \
-              "${BUILD_LABEL:-Lichii nightly (${GITHUB_SHA::7})}" notes.md dist/*
+              "${BUILD_LABEL:-Cherimoya nightly (${GITHUB_SHA::7})}" notes.md dist/*
             exit 0
           fi
           gh release create "${tag}" dist/* \
             --repo "${GITHUB_REPOSITORY}" \
             --verify-tag \
             --prerelease \
-            --title "${BUILD_LABEL:-Lichii ${GITHUB_REF_NAME} build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})}" \
+            --title "${BUILD_LABEL:-Cherimoya ${GITHUB_REF_NAME} build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})}" \
             --notes-file notes.md
 
       # The updater compares the baked-in build-N tag, not the display title.
@@ -1458,7 +1489,7 @@ jobs:
         run: |
           set -euo pipefail
           expected="build-${GITHUB_RUN_NUMBER}"
-          title="${BUILD_LABEL:-Lichii ${GITHUB_REF_NAME} build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})}"
+          title="${BUILD_LABEL:-Cherimoya ${GITHUB_REF_NAME} build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})}"
           published_tag=$(gh release view "$expected" --repo "${GITHUB_REPOSITORY}" --json tagName --jq '.tagName')
           published_title=$(gh release view "$expected" --repo "${GITHUB_REPOSITORY}" --json name --jq '.name')
           if [ "$published_tag" != "$expected" ] || [ "$published_title" != "$title" ]; then

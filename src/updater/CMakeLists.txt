@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 add_executable(lichii-updater main.cpp updater.rc ../frontend_common/update_installer.cpp)

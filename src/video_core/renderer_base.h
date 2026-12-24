@@ -33,7 +33,7 @@ struct RendererDeviceInfo {
     std::string driver;
     std::string api;
     /// Vulkan only, for bug reports: the API version, device-local memory, the device's
-    /// extensions and the features Lichii checks.
+    /// extensions and the features Cherimoya checks.
     std::string api_version;
     u64 device_local_memory{};
     std::vector<std::string> extensions;

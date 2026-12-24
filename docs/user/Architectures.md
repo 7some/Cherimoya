@@ -4,7 +4,7 @@ Notes and caveats for different architectures and platforms.
 
 # Architectures
 
-Lichii primarily targets amd64 (x86_64--Intel/AMD 64-bit) and aarch64 (arm64--ARM 64-bit) CPUs. Each architecture has its own caveats and backend options.
+Cherimoya primarily targets amd64 (x86_64--Intel/AMD 64-bit) and aarch64 (arm64--ARM 64-bit) CPUs. Each architecture has its own caveats and backend options.
 
 ## amd64
 
@@ -42,8 +42,8 @@ It runs guest instructions directly in a VM, so guest CPU faults exit through Hy
 instead of the Linux signals. The VM maps 4 KiB guest pages over 16 KiB host backing, with guest
 read, write, and execute permissions applied separately. The host backing is not executable in
 the emulator process: Dynarmic's separate `MAP_JIT` arena is unchanged. If VM creation is
-unavailable, or the title uses unsupported CPU settings, Lichii uses Dynarmic. If vCPU setup
-fails before execution, Lichii reloads the title once with Dynarmic without changing the setting.
+unavailable, or the title uses unsupported CPU settings, Cherimoya uses Dynarmic. If vCPU setup
+fails before execution, Cherimoya reloads the title once with Dynarmic without changing the setting.
 An access the guest never mapped follows the CPU settings' fallbacks for invalid memory accesses
 instead of stopping the thread: the page gets a zero page of its own, so the instruction keeps its
 own register updates and a load reads zero. Dynarmic drops the store outright; here it lands in
@@ -85,7 +85,7 @@ If you encounter compositor issues on Wayland, force X11 by setting `QT_QPA_PLAT
 
 Windows 10 and 11 are supported. Anything below is unsupported.
 
-To run Lichii, you'll need to install the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
+To run Cherimoya, you'll need to install the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
 
 Neither AMD/NVIDIA drivers work nearly as well as Linux's RADV drivers. Compatibility is still largely the same, but performance and some hard-to-run games may suffer compared to Linux.
 

@@ -67,7 +67,7 @@ const notice = (warn, art, title, body, ...actions) =>
 function quietNotice(ctx) {
   const { overview, server } = ctx;
   return notice(true, icon("warning-circle", 38, "warning"), `No reports since ${sinceDay(overview.last_report_at)}`,
-    `On a normal day about ${count(Math.round(overview.reports_per_day))} come in, so something may be keeping them out. Lichii keeps unsent reports on the player's PC and tries again for 7 days.`,
+    `On a normal day about ${count(Math.round(overview.reports_per_day))} come in, so something may be keeping them out. Cherimoya keeps unsent reports on the player's PC and tries again for 7 days.`,
     button("Check the server", { on: { click: () => serverDialog(server) } }));
 }
 

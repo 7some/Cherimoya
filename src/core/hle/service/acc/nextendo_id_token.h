@@ -25,7 +25,7 @@ class HLERequestContext;
 // src/core/hle/service/acc/acc.cpp (BuildIdToken, GetIdTokenBytes, WriteIdToken).
 namespace Service::Account::Nextendo {
 
-// The profile a game boots with: the current user, which Lichii doesn't let change while a game
+// The profile a game boots with: the current user, which Cherimoya doesn't let change while a game
 // runs.
 Common::UUID CurrentProfile(const Core::System& system);
 

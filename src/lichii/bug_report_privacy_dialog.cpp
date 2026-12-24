@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -84,7 +84,7 @@ BugReportPrivacyDialog::BugReportPrivacyDialog(QWidget* parent) : Spotlight::Dia
     content->setAutoFillBackground(false);
 
     if (!look.active) {
-        // In the middle of Lichii's window, not of the panel in its corner.
+        // In the middle of Cherimoya's window, not of the panel in its corner.
         const QWidget* over = parent->window();
         if (over->parentWidget()) {
             over = over->parentWidget()->window();

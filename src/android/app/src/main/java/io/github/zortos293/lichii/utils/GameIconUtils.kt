@@ -25,7 +25,7 @@ import coil.memory.MemoryCache
 import coil.request.ImageRequest
 import coil.request.Options
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.model.Game
 import io.github.zortos293.lichii.ui.PanoramaLandscape
 import java.util.Collections
@@ -73,13 +73,13 @@ class GameIconKeyer : Keyer<Game> {
 }
 
 object GameIconUtils {
-    private val imageLoader = ImageLoader.Builder(LichiiApplication.appContext)
+    private val imageLoader = ImageLoader.Builder(CherimoyaApplication.appContext)
         .components {
             add(GameIconKeyer())
             add(GameIconFetcher.Factory())
         }
         .memoryCache {
-            MemoryCache.Builder(LichiiApplication.appContext)
+            MemoryCache.Builder(CherimoyaApplication.appContext)
                 .maxSizePercent(0.25)
                 .build()
         }
@@ -93,7 +93,7 @@ object GameIconUtils {
 
     fun loadGameIcon(game: Game, imageView: ImageView, useDefaultIcon: Boolean = true) {
         gameIconTargets[imageView] = GameIconTarget(game, useDefaultIcon)
-        val request = ImageRequest.Builder(LichiiApplication.appContext)
+        val request = ImageRequest.Builder(CherimoyaApplication.appContext)
             .data(game)
             .target(imageView)
             .apply {
@@ -152,7 +152,7 @@ object GameIconUtils {
     }
 
     suspend fun getGameIcon(lifecycleOwner: LifecycleOwner, game: Game): Bitmap {
-        val request = ImageRequest.Builder(LichiiApplication.appContext)
+        val request = ImageRequest.Builder(CherimoyaApplication.appContext)
             .data(game)
             .lifecycle(lifecycleOwner)
             .error(R.drawable.default_icon)
@@ -163,15 +163,15 @@ object GameIconUtils {
 
     suspend fun getShortcutIcon(lifecycleOwner: LifecycleOwner, game: Game): IconCompat {
         val layerDrawable = ResourcesCompat.getDrawable(
-            LichiiApplication.appContext.resources,
+            CherimoyaApplication.appContext.resources,
             R.drawable.shortcut,
             null
         ) as LayerDrawable
         layerDrawable.setDrawableByLayerId(
             R.id.shortcut_foreground,
-            getGameIcon(lifecycleOwner, game).toDrawable(LichiiApplication.appContext.resources)
+            getGameIcon(lifecycleOwner, game).toDrawable(CherimoyaApplication.appContext.resources)
         )
-        val inset = LichiiApplication.appContext.resources
+        val inset = CherimoyaApplication.appContext.resources
             .getDimensionPixelSize(R.dimen.icon_inset)
         layerDrawable.setLayerInset(1, inset, inset, inset, inset)
         return IconCompat.createWithAdaptiveBitmap(

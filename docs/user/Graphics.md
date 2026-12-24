@@ -15,7 +15,7 @@ Bananza, Ocarina of Time and others). It does not add HDR to SDR-only games. It 
   hosts cannot tell, so Auto means SDR there.
 - **On**: HDR whenever the display driver offers an HDR swapchain format.
 
-While HDR output is on, Lichii presents an HDR swapchain: HDR10 (10-bit PQ BT.2020) or, with
+While HDR output is on, Cherimoya presents an HDR swapchain: HDR10 (10-bit PQ BT.2020) or, with
 HDR format set to scRGB, a 16-bit float one. It uses the other one if the driver offers only
 that, and SDR if it offers neither. The game is told the display is HDR only while that
 swapchain really is HDR, with the monitor's peak luminance and its SDR content brightness as
@@ -30,14 +30,14 @@ the peak.
 
 While HDR is active, anti-aliasing, post-processing and FSR/SGSR/FSR 3 upscaling are off, and
 the window is scaled bilinearly. Upscalers that replace a game's own network (DLSS, FSR 3.1 in
-Ocarina of Time) run inside the game's frame and keep working. Frame generation (Lichii Optical
+Ocarina of Time) run inside the game's frame and keep working. Frame generation (Cherimoya Optical
 Flow and LSFG) keeps working: it interpolates the HDR10 or scRGB frame as presented. It needs the
 GPU to write that format from a compute shader; where it can't, the status bar shows FG UNAVAILABLE
 and the log says why.
 
 On Windows, Auto follows changes during play: toggling Windows HDR, moving the window to
 another monitor, changing the SDR content brightness or running the Windows HDR Calibration app
-is picked up within half a second. Lichii switches the swapchain and asks the game to query the
+is picked up within half a second. Cherimoya switches the swapchain and asks the game to query the
 display again; games that listen switch between SDR and HDR images. Run the Windows HDR
 Calibration app for your monitor first: Windows reports the peak from the display's colour
 profile where one is set, else from its EDID, and the game tone maps to that peak.
@@ -137,7 +137,7 @@ HaikuOS uses Vulkan; for debugging purposes `lavapipe` is recommended over the G
 
 ### Fixes for Windows 10 and above having "Device loss"
 
-Run the following batch script *inside* the Lichii folder:
+Run the following batch script *inside* the Cherimoya folder:
 ```bat
 @echo off
 pushd "%~dp0"

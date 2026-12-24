@@ -5,7 +5,7 @@ package io.github.zortos293.lichii.overlay.model
 
 import androidx.annotation.IntegerRes
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 
 enum class OverlayControl(
     val id: String,
@@ -154,7 +154,7 @@ enum class OverlayControl(
 
     fun getDefaultPositionForLayout(layout: OverlayLayout): Pair<Double, Double> {
         val rawResourcePair: Pair<Int, Int>
-        LichiiApplication.appContext.resources.apply {
+        CherimoyaApplication.appContext.resources.apply {
             rawResourcePair = when (layout) {
                 OverlayLayout.Landscape -> {
                     Pair(

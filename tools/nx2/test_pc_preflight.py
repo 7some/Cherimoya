@@ -42,7 +42,7 @@ class PreflightTest(unittest.TestCase):
         shutil.copyfile(pc.HERE.parents[1] / "dist" / pc.SWITCHES, binary / pc.SWITCHES)
         self.revision = "1" * 40
         self.executable = binary / "lichii"
-        self.executable.write_bytes(self.revision.encode() + b"LICHII_PC_TRIAL\0Lichii build-715 ")
+        self.executable.write_bytes(self.revision.encode() + b"LICHII_PC_TRIAL\0Cherimoya build-715 ")
         self.executable.chmod(0o700)
         for target, attr, value in [
                 (pc, "default_roots", lambda: self.roots), (pc, "device_args", lambda: []),
@@ -84,7 +84,7 @@ class PreflightTest(unittest.TestCase):
 
     def test_ambiguous_or_invalid_release_is_not_a_package(self):
         original = self.executable.read_bytes()
-        for tag in (b"0", b"01", b"4294967296", b"715x", b"715 Lichii build-812"):
+        for tag in (b"0", b"01", b"4294967296", b"715x", b"715 Cherimoya build-812"):
             with self.subTest(tag=tag):
                 self.executable.write_bytes(original.replace(b"715", tag))
                 with self.assertRaises(pc.Hold):

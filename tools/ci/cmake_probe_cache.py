@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """Extracts safe CMake feature-probe cache entries into a `-C` preload script.

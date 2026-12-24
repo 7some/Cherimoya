@@ -363,7 +363,7 @@ def wait_closed(address, seconds=30):
     deadline = time.monotonic() + seconds
     while port_open(address):
         if time.monotonic() > deadline:
-            raise BenchError(f"{address} still answers: another Lichii is running")
+            raise BenchError(f"{address} still answers: another Cherimoya is running")
         time.sleep(1.0)
 
 

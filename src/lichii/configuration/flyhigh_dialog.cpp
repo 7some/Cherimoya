@@ -99,7 +99,7 @@ FlyHighDialog::FlyHighDialog(QWidget* parent) : QDialog(parent) {
     gpu_priority = new Spotlight::ToggleSwitch;
     gpu_priority->setAccessibleName(tr("GPU priority"));
     gpu_priority->setChecked(Settings::values.frame_gen_flyhigh_gpu_priority.GetValue());
-    gpu_priority->setToolTip(tr("Windows only: Lichii's GPU work goes ahead of other programs', so "
+    gpu_priority->setToolTip(tr("Windows only: Cherimoya's GPU work goes ahead of other programs', so "
                                 "the generated frames reach the screen in time. Needs no "
                                 "administrator rights."));
     Row(rows, tr("GPU priority"))->addWidget(gpu_priority);

@@ -92,7 +92,7 @@ def check_log(path, title):
     lines = path.read_text(errors="replace").splitlines()
     if any(bad in line for line in lines for bad in (
             "Emulation thread failed to stop", "exiting without emulation cleanup",
-            "Closing Lichii: the GPU", "Host crash:", "exit watchdog", "SIGTERM:",
+            "Closing Cherimoya: the GPU", "Host crash:", "exit watchdog", "SIGTERM:",
             "PC trial refused")):
         raise Hold("failed shutdown")
     markers = []

@@ -13,7 +13,7 @@ import android.os.Looper
 import android.widget.Toast
 import androidx.preference.PreferenceManager
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.dialogs.ChatMessage
 import java.net.Inet4Address
 import androidx.core.content.edit
@@ -165,7 +165,7 @@ object NetPlayManager {
     }
 
     fun addNetPlayMessage(type: Int, msg: String) {
-        val context = LichiiApplication.appContext
+        val context = CherimoyaApplication.appContext
         val message = formatNetPlayStatus(context, type, msg)
 
         when (type) {

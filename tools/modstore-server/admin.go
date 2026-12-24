@@ -325,7 +325,7 @@ func (s *store) putVersion(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	v := version{ID: ver, TitleID: title, GameVersion: gameVersion, BuildID: buildID, MinLichiiBuild: minBuild,
+	v := version{ID: ver, TitleID: title, GameVersion: gameVersion, BuildID: buildID, MinCherimoyaBuild: minBuild,
 		SHA256: archive.digest, SizeBytes: archive.size, UnpackedSizeBytes: unpacked, Status: "pending",
 		DownloadURL: adminPrefix + "/mods/" + id + "/versions/" + ver + "/download"}
 	if err := insertVersion(ctx, s.db, id, v, time.Now().UnixMilli()); err != nil {

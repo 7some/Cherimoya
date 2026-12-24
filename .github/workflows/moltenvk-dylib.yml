@@ -32,7 +32,7 @@ env:
   SPIRV_CROSS: ${{ inputs.spirv_cross || '95fe5ad4032bb91d97c46255a2a190985d0619ed' }}
   MOLTENVK_TAG: v1.4.1-ryujinx
   MOLTENVK_REPO: V380-Ori/Ryujinx.MoltenVK
-  # MoltenVK 1.4.1 targets macOS 11, which Xcode 27 no longer accepts; Lichii ships for macOS 15.
+  # MoltenVK 1.4.1 targets macOS 11, which Xcode 27 no longer accepts; Cherimoya ships for macOS 15.
   MACOSX_DEPLOYMENT_TARGET: "12.0"
 
 jobs:
@@ -42,7 +42,7 @@ jobs:
     # supportsMetal4 and supportsApple10 behind MVK_XCODE_26 (SDK 260000), and what that gate feeds
     # is real - 32 KiB max texture dimension, sampler mip LOD bias and depth bounds test all read as
     # unsupported without it. A macOS 15 SDK build cannot see any of them. The tester app below stays
-    # on macos-15, the image Lichii's release is built on.
+    # on macos-15, the image Cherimoya's release is built on.
     runs-on: macos-26
     timeout-minutes: 60
     outputs:
@@ -317,7 +317,7 @@ jobs:
           # for it.
           tag=lichii-tester
           if ! gh release view "$tag" > /dev/null 2>&1; then
-            gh release create "$tag" --prerelease --title "Lichii tester packages" \
+            gh release create "$tag" --prerelease --title "Cherimoya tester packages" \
               --notes "macOS ARM64 packages built from the pinned MoltenVK dylib for testers. No build downloads anything from here."
           fi
           gh release upload "$tag" lichii-macos-arm64-moltenvk-test.zip --clobber

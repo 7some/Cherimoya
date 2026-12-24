@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <cstdlib>
@@ -267,13 +267,13 @@ TEST_CASE("Settings import moves the source install's folders and drops missing 
 TEST_CASE("Settings files from a newer format or without a manifest are refused",
           "[settings_transfer]") {
     ST::Bundle bundle;
-    bundle.manifest.build = "Lichii | build-9999";
+    bundle.manifest.build = "Cherimoya | build-9999";
     bundle.manifest.format_version = ST::FormatVersion + 1;
     bundle.files = {{"qt-config.ini", "[Renderer]\nvalue=2\n"}};
     const auto newer = ST::Unpack(ST::Pack(bundle));
     CHECK(newer.error == ST::OpenError::NewerFormat);
     CHECK_FALSE(newer.bundle);
-    CHECK(newer.manifest.build == "Lichii | build-9999");
+    CHECK(newer.manifest.build == "Cherimoya | build-9999");
     CHECK(newer.manifest.format_version == ST::FormatVersion + 1);
 
     const auto plain = ST::Unpack({{"qt-config.ini", "[Renderer]\nvalue=2\n"}});

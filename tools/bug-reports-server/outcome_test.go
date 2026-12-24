@@ -16,8 +16,8 @@ func (c *sender) stillHappens(build string) answer {
 func TestPlayersNeverGetTheNote(t *testing.T) {
 	s := startReleaseServer(t)
 	c, problem := s.problemOf(failing(deviceLost))
-	s.set(problem, `{"note":"SECRET note","title":"SECRET title","issue":"https://github.com/zortos293/lichii/issues/771"}`)
-	s.api("PATCH", "/reports/"+c.id, `{"issue":"https://github.com/zortos293/lichii/issues/772"}`).want(200, "")
+	s.set(problem, `{"note":"SECRET note","title":"SECRET title","issue":"https://github.com/7some/Cherimoya/issues/771"}`)
+	s.api("PATCH", "/reports/"+c.id, `{"issue":"https://github.com/7some/Cherimoya/issues/772"}`).want(200, "")
 	log := captureLog(t)
 	for status, want := range map[string]string{"new": "received", "investigating": "in_progress", "ignored": "closed", "fixed": "should_be_fixed"} {
 		s.set(problem, fmt.Sprintf(`{"status":%q,"answer":" Turn off the mod. "}`, status))

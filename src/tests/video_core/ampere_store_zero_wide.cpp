@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii contributors
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Native stores of zeros wider than one register (data RZ, 64 or 128 bits). A global store

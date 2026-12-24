@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -18,7 +18,7 @@
 #include "frontend_common/automatic_report.h"
 #include "frontend_common/bug_report_outcome.h"
 
-/// Sends bug-report ZIPs to the Lichii report server (docs/nx2/bug-bundle.md, "Sending").
+/// Sends bug-report ZIPs to the Cherimoya report server (docs/nx2/bug-bundle.md, "Sending").
 namespace BugReports {
 
 /// The report server this build sends to (LICHII_BUG_REPORT_URL), or empty when it has none and

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Lichii is a very complicated piece of software, there are many knobs and toggles that can be configured. Most of these are invisible to normal users, however, power users may be able to leverage them to their advantage.
+Cherimoya is a very complicated piece of software, there are many knobs and toggles that can be configured. Most of these are invisible to normal users, however, power users may be able to leverage them to their advantage.
 
 This handbook primarily describes such knobs and toggles. Normal configuration options are described within the emulator itself and will not be covered in detail.
 
@@ -16,16 +16,16 @@ If your GPU doesn't support or is just behind by a minor version on Linux/*nix, 
 
 ## Releases and versions
 
-Download releases only from Lichii's [GitHub Releases](https://github.com/zortos293/Lichii/releases):
+Download releases only from Cherimoya's [GitHub Releases](https://github.com/7some/Cherimoya/releases):
 
-- **Stable releases** (`Lichii YYYY.MM.N`, tagged `build-N`): Recommended for most users.
+- **Stable releases** (`Cherimoya YYYY.MM.N`, tagged `build-N`): Recommended for most users.
 - **Nightly pre-releases** (tagged `nightly`): Automated builds from `nx2` containing the latest fixes and changes, with higher risk of regressions.
 
 ## User configuration
 
 ### Configuration directories
 
-Lichii will store configuration files in the following directories:
+Cherimoya will store configuration files in the following directories:
 
 - **Windows**: `%APPDATA%\lichii` (`config` and `cache` are subfolders of it).
 - **Android**: Data is stored internally.
@@ -59,4 +59,4 @@ Then just running `chmod +x script.sh && source script.sh`.
 
 ## Compatibility list
 
-After stopping a game in the desktop app, you can right-click it and choose **More > Submit compatibility report…** to send an opt-in report to the [Lichii compatibility site](https://lichii.zortos.me); see [Opt-in desktop compatibility reports](../compatibility-report.md). [EmuReady](https://www.emuready.com/) has more fine-grained compatibility information for multiple emulators/forks as well.
+After stopping a game in the desktop app, you can right-click it and choose **More > Submit compatibility report…** to send an opt-in report to the [Cherimoya compatibility site](https://lichii.zortos.me); see [Opt-in desktop compatibility reports](../compatibility-report.md). [EmuReady](https://www.emuready.com/) has more fine-grained compatibility information for multiple emulators/forks as well.

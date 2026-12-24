@@ -176,9 +176,9 @@ object NativeInput {
 
     /**
      * Registers a controller to be used with mapping
-     * @param device An [InputDevice] or the input overlay wrapped with [LichiiInputDevice]
+     * @param device An [InputDevice] or the input overlay wrapped with [CherimoyaInputDevice]
      */
-    external fun registerController(device: LichiiInputDevice)
+    external fun registerController(device: CherimoyaInputDevice)
 
     /**
      * Gets the names of input devices that have been registered with the input subsystem via [registerController]

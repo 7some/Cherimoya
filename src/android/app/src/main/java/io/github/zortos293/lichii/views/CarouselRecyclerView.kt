@@ -18,7 +18,7 @@ import io.github.zortos293.lichii.R
 import io.github.zortos293.lichii.adapters.GameAdapter
 import androidx.core.view.doOnNextLayout
 import androidx.core.view.ViewCompat
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import androidx.preference.PreferenceManager
 import androidx.core.view.WindowInsetsCompat
 import io.github.zortos293.lichii.utils.FullscreenHelper
@@ -63,7 +63,7 @@ class CarouselRecyclerView @JvmOverloads constructor(
     }
 
     private val preferences =
-        PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+        PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
 
     private val carouselAdapterObserver = object : RecyclerView.AdapterDataObserver() {
         override fun onChanged() {

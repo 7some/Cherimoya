@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -764,7 +764,7 @@ TopBar::TopBar(GameListSearchField* search, QMenu* multiplayer, QMenu* add, QAct
     logo->setAttribute(Qt::WA_TransparentForMouseEvents);
     row->addWidget(logo);
 
-    wordmark = new QLabel(tr("Lichii"), this);
+    wordmark = new QLabel(tr("Cherimoya"), this);
     wordmark->setFont(DisplayFont(18));
     wordmark->setAttribute(Qt::WA_TransparentForMouseEvents);
     row->addWidget(wordmark);
@@ -773,7 +773,7 @@ TopBar::TopBar(GameListSearchField* search, QMenu* multiplayer, QMenu* add, QAct
     platforms->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     platforms->setAccessibleName(tr("Filter by console"));
     connect(platforms, &SegmentedControl::CurrentChanged, this, [this](int index) {
-        emit PlatformChanged(static_cast<Lichii::LibraryPlatform>(index));
+        emit PlatformChanged(static_cast<Cherimoya::LibraryPlatform>(index));
     });
     row->addWidget(platforms);
 
@@ -910,7 +910,7 @@ void TopBar::SetFormFactor(BigPictureFormFactor factor, qreal next_scale) {
     UpdateResponsiveLayout(width());
 }
 
-void TopBar::SetPlatform(Lichii::LibraryPlatform platform) {
+void TopBar::SetPlatform(Cherimoya::LibraryPlatform platform) {
     if (platforms != nullptr) {
         platforms->SetCurrentIndex(static_cast<int>(platform));
     }

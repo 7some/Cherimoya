@@ -1,6 +1,6 @@
 # Dependencies
 
-To build Lichii, you MUST have a C++ compiler.
+To build Cherimoya, you MUST have a C++ compiler.
 
 * On Linux, this is usually [GCC](https://gcc.gnu.org/) 11+ or [Clang](https://clang.llvm.org/) v14+
   * GCC 12 also requires Clang 14+

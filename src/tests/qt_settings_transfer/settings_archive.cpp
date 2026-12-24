@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QFile>
@@ -15,7 +15,7 @@ private slots:
         QVERIFY(dir.isValid());
         const QString path = dir.filePath(QStringLiteral("settings.lichii-settings"));
         const FrontendCommon::SettingsTransfer::Files entries{
-            {"manifest.ini", "[Lichii]\nformat_version=1\n"},
+            {"manifest.ini", "[Cherimoya]\nformat_version=1\n"},
             {"qt-config.ini", std::string(100000, 'a')},
             {"custom/0100152000022000.ini", "[Cpu]\nvalue=1\n"},
             {"input/Pro Controller \xc3\xa9.ini", "[Controls]\n"},
@@ -31,9 +31,9 @@ private slots:
         QTemporaryDir dir;
         QVERIFY(dir.isValid());
         const QString path = dir.filePath(QStringLiteral("settings.lichii-settings"));
-        const FrontendCommon::SettingsTransfer::Files first{{"manifest.ini", "[Lichii]\n"}};
+        const FrontendCommon::SettingsTransfer::Files first{{"manifest.ini", "[Cherimoya]\n"}};
         const FrontendCommon::SettingsTransfer::Files second{
-            {"manifest.ini", "[Lichii]\nformat_version=1\n"}, {"qt-config.ini", "[UI]\n"}};
+            {"manifest.ini", "[Cherimoya]\nformat_version=1\n"}, {"qt-config.ini", "[UI]\n"}};
         QVERIFY(SettingsArchive::Write(path, first));
         QVERIFY(SettingsArchive::Write(path, second));
         QVERIFY(!QFile::exists(path + QStringLiteral(".part")));
@@ -51,7 +51,7 @@ private slots:
             text += "line " + std::to_string(i * 7919 % 10007) + "\n";
         }
         QVERIFY(SettingsArchive::Write(path,
-                                       {{"manifest.ini", "[Lichii]\n"}, {"qt-config.ini", text}}));
+                                       {{"manifest.ini", "[Cherimoya]\n"}, {"qt-config.ini", text}}));
         QFile file(path);
         QVERIFY(file.open(QIODevice::ReadWrite));
         QByteArray bytes = file.readAll();

@@ -1,14 +1,14 @@
 # CI and release guide
 
-## Lichii release builds
+## Cherimoya release builds
 
 Run `release-binaries` on the desired branch. Set `publish_release`, `include_whats_new`, `nsight_aftermath`, and `pgo_train` to false for an unpublished test of the full release matrix. The PGO mismatch summary runs only for the Linux x86_64 and Windows x86_64 PGO jobs. It counts compiler warnings: functions that lost their profile data, how many of them had nonzero counts, and how many warn that a function has no profile data. The same counts appear in the job log as a `PGO profile <file>` notice, with a warning when they pass `PGO_MISMATCH_MAX` or `PGO_MISSING_MAX`. `pgo_train` builds instrumented binaries for training a profile instead (see [Training a PGO profile](#training-a-pgo-profile)).
 
-Linux ARM64 PGO installations with the fallback updater (starting with build 116) select the standard ARM64 package on their next update to a release without PGO: AppImage for AppImage installations, `.tar.gz` for unpacked installations. A writable AppImage can be replaced in place, and so can a writable unpacked tarball (the update is unpacked with the system `tar` and installed over the folder, which keeps the previous version in `.update-backup` for **Help › Restore Previous Version**). Builds 75 and 83 match only PGO assets and can first update through an existing PGO release such as [build 386](https://github.com/zortos293/Lichii/releases/tag/build-386) while the updater still lists it. If no update appears, or if you use build 70, which shipped without an updater, download the standard ARM64 package from [GitHub Releases](https://github.com/zortos293/Lichii/releases).
+Linux ARM64 PGO installations with the fallback updater (starting with build 116) select the standard ARM64 package on their next update to a release without PGO: AppImage for AppImage installations, `.tar.gz` for unpacked installations. A writable AppImage can be replaced in place, and so can a writable unpacked tarball (the update is unpacked with the system `tar` and installed over the folder, which keeps the previous version in `.update-backup` for **Help › Restore Previous Version**). Builds 75 and 83 match only PGO assets and can first update through an existing PGO release such as [build 386](https://github.com/7some/Cherimoya/releases/tag/build-386) while the updater still lists it. If no update appears, or if you use build 70, which shipped without an updater, download the standard ARM64 package from [GitHub Releases](https://github.com/7some/Cherimoya/releases).
 
 ### Display labels
 
-`release-binaries` uses the run's original UTC `created_at` for every platform and every retry. On `nx2`, the first new stable release in a month is `Lichii YYYY.MM.1`, the second is `.2`, and so on. Keep that GitHub title when editing the notes or promoting a pre-release. The next build reads those titles across all pages of `build-N` releases, including pre-releases but excluding drafts. Old titles such as `Lichii nx2 build 650 (4c0e80c)` don't count. Missing or ambiguous metadata falls back to the original build identity.
+`release-binaries` uses the run's original UTC `created_at` for every platform and every retry. On `nx2`, the first new stable release in a month is `Cherimoya YYYY.MM.1`, the second is `.2`, and so on. Keep that GitHub title when editing the notes or promoting a pre-release. The next build reads those titles across all pages of `build-N` releases, including pre-releases but excluding drafts. Old titles such as `Cherimoya nx2 build 650 (4c0e80c)` don't count. Missing or ambiguous metadata falls back to the original build identity.
 
 A published nightly shows the run time, for example `Nightly · 15 Dec 2026 · 12:50 UTC`. A manual run with publishing off shows `Test build N`. These labels don't change the updater's `build-N` or `nightly` tag. Use **Help → About** for the tag and commit.
 
@@ -18,7 +18,7 @@ Every run keeps the symbols of its programs as an artifact for 90 days, and a pu
 
 ## Nightly builds
 
-To publish the latest `nx2` commit now, open [Actions → nightly](https://github.com/zortos293/Lichii/actions/workflows/nightly.yml), choose **Run workflow**, keep `nx2` and the default options, then click **Run workflow**. This rebuilds even an unchanged or previously failed commit. Open the run summary for a link to the `release-binaries` run. Check its **Publish release** job to confirm publication.
+To publish the latest `nx2` commit now, open [Actions → nightly](https://github.com/7some/Cherimoya/actions/workflows/nightly.yml), choose **Run workflow**, keep `nx2` and the default options, then click **Run workflow**. This rebuilds even an unchanged or previously failed commit. Open the run summary for a link to the `release-binaries` run. Check its **Publish release** job to confirm publication.
 
 `nightly.yml` runs every 4 hours at :41 (00:41, 04:41 and so on, UTC), since a build takes about an hour. It starts `release-binaries` on `nx2` with `nightly` and `publish_release` set whenever `nx2` moved since the last nightly, or once per UTC day even when `nx2` is unchanged. That run builds the usual matrix with `LICHII_BUILD_TAG=nightly` and `tools/ci/publish-nightly.sh` maintains one visible nightly pre-release per UTC day:
 
@@ -33,7 +33,7 @@ Nightly runs queue in their own concurrency group, so they never replace a queue
 
 `python3 -B tools/ci/test_nightly.py` runs both scripts and `prune-caches.sh` against a fake `gh`.
 
-## Eglantine pipeline design (not Lichii's active workflow)
+## Eglantine pipeline design (not Cherimoya's active workflow)
 
 This document describes the split GitHub Actions pipeline added with this change. It is not yet a live workflow until the files have been merged to the required branches and the repository settings below have been applied.
 

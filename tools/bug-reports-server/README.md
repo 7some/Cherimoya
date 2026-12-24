@@ -1,6 +1,6 @@
-# Lichii bug report server
+# Cherimoya bug report server
 
-Receives the ZIPs that Lichii sends when a player presses Ctrl+F12 and the small automatic reports of crashes and failed
+Receives the ZIPs that Cherimoya sends when a player presses Ctrl+F12 and the small automatic reports of crashes and failed
 launches, keeps them private, reads what is in them, and groups reports that look like the same problem.
 
 It has two ports that never share routes:
@@ -39,7 +39,7 @@ Put these in `.env.server`, one `NAME=value` per line, without quotes.
 | `BUGREPORTS_PAUSED` | 0 | `1` refuses new reports and keeps the dashboard running |
 | `BUGREPORTS_CAPY_WEBHOOK_URL` | | Turns on "Send to Capy". See [Send problems to Capy](#send-problems-to-capy) |
 | `BUGREPORTS_CAPY_PER_DAY` | 5 | Problems sent to Capy in a day, up to 100. The day starts at midnight UTC |
-| `BUGREPORTS_GITHUB_API` | `https://api.github.com/repos/zortos293/lichii` | Where the server looks up releases. `0` turns that off |
+| `BUGREPORTS_GITHUB_API` | `https://api.github.com/repos/7some/Cherimoya` | Where the server looks up releases. `0` turns that off |
 | `BUGREPORTS_MESSAGE` | | A short text the app can show, for example why sending is paused |
 
 After a change, run `sudo docker compose up -d`. A wrong value stops the server from starting, and
@@ -126,9 +126,9 @@ The brief has what players typed, up to 300 characters from each of the 20 newes
 
 ## Which release has a fix
 
-Lichii tells players which build should have the fix for their report. The server works that out itself:
+Cherimoya tells players which build should have the fix for their report. The server works that out itself:
 
-- Every 15 minutes it reads the public releases of `zortos293/lichii` on GitHub, with at most 10 requests and no login. It sends
+- Every 15 minutes it reads the public releases of `7some/Cherimoya` on GitHub, with at most 10 requests and no login. It sends
   nothing about reports.
 - The fix is the merge commit of the pull request that is linked to the problem. The first nightly and the first stable
   release with that commit have the fix. **Next nightly** then becomes that nightly on the dashboard.

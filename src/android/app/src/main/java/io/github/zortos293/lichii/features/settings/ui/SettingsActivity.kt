@@ -7,7 +7,7 @@ package io.github.zortos293.lichii.features.settings.ui
 
 import android.content.Context
 import android.content.Intent
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
@@ -40,7 +40,7 @@ class SettingsActivity : AppCompatActivity() {
     private val settingsViewModel: SettingsViewModel by viewModels()
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(LichiiApplication.applyLanguage(base))
+        super.attachBaseContext(CherimoyaApplication.applyLanguage(base))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

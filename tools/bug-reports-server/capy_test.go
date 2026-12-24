@@ -263,7 +263,7 @@ func TestAnOpenDialogCannotRepeatAnUnconfirmedSend(t *testing.T) {
 func TestPreviousSessionFailureNamesItsOwnBuild(t *testing.T) {
 	const release = "[   0.100000] Frontend <Info> a/b.cpp:246:Log: Release: "
 	for name, test := range map[string]struct{ line, build string }{
-		"stable":            {release + "Lichii 2026.12.20 | build-731 | 0123456789abcdef0123456789abcdef01234567\n", "build-731"},
+		"stable":            {release + "Cherimoya 2026.12.20 | build-731 | 0123456789abcdef0123456789abcdef01234567\n", "build-731"},
 		"nightly":           {release + "Nightly · 21 Dec 2026 · 01:00 UTC | nightly | 0123456789abcdef0123456789abcdef01234567\n", "nightly-0123456789"},
 		"nightly, unclear":  {release + "Nightly · 21 Dec 2026 · 01:00 UTC | nightly | x\n", ""},
 		"development build": {"", ""},

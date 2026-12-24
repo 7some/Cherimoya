@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -135,7 +135,7 @@ void Configure(httplib::Client& client) {
     client.set_keep_alive(true);
     client.set_tcp_nodelay(true);
     client.set_payload_max_length(AnswerLimit);
-    client.set_default_headers({{"User-Agent", fmt::format("Lichii/{}", Common::g_build_version)},
+    client.set_default_headers({{"User-Agent", fmt::format("Cherimoya/{}", Common::g_build_version)},
                                 {"Accept", "application/json"}});
     Common::Net::ConfigureCaStore(client);
 }
@@ -751,7 +751,7 @@ public:
             if (!entry || entry->sent != 0) {
                 return;
             }
-            // Lichii may close before the thread gets to it. Without room for the mark, the record
+            // Cherimoya may close before the thread gets to it. Without room for the mark, the record
             // goes, so that nothing is left to send at the next start.
             if (!std::ofstream{entry->CancelMark(), std::ios::binary}) {
                 LOG_ERROR(Frontend, "Bug report {}: the cancel could not be saved", entry->id);
@@ -1169,7 +1169,7 @@ private:
         }
         std::error_code error;
         if (std::filesystem::file_size(entry->zip, error) != entry->bytes || error) {
-            // Another Lichii that runs on the same data may have sent it.
+            // Another Cherimoya that runs on the same data may have sent it.
             const auto now = [&] {
                 std::scoped_lock lock{record_files};
                 return Entry::Load(entry->record);

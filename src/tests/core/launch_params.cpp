@@ -44,7 +44,7 @@ TEST_CASE("LaunchInformationText answers -v and --version", "[core][launch_param
     for (const char* option : {"-v", "--version"}) {
         const auto text = Information({"lichii", option});
         REQUIRE(text.has_value());
-        CHECK(text->starts_with("Lichii "));
+        CHECK(text->starts_with("Cherimoya "));
         CHECK(text->ends_with("\n"));
         CHECK(text->find("Usage:") == std::string::npos);
     }
@@ -57,7 +57,7 @@ TEST_CASE("LaunchInformationText finds the option among other arguments", "[core
     CHECK(Information({"lichii", "-u", "Alice", "-v"}).has_value());
     const auto both = Information({"lichii", "-v", "-h"});
     REQUIRE(both.has_value());
-    CHECK(both->starts_with("Lichii "));
+    CHECK(both->starts_with("Cherimoya "));
     CHECK(both->find("Usage: lichii") != std::string::npos);
 }
 

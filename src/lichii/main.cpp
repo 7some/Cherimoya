@@ -98,7 +98,7 @@ void EndOnX11ConnectionLoss(QtMsgType type, const QMessageLogContext& context,
         std::fprintf(stderr, "%s\n", text.constData());
     }
     if (IsX11LossFollowedByExit(type, context, message)) {
-        std::fputs("Lichii: X server connection lost, ending the process without exit handlers\n",
+        std::fputs("Cherimoya: X server connection lost, ending the process without exit handlers\n",
                    stderr);
         std::fflush(stderr);
         std::_Exit(1);
@@ -163,7 +163,7 @@ static void PrintInformation(const std::string& text) {
     const HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
     if (out == nullptr || out == INVALID_HANDLE_VALUE || GetFileType(out) == FILE_TYPE_UNKNOWN) {
         if (!AttachConsole(ATTACH_PARENT_PROCESS) || !freopen("CONOUT$", "w", stdout)) {
-            MessageBoxW(nullptr, Common::UTF8ToUTF16W(text).c_str(), L"Lichii",
+            MessageBoxW(nullptr, Common::UTF8ToUTF16W(text).c_str(), L"Cherimoya",
                         MB_OK | MB_ICONINFORMATION);
             return;
         }
@@ -175,7 +175,7 @@ static void PrintInformation(const std::string& text) {
     std::fflush(stdout);
 }
 
-/// -h/--help and -v/--version print and exit before Lichii reads its settings or opens a window.
+/// -h/--help and -v/--version print and exit before Cherimoya reads its settings or opens a window.
 static bool PrintInformationRequested(int argc, char* argv[]) {
 #if LICHII_ROOM
     // The dedicated room answers its own --help.
@@ -194,10 +194,10 @@ static bool PrintInformationRequested(int argc, char* argv[]) {
 }
 
 #if defined(__unix__) && !defined(__APPLE__) && !defined(__ANDROID__)
-/// On NVIDIA, Lichii keeps no driver pipeline cache of its own (DriverCachesPipelines) and relies on
+/// On NVIDIA, Cherimoya keeps no driver pipeline cache of its own (DriverCachesPipelines) and relies on
 /// the driver's disk cache, whose default limit is 1 GiB for the whole cache folder. A large Ocarina
 /// of Time cache (~20,000 pipelines) fills it, and every boot then compiles the pipelines that no
-/// longer fit again. Before anything loads the driver, give Lichii its own cache folder, so another
+/// longer fit again. Before anything loads the driver, give Cherimoya its own cache folder, so another
 /// application running with the default limit can't trim it, and raise the limit to 10 GiB. A value
 /// the user set for either variable is kept. Other drivers ignore both.
 static void SetUpNvidiaShaderDiskCache() {
@@ -258,7 +258,7 @@ int main(int argc, char* argv[]) {
 
     // Init settings params
     QCoreApplication::setOrganizationName(QStringLiteral("eden"));
-    QCoreApplication::setApplicationName(QStringLiteral("Lichii"));
+    QCoreApplication::setApplicationName(QStringLiteral("Cherimoya"));
 
     // Increases the maximum open file limit.
     // TODO: This should be common to all frontends.
@@ -313,6 +313,21 @@ int main(int argc, char* argv[]) {
     QGuiApplication::setDesktopFileName(QStringLiteral("io.github.zortos293.lichii"));
 #endif
 
+#ifdef __linux__
+    // The AppImage runtime leaves argv[0] pointing at the outer .AppImage, and Qt 6.10 derives
+    // its application path from argv[0]. That makes Qt look for qt.conf and the bundled Qt
+    // plugins next to the .AppImage on the host instead of inside the mount. Point argv[0] at
+    // the executable that is actually running so the mount's qt.conf and plugins are used.
+    if (std::getenv("APPIMAGE") != nullptr) {
+        std::error_code ec;
+        const auto exe = std::filesystem::read_symlink("/proc/self/exe", ec);
+        if (!ec && !exe.empty()) {
+            static std::string exe_path = exe.string();
+            argv[0] = exe_path.data();
+        }
+    }
+#endif
+
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     // Disables the "?" button on all dialogs. Disabled by default on Qt6.
     QCoreApplication::setAttribute(Qt::AA_DisableWindowContextHelpButton);
@@ -332,7 +347,7 @@ int main(int argc, char* argv[]) {
 
 #if defined(__unix__) && !defined(__APPLE__) && !defined(__ANDROID__)
     // The handler only sees the X11 connection loss diagnostics while warnings of Qt's "default"
-    // category are on: Qt drops filtered messages before calling it. Lichii doesn't filter them,
+    // category are on: Qt drops filtered messages before calling it. Cherimoya doesn't filter them,
     // but with QT_LOGGING_RULES="default.warning=false" (or a rule that covers it) the process
     // ends through exit() as it did before this handler.
     g_previous_qt_message_handler = qInstallMessageHandler(EndOnX11ConnectionLoss);
@@ -367,7 +382,7 @@ int main(int argc, char* argv[]) {
         return app.exec();
     } catch (const std::exception& exception) {
         Spotlight::StartupPrompt::Notify(nullptr, Spotlight::StartupPrompt::Tone::Error,
-                                         QObject::tr("Lichii startup stopped"),
+                                         QObject::tr("Cherimoya startup stopped"),
                                          QString::fromUtf8(exception.what()));
         return EXIT_FAILURE;
     }

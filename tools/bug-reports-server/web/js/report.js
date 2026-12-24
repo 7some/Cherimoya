@@ -156,7 +156,7 @@ function waiting(ctx, report) {
     const stopped = report.upload.stopped;
     return h("section", { class: "notice waiting", "aria-label": label }, top,
       h("div", { class: "upload" }, h("div", { class: "line" }, h("span", { class: `strong ${stopped ? "tone-warning" : ""}` }, label), h("span", { class: "small soft" }, amount)), meter(share, { stopped, label }),
-        h("p", { class: "body" }, stopped ? ["The last part came ", time(report.upload.last_part_at), ". The player may have closed Lichii. It can still continue until ", dayTime(report.expires_at), "."]
+        h("p", { class: "body" }, stopped ? ["The last part came ", time(report.upload.last_part_at), ". The player may have closed Cherimoya. It can still continue until ", dayTime(report.expires_at), "."]
           : "The details came first. The screenshot, log and frame appear here when the ZIP is in.")),
       stopped ? h("p", { class: "body push" }, "The build and graphics card are already here, so this report counts.")
         : h("div", { class: "push skeleton", "aria-hidden": "true" }, h("span", { class: "placeholder block" }), h("span", {}, [210, 170, 120].map((width) => h("span", { class: "placeholder", style: { width: `${width}px` } })))));

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -11,7 +11,7 @@
 
 class QPainter;
 
-// Design tokens and assets of the Spotlight launcher (Paper: Lichii Launcher Redesign, 02 · Spotlight).
+// Design tokens and assets of the Spotlight launcher (Paper: Cherimoya Launcher Redesign, 02 · Spotlight).
 // The painter and the stylesheet share these colors.
 namespace Spotlight {
 

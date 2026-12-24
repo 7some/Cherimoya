@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -271,7 +271,7 @@ json ModFilesReport(std::span<const FileSys::Patch> patches, const FileSys::Virt
             room -= allowed - left;
         };
         if (patch.location.empty()) {
-            // Lichii's own patches have no files.
+            // Cherimoya's own patches have no files.
             if (patch.name != "SDMC" || !sd_card_mod) {
                 continue;
             }

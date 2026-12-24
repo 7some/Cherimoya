@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-// An automatic report is one small request without a ZIP. Lichii builds it from a fixed list of fields, and this file
+// An automatic report is one small request without a ZIP. Cherimoya builds it from a fixed list of fields, and this file
 // refuses everything else, so neither side can start sending text that a player, a folder or another program wrote.
 
 const (
@@ -24,7 +24,7 @@ const (
 	maxAutomaticFrames = 64
 	kindCrash          = "crash"
 	kindLaunchFailed   = "launch_failed"
-	// guestModule stands for the game's own code, which has no module in Lichii's process.
+	// guestModule stands for the game's own code, which has no module in Cherimoya's process.
 	guestModule = "guest"
 )
 
@@ -60,7 +60,7 @@ type automaticReport struct {
 	Failure struct {
 		// Code is an exception, a signal, or a launch result.
 		Code string `json:"code"`
-		// Where is a source file of Lichii.
+		// Where is a source file of Cherimoya.
 		Where  string  `json:"where"`
 		Thread string  `json:"thread"`
 		Frames []frame `json:"frames"`
@@ -147,7 +147,7 @@ func parseAutomatic(raw []byte) (automaticReport, error) {
 var launchFailures = map[string]string{
 	"video_core":   "The graphics driver could not start",
 	"memory":       "Not enough memory to start the game",
-	"system_files": "Lichii's system files could not be read",
+	"system_files": "Cherimoya's system files could not be read",
 	"shared_font":  "The system font could not be read",
 }
 
@@ -178,7 +178,7 @@ func (a automaticReport) breakage() *breakage {
 	return b
 }
 
-// fingerprint is the log's one where the log has one. A crash without a frame of Lichii's own still groups, by its code
+// fingerprint is the log's one where the log has one. A crash without a frame of Cherimoya's own still groups, by its code
 // and top frame: nobody can put an automatic report in a problem from its description.
 func (a automaticReport) fingerprint(b *breakage, program string) string {
 	skipped := 0

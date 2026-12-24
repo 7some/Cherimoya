@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -23,7 +23,7 @@ class QBoxLayout;
 class QLabel;
 class QVBoxLayout;
 
-/// The sent bug reports and what happened to them, for every place in Lichii that shows them.
+/// The sent bug reports and what happened to them, for every place in Cherimoya that shows them.
 class ReportNews final : public QObject {
     Q_OBJECT
 

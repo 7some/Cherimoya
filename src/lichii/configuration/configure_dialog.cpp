@@ -752,7 +752,7 @@ void ConfigureDialog::BuildSettings() {
                  .arg(tr("Volume"), tr("Every game; a game can set its own")),
              QStringLiteral("audio_muted|%1").arg(tr("Mute")),
              QStringLiteral("muteWhenInBackground|%1")
-                 .arg(tr("Mute when Lichii is in the background"))},
+                 .arg(tr("Mute when Cherimoya is in the background"))},
             tr("Audio")}},
         {QStringLiteral("sound_index")});
 
@@ -1003,20 +1003,20 @@ void ConfigureDialog::SetupControls(int controls) {
                           .arg(tr("Emulate analog with keyboard input")),
                       QStringLiteral("enable_raw_input|%1|%2")
                           .arg(tr("XInput 8 player support"),
-                               tr("Disables the web applet. Requires restarting Lichii.")),
+                               tr("Disables the web applet. Requires restarting Cherimoya.")),
                       QStringLiteral("enable_udp_controller|%1|%2")
                           .arg(tr("UDP controllers"), tr("Not needed for motion")),
                       QStringLiteral("controller_navigation|%1").arg(tr("Controller navigation")),
                       QStringLiteral("enable_joycon_driver|%1|%2")
-                          .arg(tr("Direct Joy-Con driver"), tr("Requires restarting Lichii")),
+                          .arg(tr("Direct Joy-Con driver"), tr("Requires restarting Cherimoya")),
                       QStringLiteral("enable_joycon2link_direct|%1|%2")
-                          .arg(tr("JoyCon2Link Direct"), tr("Requires restarting Lichii")),
+                          .arg(tr("JoyCon2Link Direct"), tr("Requires restarting Cherimoya")),
                       QStringLiteral("enable_procon_driver|%1|%2")
                           .arg(tr("Direct Pro Controller driver"),
-                               tr("Experimental. Requires restarting Lichii.")),
+                               tr("Experimental. Requires restarting Cherimoya.")),
                       QStringLiteral("random_amiibo_id|%1").arg(tr("Random amiibo ID")),
                       QStringLiteral("disable_wgi_xinput|%1|%2")
-                          .arg(tr("Disable SDL WGI/XInput"), tr("Requires restarting Lichii")),
+                          .arg(tr("Disable SDL WGI/XInput"), tr("Requires restarting Cherimoya")),
                       QStringLiteral("enable_all_controllers")},
                      advanced});
     const QString microphone = tr("Microphone");
@@ -1122,7 +1122,7 @@ void ConfigureDialog::BuildSystem(int system_page) {
 
             AdvancedSection{
                 tr("Applet mode preference"),
-                tr("Lichii's own version of each console applet, or the real one"),
+                tr("Cherimoya's own version of each console applet, or the real one"),
                 {QStringLiteral("cabinet_applet_mode|%1").arg(tr("Amiibo editor")),
                  QStringLiteral("controller_applet_mode|%1").arg(tr("Controller configuration")),
                  QStringLiteral("error_applet_mode|%1").arg(tr("Error")),
@@ -1544,7 +1544,7 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
                      .arg(tr("Ask before stopping a game"),
                           tr("Unsaved progress is lost when a game stops")),
                  QStringLiteral("pauseWhenInBackground|%1|%2")
-                     .arg(tr("Pause when Lichii is in the background"),
+                     .arg(tr("Pause when Cherimoya is in the background"),
                           tr("The game waits while you use another window")),
                  QStringLiteral("hideInactiveMouse|%1|%2")
                      .arg(tr("Hide the mouse when idle"),
@@ -1557,7 +1557,7 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
                           tr("When turned off, exit fullscreen and expand the in-game bar if collapsed to view shader progress")),
                  QStringLiteral("system_title_bar|%1|%2")
                      .arg(tr("Use system title bar"),
-                          tr("Your desktop draws the title bar. Restart Lichii to apply.")),
+                          tr("Your desktop draws the title bar. Restart Cherimoya to apply.")),
                  QStringLiteral("enable_gamemode|%1|%2").arg(tr("Gamemode"), tr("Linux")),
                  QStringLiteral("gui_force_x11|%1|%2")
                      .arg(tr("Force X11"), tr("Linux, when Wayland misbehaves"))},
@@ -1567,14 +1567,14 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
                 tr("Updates"),
                 {},
                 {QStringLiteral("check_for_updates|%1")
-                     .arg(tr("Check for updates when Lichii starts")),
+                     .arg(tr("Check for updates when Cherimoya starts")),
                  QStringLiteral("update_channel|%1|%2")
                      .arg(tr("Update channel"),
                           tr("Nightly: the newest nx2 build, checked every 4 hours. Untested."))},
                 general_tab_name},
 #endif
             AdvancedSection{tr("Game folders"),
-                            tr("Lichii scans these for games"),
+                            tr("Cherimoya scans these for games"),
                             {QStringLiteral("game_dirs")},
                             library,
                             add_game},
@@ -1630,7 +1630,7 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
                 library},
 
             AdvancedSection{
-                tr("Lichii Web Service"),
+                tr("Cherimoya Web Service"),
                 tr("Used when you host or join a public room"),
                 {QStringLiteral("edit_username|%1|%2").arg(tr("Username"), tr("4–20 characters")),
                  QStringLiteral("edit_token")},
@@ -1701,7 +1701,7 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
         }
         if (external_list->count() == 0) {
             SettingsPage::AddRow(external_rows, tr("No update and DLC folders"),
-                                 tr("Lichii reads updates and DLC from them without installing"),
+                                 tr("Cherimoya reads updates and DLC from them without installing"),
                                  QStringLiteral("cloud-arrow-down"), Color::Accent(), nullptr);
         }
     };
@@ -1840,7 +1840,7 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
     big_picture_boot_animation->setChecked(UISettings::values.big_picture_boot_animation.GetValue());
     settings_page->AddAdvancedRow(
         general, QStringLiteral("big_picture_boot_animation"), tr("Big Picture boot animation"),
-        tr("Play the Lichii intro animation when entering Big Picture mode"),
+        tr("Play the Cherimoya intro animation when entering Big Picture mode"),
         big_picture_boot_animation);
     auto* language = view->findChild<QComboBox*>(QStringLiteral("language_combobox"));
     auto* language_combo =
@@ -1944,7 +1944,7 @@ void ConfigureDialog::BuildDiagnostics(int diagnostics) {
                  QStringLiteral("log_filter_edit|%1").arg(tr("Log filter")),
                  QStringLiteral("gpu_log_level|%1").arg(tr("GPU logging level")),
                  QStringLiteral("extended_logging|%1|%2")
-                     .arg(tr("Extended logging"), tr("Resets when Lichii closes")),
+                     .arg(tr("Extended logging"), tr("Resets when Cherimoya closes")),
                  QStringLiteral("flush_line|%1|%2")
                      .arg(tr("Write the log on every line"), tr("Keeps the log after a crash")),
                  QStringLiteral("toggle_console|%1|%2")

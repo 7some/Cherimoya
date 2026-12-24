@@ -48,13 +48,13 @@ std::optional<Loaded> Load() {
     }
 #endif
     if (!loaded.library.IsOpen()) {
-        LOG_WARNING(Render_Vulkan, "FlyHigh: {} not found beside Lichii", LIBRARY_NAME);
+        LOG_WARNING(Render_Vulkan, "FlyHigh: {} not found beside Cherimoya", LIBRARY_NAME);
         return std::nullopt;
     }
     bool complete = true;
 #define FLYHIGH_SYMBOL(name)                                                                       \
     if (!loaded.library.GetSymbol(#name, &loaded.functions.name)) {                                \
-        LOG_WARNING(Render_Vulkan, "FlyHigh: {} has no {}; it is older than this Lichii needs",    \
+        LOG_WARNING(Render_Vulkan, "FlyHigh: {} has no {}; it is older than this Cherimoya needs",    \
                     LIBRARY_NAME, #name);                                                          \
         complete = false;                                                                          \
     }

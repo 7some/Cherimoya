@@ -11,7 +11,7 @@ ANDROID = ["src/android/*", "src/common/android/*"]
 
 PATHS = [
     (r"/java/org/yuzu/yuzu_emu/", "/java/io/github/zortos293/lichii/", {"files": "src/android/*"}),
-    (r"Yuzu", "Lichii", {"files": "src/android/*"}),
+    (r"Yuzu", "Cherimoya", {"files": "src/android/*"}),
     (r"yuzu", "lichii", {"files": "src/android/*"}),
 ]
 
@@ -25,11 +25,11 @@ TEXT = [
     # the logcat tag in common/logging.cpp, and the input device accessors and Kotlin
     # interface the input driver uses.
     (r"\bic_yuzu", "ic_lichii"),
-    (r"\bYuzuNative\b", "LichiiNative"),
-    (r"Yuzu", "Lichii", {"files": ["src/input_common/drivers/android.*"]}),
+    (r"\bYuzuNative\b", "CherimoyaNative"),
+    (r"Yuzu", "Cherimoya", {"files": ["src/input_common/drivers/android.*"]}),
     # Everything else in the Android tree: classes (YuzuApplication, YuzuInputDevice, ...),
     # themes and styles, colour and string resource names, and the JNI id cache.
-    (r"Yuzu", "Lichii", {"files": ANDROID}),
+    (r"Yuzu", "Cherimoya", {"files": ANDROID}),
     (r"yuzu", "lichii", {"files": ANDROID}),
     (r"YUZU", "LICHII", {"files": ANDROID}),
 ]

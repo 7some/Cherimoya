@@ -1,8 +1,8 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Its own executable: the log backend is made once per process, so each test case runs in a
-// process of its own (see the add_test lines), and the second Lichii is a child process.
+// process of its own (see the add_test lines), and the second Cherimoya is a child process.
 
 #include <chrono>
 #include <cstdint>
@@ -44,7 +44,7 @@ fs::path TempPath(std::string_view what) {
 }
 
 #ifdef LOG_LOCK_CHILD
-// This test executable, to start it again as the second Lichii.
+// This test executable, to start it again as the second Cherimoya.
 std::string ExecutablePath() {
 #ifdef __APPLE__
     std::uint32_t size = 0;
@@ -148,7 +148,7 @@ TEST_CASE("The log folder is created with its missing parents", "[common][loggin
     CHECK(ReadText(dir / "eden_log.txt").find("parents marker") != std::string::npos);
 }
 
-// Run by the next test case in a child process: a second Lichii starting its log in the folder.
+// Run by the next test case in a child process: a second Cherimoya starting its log in the folder.
 TEST_CASE("Log lock child", "[.log_lock_child]") {
     const char* dir = std::getenv("LICHII_LOG_LOCK_DIR");
     REQUIRE(dir != nullptr);
@@ -156,7 +156,7 @@ TEST_CASE("Log lock child", "[.log_lock_child]") {
 }
 
 #ifdef LOG_LOCK_CHILD
-// A Lichii that keeps its log open until the parent creates "release" in the folder.
+// A Cherimoya that keeps its log open until the parent creates "release" in the folder.
 TEST_CASE("Log lock holder", "[.log_lock_holder]") {
     const char* dir = std::getenv("LICHII_LOG_LOCK_DIR");
     REQUIRE(dir != nullptr);
@@ -168,7 +168,7 @@ TEST_CASE("Log lock holder", "[.log_lock_holder]") {
 }
 #endif
 
-TEST_CASE("A second Lichii leaves a log another one still writes", "[common][logging]") {
+TEST_CASE("A second Cherimoya leaves a log another one still writes", "[common][logging]") {
 #ifndef LOG_LOCK_CHILD
     SKIP("Starts a child process with posix_spawn");
 #else
@@ -204,7 +204,7 @@ TEST_CASE("A second Lichii leaves a log another one still writes", "[common][log
 #endif
 }
 
-TEST_CASE("A third Lichii takes the next free log", "[common][logging]") {
+TEST_CASE("A third Cherimoya takes the next free log", "[common][logging]") {
 #ifndef LOG_LOCK_CHILD
     SKIP("Starts child processes with posix_spawn");
 #else
@@ -220,7 +220,7 @@ TEST_CASE("A third Lichii takes the next free log", "[common][logging]") {
     StartLog(dir, "parent marker");
     REQUIRE(Common::Log::FilePath() == dir / "eden_log.txt");
 
-    // A second Lichii holds eden_log_2.txt while a third one starts.
+    // A second Cherimoya holds eden_log_2.txt while a third one starts.
     const pid_t holder = SpawnSelf(dir, "[.log_lock_holder]");
     bool released = false;
     SCOPE_EXIT {
@@ -249,7 +249,7 @@ TEST_CASE("A third Lichii takes the next free log", "[common][logging]") {
 #endif
 }
 
-TEST_CASE("A Lichii that finds every log held keeps no log file", "[common][logging]") {
+TEST_CASE("A Cherimoya that finds every log held keeps no log file", "[common][logging]") {
 #ifdef _WIN32
     SKIP("Windows holds no lock files: an open log can't be moved there");
 #else
@@ -262,7 +262,7 @@ TEST_CASE("A Lichii that finds every log held keeps no log file", "[common][logg
         fs::remove_all(dir, ec);
     };
     REQUIRE(fs::create_directories(dir));
-    // Eight other Lichiis hold the folder's eight logs (a lock taken through another descriptor
+    // Eight other Cherimoyas hold the folder's eight logs (a lock taken through another descriptor
     // counts as another holder, in this process too).
     std::vector<std::unique_ptr<Common::FS::FileLock>> holders;
     for (int slot = 1; slot <= 8; ++slot) {

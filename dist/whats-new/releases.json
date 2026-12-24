@@ -64,7 +64,7 @@
       {
         "icon": "apps",
         "title": "Get Started, Quick settings, and monthly versioning",
-        "body": "Introduces first-run Get Started onboarding, puts Quick settings and Apply recommended settings up front, lets you hide game banners or shader popups, and adopts monthly stable release labels (Lichii YYYY.MM.N)."
+        "body": "Introduces first-run Get Started onboarding, puts Quick settings and Apply recommended settings up front, lets you hide game banners or shader popups, and adopts monthly stable release labels (Cherimoya YYYY.MM.N)."
       },
       {
         "icon": "gamepad",
@@ -128,7 +128,7 @@
       {
         "icon": "layers",
         "title": "Updates, DLC, and game versions",
-        "body": "Install updates and DLC bundled in .xci and .xcz files. The game menu has an Install update or DLC… action that warns if a file belongs to another game. The launcher now shows the version Lichii will actually boot."
+        "body": "Install updates and DLC bundled in .xci and .xcz files. The game menu has an Install update or DLC… action that warns if a file belongs to another game. The launcher now shows the version Cherimoya will actually boot."
       },
       {
         "icon": "gamepad",
@@ -165,7 +165,7 @@
       {
         "icon": "globe",
         "title": "Switch 2 online play through Nextendo",
-        "body": "Mario Kart World 1.8.0 now connects instead of hanging. The Legend of Zelda: Ocarina of Time 1.1.1 requires NextRupees permission. Reconnect your Nextendo account if Lichii asks. Nextendo is a community service, separate from Nintendo's online services."
+        "body": "Mario Kart World 1.8.0 now connects instead of hanging. The Legend of Zelda: Ocarina of Time 1.1.1 requires NextRupees permission. Reconnect your Nextendo account if Cherimoya asks. Nextendo is a community service, separate from Nintendo's online services."
       },
       {
         "icon": "download",
@@ -257,7 +257,7 @@
       {
         "icon": "apps",
         "title": "Keep your window size",
-        "body": "Turn on View → Preserve Window Size Across Sessions to stop Lichii from resizing your window when a game starts."
+        "body": "Turn on View → Preserve Window Size Across Sessions to stop Cherimoya from resizing your window when a game starts."
       },
       {
         "icon": "layers",
@@ -279,12 +279,12 @@
   {
     "build": 386,
     "date": "2026-11-22",
-    "summary": "Browse mods in Lichii, get back the FPS lost in build 366, and try new frame generation options.",
+    "summary": "Browse mods in Cherimoya, get back the FPS lost in build 366, and try new frame generation options.",
     "changes": [
       {
         "icon": "apps",
         "title": "Mod Store",
-        "body": "Open Tools → Mod Store or Add-Ons → Browse Mods. Find GameBanana mods and over 11,000 Switch 1 listings for 60 FPS and ultrawide patches and cheats. Lichii checks patch build IDs against your game."
+        "body": "Open Tools → Mod Store or Add-Ons → Browse Mods. Find GameBanana mods and over 11,000 Switch 1 listings for 60 FPS and ultrawide patches and cheats. Cherimoya checks patch build IDs against your game."
       },
       {
         "icon": "cpu",
@@ -298,7 +298,7 @@
       },
       {
         "icon": "clock",
-        "title": "Better Lichii Optical Flow",
+        "title": "Better Cherimoya Optical Flow",
         "body": "Optical Flow tracks faster camera pans and small sprite movements more accurately. Generated frames show less ghosting around moving outlines."
       },
       {
@@ -314,12 +314,12 @@
       {
         "icon": "layers",
         "title": "Less texture spill on low-VRAM GPUs",
-        "body": "Lichii decodes large ASTC texture arrays in smaller batches so their temporary images don't spill into system RAM."
+        "body": "Cherimoya decodes large ASTC texture arrays in smaller batches so their temporary images don't spill into system RAM."
       },
       {
         "icon": "download",
         "title": "Better shader precompilation",
-        "body": "Precompile All Shaders remembers your choice for that game. Lichii reuses pipelines built earlier in the same session and shows how many shader builds remain."
+        "body": "Precompile All Shaders remembers your choice for that game. Cherimoya reuses pipelines built earlier in the same session and shows how many shader builds remain."
       }
     ]
   },
@@ -341,7 +341,7 @@
       {
         "icon": "apps",
         "title": "Switch 2 games in HOME and better Edition support",
-        "body": "Launch games from HOME without installing them. Lichii better detects and launches Switch 2 Editions, applies matching upgrade packs, and keeps update information in NUPs."
+        "body": "Launch games from HOME without installing them. Cherimoya better detects and launches Switch 2 Editions, applies matching upgrade packs, and keeps update information in NUPs."
       },
       {
         "icon": "download",
@@ -360,7 +360,7 @@
       },
       {
         "icon": "sparkles",
-        "title": "What's New in Lichii",
+        "title": "What's New in Cherimoya",
         "body": "See the highlights after an update or reopen them anytime from Help, even offline."
       }
     ]
@@ -373,12 +373,12 @@
       {
         "icon": "cpu",
         "title": "Fewer shader stalls",
-        "body": "Async shaders now use the Bounded setting by default, with an 8 ms wait. If you chose a setting yourself, Lichii keeps it."
+        "body": "Async shaders now use the Bounded setting by default, with an 8 ms wait. If you chose a setting yourself, Cherimoya keeps it."
       },
       {
         "icon": "layers",
         "title": "Cyberpunk 2077",
-        "body": "Lichii can now translate the 64 shaders that previously failed in this game."
+        "body": "Cherimoya can now translate the 64 shaders that previously failed in this game."
       },
       {
         "icon": "clock",

@@ -38,7 +38,7 @@ static const UISettings::Shortcut* DefaultHotkey(const QStandardItem& action) {
 static QString HotkeyDisplayName(const QString& action) {
     // Keep the stored shortcut key compatible with existing configurations.
     if (action == QStringLiteral("Exit Eglantine")) {
-        return QCoreApplication::translate("Hotkeys", "Exit Lichii");
+        return QCoreApplication::translate("Hotkeys", "Exit Cherimoya");
     }
     return QCoreApplication::translate("Hotkeys", qPrintable(action));
 }
@@ -253,7 +253,7 @@ void ConfigureHotkeys::ConfigureController(QModelIndex index) {
     hint->addWidget(IconTile(QStringLiteral("info"), 16, 16, 0, Spotlight::Color::TextSecondary(),
                              Qt::transparent));
     auto* description =
-        Text(tr("Lichii restores the prior binding if no input arrives within 2.5 seconds."), 12,
+        Text(tr("Cherimoya restores the prior binding if no input arrives within 2.5 seconds."), 12,
              400, Spotlight::Color::TextSecondary());
     description->setWordWrap(true);
     hint->addWidget(description, 1);

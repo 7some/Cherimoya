@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <atomic>
@@ -237,7 +237,7 @@ TEST_CASE("A report lists the files of enabled mods only", "[core][nx2_report]")
         Mod("Off", false, (mods / "Off").generic_string()),
         Mod("cheat_fps.txt", true, (mods / "cheat_fps.txt").generic_string()),
         Mod("SDMC", true, ""),
-        Mod("Built into Lichii", true, ""),
+        Mod("Built into Cherimoya", true, ""),
     };
     const auto report = Core::Nx2Debug::ModFilesReport(patches, open(mods), open(directory / "sd"));
     REQUIRE(report ==

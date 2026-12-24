@@ -255,7 +255,7 @@ struct ColorConsoleBackend final : public Backend {
 struct FileBackend final : public Backend {
     explicit FileBackend(const std::filesystem::path filename) noexcept {
         // Move a log over its ".old.txt" copy. The rename replaces the copy atomically, and on
-        // Windows fails if the log is still open elsewhere (e.g. in a Lichii process that hasn't
+        // Windows fails if the log is still open elsewhere (e.g. in a Cherimoya process that hasn't
         // exited yet). A log that can't even be checked counts as a failure, so it is never
         // truncated.
         const auto rotate = [](const std::filesystem::path& path) {
@@ -270,11 +270,11 @@ struct FileBackend final : public Backend {
 #ifdef _WIN32
         const auto claim = [&rotate](const std::filesystem::path& path) { return rotate(path); };
 #else
-        // Outside Windows the rename succeeds on a log another Lichii still writes: that process
+        // Outside Windows the rename succeeds on a log another Cherimoya still writes: that process
         // would go on writing to the ".old.txt" copy, which the next start overwrites. Each log is
         // held instead with a lock file beside it for as long as this backend lives, and only a
         // log nobody holds is moved. A lock file that can't be made leaves it to the rename.
-        // One try, no wait: a log a running Lichii holds stays held.
+        // One try, no wait: a log a running Cherimoya holds stays held.
         bool held_elsewhere = false;
         const auto claim = [this, &rotate, &held_elsewhere](const std::filesystem::path& path) {
             auto lock_path = path;
@@ -291,9 +291,9 @@ struct FileBackend final : public Backend {
 #endif
         // If the log can't be moved, write this session to a second log (eden_log_2.txt) so that
         // the previous session is kept and this one still gets the full size limit. Outside
-        // Windows each further Lichii in the folder takes the next free log (eden_log_3.txt and
+        // Windows each further Cherimoya in the folder takes the next free log (eden_log_3.txt and
         // on), so every writer holds the lock of the file it writes and none is moved under it.
-        // If none can be moved, append to the last one, unless another Lichii holds it: with
+        // If none can be moved, append to the last one, unless another Cherimoya holds it: with
         // every log held, this session writes no log file at all.
 #ifdef _WIN32
         constexpr int log_slots = 2;
@@ -320,7 +320,7 @@ struct FileBackend final : public Backend {
 #ifndef _WIN32
         if (mode == FS::FileAccessMode::Append && held_elsewhere) {
             // Too early for the log itself.
-            fmt::print(stderr, "Every log file in {} is held by another Lichii: this one keeps no "
+            fmt::print(stderr, "Every log file in {} is held by another Cherimoya: this one keeps no "
                                "log file\n",
                        FS::PathToUTF8String(filename.parent_path()));
             enabled = false;
@@ -463,7 +463,7 @@ struct LogcatBackend : public Backend {
             }
         }();
         auto const df = GetDirectFormatArgs(entry);
-        __android_log_print(android_log_priority, "LichiiNative", "%s %s:%u:%s: %s", df.class_name, entry.filename, entry.line_num, entry.function, entry.message);
+        __android_log_print(android_log_priority, "CherimoyaNative", "%s %s:%u:%s: %s", df.class_name, entry.filename, entry.line_num, entry.function, entry.message);
     }
     void Flush() noexcept override {}
 };

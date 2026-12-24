@@ -353,9 +353,9 @@ RyujinxSaveResult UpdateRyujinxSave(const fs::path& lichii, const fs::path& ryuj
                 (Exists(lichii_path) && !fs::is_directory(lichii_path))) {
                 throw std::runtime_error("Save paths must be independent directories");
             }
-            if (operation == RyujinxSaveOperation::FromLichii) {
+            if (operation == RyujinxSaveOperation::FromCherimoya) {
                 if (!fs::is_directory(lichii_path)) {
-                    throw std::runtime_error("The Lichii save directory is missing");
+                    throw std::runtime_error("The Cherimoya save directory is missing");
                 }
                 ryujinx_swap.emplace(ryu_path);
                 ryujinx_swap->CopyFrom(lichii_path);

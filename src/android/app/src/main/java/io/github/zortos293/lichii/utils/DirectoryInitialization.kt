@@ -6,7 +6,7 @@ package io.github.zortos293.lichii.utils
 import androidx.preference.PreferenceManager
 import java.io.IOException
 import io.github.zortos293.lichii.NativeLibrary
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.settings.model.BooleanSetting
 import io.github.zortos293.lichii.features.settings.model.IntSetting
 import io.github.zortos293.lichii.features.settings.model.Settings
@@ -39,7 +39,7 @@ object DirectoryInitialization {
 
     private fun initializeInternalStorage() {
         try {
-            userPath = LichiiApplication.appContext.getExternalFilesDir(null)!!.canonicalPath
+            userPath = CherimoyaApplication.appContext.getExternalFilesDir(null)!!.canonicalPath
             NativeLibrary.setAppDirectory(userPath!!)
         } catch (e: IOException) {
             e.printStackTrace()
@@ -47,7 +47,7 @@ object DirectoryInitialization {
     }
 
     private fun migrateSettings() {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+        val preferences = PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
         var saveConfig = false
         val theme = preferences.migratePreference<Int>(Settings.PREF_THEME)
         if (theme != null) {

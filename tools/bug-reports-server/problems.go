@@ -32,12 +32,12 @@ var (
 	sharedModule = regexp.MustCompile(`(?i)^((ntdll|kernel32|kernelbase|ucrtbase|msvcrt|vcruntime\w+|msvcp\w+)\.dll|(libc|libstdc\+\+|libgcc_s)\.so[.0-9]*)\+`)
 )
 
-// handlerFrames is how many of Lichii's own frames belong to its crash handler when it reports a fail-fast.
+// handlerFrames is how many of Cherimoya's own frames belong to its crash handler when it reports a fail-fast.
 const handlerFrames = 2
 
 // fingerprint is the same for reports of one failure in one game. Every abort() and every C++ exception ends in the
-// same system code, so those also need Lichii's own part of the stack. It is empty when that part is missing. The first
-// handlers frames of a fail-fast are Lichii's crash handler itself.
+// same system code, so those also need Cherimoya's own part of the stack. It is empty when that part is missing. The first
+// handlers frames of a fail-fast are Cherimoya's crash handler itself.
 func (b *breakage) fingerprint(program string, handlers int) string {
 	print := program + "|" + b.Kind + "|" + b.Key
 	failFast := b.Kind == "crash" && !strings.Contains(b.Key, "+0x")
@@ -57,7 +57,7 @@ func (b *breakage) fingerprint(program string, handlers int) string {
 }
 
 // matchReport picks the first of: a failure in this session's log, a game that is loading or stuck now, or a failure
-// that ended the previous session of the same game. Most fatal errors close Lichii, so they are only in that log. A
+// that ended the previous session of the same game. Most fatal errors close Cherimoya, so they are only in that log. A
 // report with none of these stays on its own until a person groups it.
 func matchReport(program, state string, sum summary) *match {
 	fromLog := func(b *breakage, by string) *match {

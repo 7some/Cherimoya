@@ -23,7 +23,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ORIGIN = "https://gamebanana.com"
 API = ORIGIN + "/apiv11"
-USER_AGENT = "Lichii Mod Store catalog importer (+https://github.com/zortos293/Lichii)"
+USER_AGENT = "Cherimoya Mod Store catalog importer (+https://github.com/7some/Cherimoya)"
 SORTS = ("Generic_NewAndUpdated", "Generic_MostLiked")
 MIB = 1024 * 1024
 METADATA_TTL = 24 * 60 * 60

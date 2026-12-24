@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -157,10 +157,10 @@ Hero::Hero(QWidget* parent)
     SetEmpty(false, false);
 }
 
-void Hero::SetGame(const QString& name, Lichii::LibraryPlatform console, u64 seconds,
+void Hero::SetGame(const QString& name, Cherimoya::LibraryPlatform console, u64 seconds,
                    u64 program_id, const QString& game_version) {
     online->SetProgramId(program_id);
-    using enum Lichii::LibraryPlatform;
+    using enum Cherimoya::LibraryPlatform;
     platform->setText(console == Switch2 ? tr("Switch 2") : tr("Switch 1"));
     platform->setVisible(console != All);
     if (seconds == 0) {

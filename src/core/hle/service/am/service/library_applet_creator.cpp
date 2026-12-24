@@ -119,7 +119,7 @@ bool ShouldCreateGuestApplet(Core::System& system, AppletId applet_id) {
     const char* name = FileSys::SystemArchive::GetSystemArchiveName(*missing);
     LOG_INFO(Service_AM,
              "LLE applet {:016X} needs system archive {} ({:016X}), which the firmware does not "
-             "provide and Lichii cannot synthesize: using the HLE applet instead",
+             "provide and Cherimoya cannot synthesize: using the HLE applet instead",
              program_id, name != nullptr ? name : "unknown", *missing);
     return false;
 }

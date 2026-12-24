@@ -20,7 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.adapters.InstallableAdapter
 import io.github.zortos293.lichii.databinding.FragmentInstallablesBinding
 import io.github.zortos293.lichii.model.AddonViewModel
@@ -110,7 +110,7 @@ class InstallableFragment : Fragment() {
                     )
                     if (!oldSaveDataFolder.exists() && !futureSaveDataFolder.exists()) {
                         Toast.makeText(
-                            LichiiApplication.appContext,
+                            CherimoyaApplication.appContext,
                             R.string.no_save_data_found,
                             Toast.LENGTH_SHORT
                         ).show()
@@ -347,7 +347,7 @@ class InstallableFragment : Fragment() {
                     cacheSaveDir.deleteRecursively()
                 } catch (e: Exception) {
                     Toast.makeText(
-                        LichiiApplication.appContext,
+                        CherimoyaApplication.appContext,
                         getString(R.string.fatal_error),
                         Toast.LENGTH_LONG
                     ).show()

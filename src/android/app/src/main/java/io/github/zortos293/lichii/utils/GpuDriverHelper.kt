@@ -12,7 +12,7 @@ import android.view.Surface
 import java.io.File
 import java.io.IOException
 import io.github.zortos293.lichii.NativeLibrary
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.settings.model.StringSetting
 import java.io.FileNotFoundException
 import java.util.zip.ZipException
@@ -27,7 +27,7 @@ object GpuDriverHelper {
     val driverStoragePath get() = DirectoryInitialization.userDirectory!! + "/gpu_drivers/"
 
     fun initializeFreedrenoConfigEarly() {
-        NativeFreedrenoConfig.setFreedrenoBasePath(LichiiApplication.appContext.cacheDir.absolutePath)
+        NativeFreedrenoConfig.setFreedrenoBasePath(CherimoyaApplication.appContext.cacheDir.absolutePath)
         NativeFreedrenoConfig.initializeFreedrenoConfig()
         NativeFreedrenoConfig.reloadFreedrenoConfig()
     }
@@ -35,18 +35,18 @@ object GpuDriverHelper {
     fun initializeDriverParameters() {
         try {
             // Initialize the file redirection directory.
-            fileRedirectionPath = LichiiApplication.appContext
+            fileRedirectionPath = CherimoyaApplication.appContext
                 .getExternalFilesDir(null)!!.canonicalPath + "/gpu/vk_file_redirect/"
 
             // Initialize the driver installation directory.
-            driverInstallationPath = LichiiApplication.appContext
+            driverInstallationPath = CherimoyaApplication.appContext
                 .filesDir.canonicalPath + "/gpu_driver/"
         } catch (e: IOException) {
             throw RuntimeException(e)
         }
 
         initializeDirectories()
-        hookLibPath = LichiiApplication.appContext.applicationInfo.nativeLibraryDir + "/"
+        hookLibPath = CherimoyaApplication.appContext.applicationInfo.nativeLibraryDir + "/"
         NativeFreedrenoConfig.reloadFreedrenoConfig()
 
         // Initialize GPU driver.

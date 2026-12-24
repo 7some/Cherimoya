@@ -46,7 +46,7 @@ function preview(problem, newest, text) {
       h("div", { class: "player-game" }, tile(problem.game, 40), h("div", { class: "two" }, h("span", { class: "display untrusted" }, gameName(problem.game)),
         newest && h("span", { class: "small soft" }, `You sent this on ${dayTime(newest.upload_started_at)}`))),
       h("div", { class: `player-status ${words.tone}` }, icon(words.icon, 20, words.tone), h("div", { class: "two" }, h("span", { class: "strong" }, words.title), words.detail && h("span", { class: "small soft" }, `${words.detail}.`))),
-      text() && h("div", { class: "two" }, h("span", { class: "small quiet" }, "Answer from Lichii"), h("p", { class: "untrusted lines" }, clean(text()))));
+      text() && h("div", { class: "two" }, h("span", { class: "small quiet" }, "Answer from Cherimoya"), h("p", { class: "untrusted lines" }, clean(text()))));
   };
   const tabs = [["nightly", "Nightly"], ["stable", "Stable"]].map(([key, label]) => h("button", { type: "button", "aria-pressed": String(key === channel), on: { click: () => {
     channel = key;
@@ -57,7 +57,7 @@ function preview(problem, newest, text) {
   return { draw, node: h("div", { class: "preview" }, h("div", { class: "preview-head" }, h("h3", {}, "What the player sees"), h("div", { class: "segments compact", role: "group", "aria-label": "The player's update channel" }, tabs)), card) };
 }
 
-/** What players can read about this problem in Lichii. It is blue and has the player's view beside it, so nobody takes it for the note. */
+/** What players can read about this problem in Cherimoya. It is blue and has the player's view beside it, so nobody takes it for the note. */
 export function answerCard(ctx, problem, newest) {
   const published = clean(problem.players.answer);
   const section = h("section", { class: "card answer", "aria-label": "Answer for players" });
@@ -69,7 +69,7 @@ export function answerCard(ctx, problem, newest) {
     const view = preview(problem, newest, () => field.value.trim());
     const counter = h("span", { class: "quiet" });
     const { go, nodes } = saveActions(`Publish to ${plural(problem.reports, "report")}`, "primary", async () => {
-      await patchProblem(ctx, problem, { answer: field.value }, "Published. Lichii shows it the next time it asks", forget(answers, problem.id));
+      await patchProblem(ctx, problem, { answer: field.value }, "Published. Cherimoya shows it the next time it asks", forget(answers, problem.id));
     }, () => { answers.delete(problem.id); show(true); });
     const typed = () => {
       answers.set(problem.id, field.value);
@@ -99,7 +99,7 @@ export function answerCard(ctx, problem, newest) {
   return section;
 }
 
-/** For maintainers only. The server has no way to give it to Lichii. */
+/** For maintainers only. The server has no way to give it to Cherimoya. */
 export function noteCard(ctx, problem) {
   const section = h("section", { class: "card private", "aria-label": "Private note" });
   const saved = clean(problem.note);
@@ -117,7 +117,7 @@ export function noteCard(ctx, problem) {
   const show = (focus) => {
     const change = button(saved ? "Edit note" : "Add a note", { kind: "small-button", "data-key": "note", on: { click: () => edit(saved, true) } });
     fill(section, head(h("span", { class: "chip" }, "Only maintainers")), h("p", { class: saved ? "body untrusted lines" : "soft" }, saved || "Nobody has added a note yet."),
-      h("div", { class: "private-foot" }, h("span", { class: "quiet grow" }, "Stays on this dashboard. Lichii never gets it."), change));
+      h("div", { class: "private-foot" }, h("span", { class: "quiet grow" }, "Stays on this dashboard. Cherimoya never gets it."), change));
     if (focus) change.focus();
   };
   if (notes.has(problem.id)) edit(notes.get(problem.id));

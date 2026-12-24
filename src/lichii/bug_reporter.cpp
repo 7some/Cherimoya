@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -51,7 +51,7 @@ QString WhatHappened(const BugReports::AutomaticReport& report) {
         return game.isEmpty() ? BugReporter::tr("The game didn’t start")
                               : BugReporter::tr("%1 didn’t start").arg(game);
     }
-    return BugReporter::tr("%1 crashed").arg(game.isEmpty() ? QStringLiteral("Lichii") : game);
+    return BugReporter::tr("%1 crashed").arg(game.isEmpty() ? QStringLiteral("Cherimoya") : game);
 }
 
 } // namespace
@@ -125,8 +125,8 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
         }
         card->ShowThanks((fixed->still_happens_told
                               ? tr("We can see that it still happens in this version.")
-                          : news->State().offline ? tr("Lichii tells us when you’re back online.")
-                                                  : tr("Lichii is telling us now.")) +
+                          : news->State().offline ? tr("Cherimoya tells us when you’re back online.")
+                                                  : tr("Cherimoya is telling us now.")) +
                          QLatin1Char(' ') + ReportText::HelpMore(*news));
     });
     ticker.setInterval(1000);
@@ -322,7 +322,7 @@ void BugReporter::OnWritten() {
     }
     report.reset();
     const auto& result = written.result;
-    QString text = tr("A ZIP of %1 MiB is on this PC. Send it only to the Lichii maintainers.")
+    QString text = tr("A ZIP of %1 MiB is on this PC. Send it only to the Cherimoya maintainers.")
                        .arg(static_cast<double>(result.bytes) / (1 << 20), 0, 'f', 1);
     if (!CanSend()) {
         text.prepend(tr("This build can’t send reports.") + QLatin1Char(' '));

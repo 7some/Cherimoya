@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-License-Identifier: GPL-3.0-or-later
-"""Rehearse a private profile backup and restore on Linux, without starting Lichii."""
+"""Rehearse a private profile backup and restore on Linux, without starting Cherimoya."""
 
 import argparse
 from contextlib import contextmanager

@@ -1318,7 +1318,7 @@ void ClaimDeviceReport() {
 void Device::ReportUnresponsive() const {
     ClaimDeviceReport();
     LOG_CRITICAL(Render_Vulkan,
-                 "Closing Lichii: the GPU stopped making progress (EDEN_NX2_GPU_WATCHDOG)");
+                 "Closing Cherimoya: the GPU stopped making progress (EDEN_NX2_GPU_WATCHDOG)");
     Common::Log::Flush();
 #ifdef _WIN32
     TerminateProcess(GetCurrentProcess(), EXIT_FAILURE);
@@ -1344,7 +1344,7 @@ void Device::ReportLoss(std::source_location location, const char* code) const {
         Common::Log::Flush();
         std::this_thread::sleep_for(std::chrono::seconds{60});
     }
-    LOG_CRITICAL(Render_Vulkan, "Closing Lichii: the GPU driver lost the Vulkan device");
+    LOG_CRITICAL(Render_Vulkan, "Closing Cherimoya: the GPU driver lost the Vulkan device");
     Common::Log::Flush();
 #ifdef _WIN32
     // Skips DLL detach, which runs the GPU driver's teardown on the lost device.
@@ -2043,7 +2043,7 @@ bool Device::GetSuitability(bool requires_swapchain) {
 
 void Device::RemoveUnsuitableExtensions() {
     // VK_EXT_image_compression_control: only to create colour images without DCC on RADV before
-    // GFX10 (wave64 only). There DCC is never compressed in the GENERAL layout Lichii keeps its
+    // GFX10 (wave64 only). There DCC is never compressed in the GENERAL layout Cherimoya keeps its
     // images in, and each copy's TRANSFER_SRC/DST -> GENERAL transition decompresses the whole
     // image. RADV_DEBUG=nodcc: 9.5 -> 21 fps in Ocarina of Time's Kokiri Forest on an RX 580.
     extensions.image_compression_control =

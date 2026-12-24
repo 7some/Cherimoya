@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -83,7 +83,7 @@ public:
     [[nodiscard]] BigPictureCueBar* CueBar() const {
         return cue_bar;
     }
-    void SetPlatform(Lichii::LibraryPlatform platform);
+    void SetPlatform(Cherimoya::LibraryPlatform platform);
     void CyclePlatform(int delta);
     void ToggleBigPictureMenu();
     void ShowBigPictureMenu(bool show);

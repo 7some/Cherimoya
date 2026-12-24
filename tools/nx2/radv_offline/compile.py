@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Compile Lichii's shaders with Mesa RADV (ACO) for AMD chips without an AMD GPU, and check
+"""Compile Cherimoya's shaders with Mesa RADV (ACO) for AMD chips without an AMD GPU, and check
 their SPIR-V for constructs whose results differ between drivers.
 
     compile.py spirv  MODULE.spv[:entry] ...    compile one pipeline from SPIR-V modules
-    compile.py record PIPELINE.record           compile one Lichii pipeline cache record
+    compile.py record PIPELINE.record           compile one Cherimoya pipeline cache record
     compile.py cache  vulkan.fork-vNN.bin       check every record of a cache, compile some
     compile.py foz    DATABASE.foz              compile a Fossilize capture
     compile.py check  MODULE.spv ...            only the SPIR-V checks
@@ -621,7 +621,7 @@ def check_module(m: Module):
     if used or ops:
         out.append(finding("subgroup-ops", "info",
                            "uses " + ", ".join(used + [f"{op} x{n}" for op, n in sorted(ops.items())]) +
-                           ": results depend on the subgroup size, which Lichii sets to 32 where the driver "
+                           ": results depend on the subgroup size, which Cherimoya sets to 32 where the driver "
                            "lets it.", count=sum(ops.values()) + len(used)))
     return out
 
@@ -733,7 +733,7 @@ def disassemble(path):
 
 
 def validate(path):
-    # Lichii's device requires uniformBufferStandardLayout (vulkan_device.h).
+    # Cherimoya's device requires uniformBufferStandardLayout (vulkan_device.h).
     result = subprocess.run([tool("spirv-val"), "--target-env", "vulkan1.3", "--uniform-buffer-standard-layout",
                              str(path)], capture_output=True, text=True)
     return None if result.returncode == 0 else (result.stderr or result.stdout).strip()
@@ -907,7 +907,7 @@ def write_report(out, title, rows, findings):
         unsized = sorted({r["unsized_stages"] for r in rows if r.get("unsized_stages")})
         if unsized:
             md += ["", f"Subgroup size 32 was asked for stage mask {unsized}, which RADV can't size: those "
-                   "stages run at RADV's default, as they do in Lichii."]
+                   "stages run at RADV's default, as they do in Cherimoya."]
         md.append("")
     counts = Counter(f["severity"] for f in findings)
     md += ["## Findings", "", f"{counts['error']} errors, {counts['warn']} warnings, {counts['info']} notes.", ""]
@@ -946,7 +946,7 @@ def cmd_spirv(args):
 
 
 def device_profile(args, out):
-    """Writes the device profile shader-sweep translates with: what Lichii's pipeline cache takes from the
+    """Writes the device profile shader-sweep translates with: what Cherimoya's pipeline cache takes from the
     RADV device. The selected chips must agree on it, since one translation serves them all."""
     profiles = {}
     for chip in args.chips:

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -52,7 +52,7 @@ public:
     void Open();
     /// The game is about to stop: the report goes on with what it has.
     void StopCapture();
-    /// Lichii is closing. Waits for a report being written, which is sent at the next start.
+    /// Cherimoya is closing. Waits for a report being written, which is sent at the next start.
     void Close();
 
     /// The player's answer. False also drops what is still to be sent and the crash records.

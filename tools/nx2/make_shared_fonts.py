@@ -69,10 +69,10 @@ def legacy(codec):
 COMMON = span((0x20, 0x7e), (0xa0, 0x24f), (0x370, 0x4ff), (0x1ea0, 0x1eff), (0x2000, 0x206f),
               (0x20a0, 0x20cf), (0x2100, 0x214f), (0x2190, 0x21ff), (0x3000, 0x30ff), (0xff00, 0xffef))
 FONTS = {
-    'jp': ('Lichii Shared Japanese', COMMON | span((0x2200, 0x27bf), (0x31f0, 0x31ff)) | legacy('cp932')),
-    'sc': ('Lichii Shared Simplified Chinese', COMMON | legacy('gbk')),
-    'tc': ('Lichii Shared Traditional Chinese', COMMON | legacy('big5')),
-    'kr': ('Lichii Shared Korean', COMMON | span((0x3130, 0x318f), (0xac00, 0xd7a3)) | legacy('euc_kr')),
+    'jp': ('Cherimoya Shared Japanese', COMMON | span((0x2200, 0x27bf), (0x31f0, 0x31ff)) | legacy('cp932')),
+    'sc': ('Cherimoya Shared Simplified Chinese', COMMON | legacy('gbk')),
+    'tc': ('Cherimoya Shared Traditional Chinese', COMMON | legacy('big5')),
+    'kr': ('Cherimoya Shared Korean', COMMON | span((0x3130, 0x318f), (0xac00, 0xd7a3)) | legacy('euc_kr')),
 }
 
 

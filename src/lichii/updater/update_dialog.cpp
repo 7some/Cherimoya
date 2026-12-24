@@ -403,7 +403,7 @@ void UpdateDialog::InstallInPlace(const std::filesystem::path& target) {
     const UpdateInstaller::Lock lock{UpdateInstaller::LockPath(target)};
     if (!lock.Held()) {
         QtCommon::Frontend::Critical(tr("Failed to install the update"),
-                                     tr("Another Lichii window is already updating this "
+                                     tr("Another Cherimoya window is already updating this "
                                         "installation."));
         return;
     }
@@ -440,7 +440,7 @@ void UpdateDialog::InstallPackage(const std::filesystem::path& root) {
     const UpdateInstaller::Lock lock{UpdateInstaller::LockPath(root / UpdateInstaller::BackupName)};
     if (!lock.Held()) {
         QtCommon::Frontend::Critical(tr("Failed to install the update"),
-                                     tr("Another Lichii window is already updating this "
+                                     tr("Another Cherimoya window is already updating this "
                                         "installation."));
         return;
     }
@@ -503,7 +503,7 @@ void UpdateDialog::InstallPackage(const std::filesystem::path& root) {
 
     const auto package = UpdateInstaller::UnpackedRoot(staging);
     if (!std::filesystem::is_regular_file(package / "usr" / "bin" / "lichii", ec)) {
-        fail(tr("The download does not hold a Lichii package."));
+        fail(tr("The download does not hold a Cherimoya package."));
         return;
     }
     if (!UpdateInstaller::Install(package, root, ec)) {
@@ -578,7 +578,7 @@ void UpdateDialog::InstallOnRestart(const std::filesystem::path& exe) {
 
     const auto button = QtCommon::Frontend::Success(
         tr("Update Ready"),
-        tr("Lichii will close, install the update and start again. The previous version, "
+        tr("Cherimoya will close, install the update and start again. The previous version, "
            "settings and data are kept. Restart now?"),
         QtCommon::Frontend::Yes | QtCommon::Frontend::No);
     if (button != QtCommon::Frontend::Yes ||

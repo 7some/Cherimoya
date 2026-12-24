@@ -48,10 +48,10 @@ TEXT = [
     (r"\byuzu_room_standalone\b", "lichii_room_standalone"),
     # Everything else in build files and in the small frontends this area moves.
     (r"\byuzu\b", "lichii", {"files": BUILD_FILES}),
-    (r"\bYuzu\b", "Lichii", {"files": BUILD_FILES}),
+    (r"\bYuzu\b", "Cherimoya", {"files": BUILD_FILES}),
     (r"yuzu", "lichii", {"files": ["src/lichii_cmd/*", "src/lichii_room_standalone/*", "src/dedicated_room/*",
                                    "src/tests/lichii_cmd/*"]}),
-    (r"Yuzu", "Lichii", {"files": ["src/lichii_cmd/*", "src/lichii_room_standalone/*", "src/dedicated_room/*",
+    (r"Yuzu", "Cherimoya", {"files": ["src/lichii_cmd/*", "src/lichii_room_standalone/*", "src/dedicated_room/*",
                                    "src/tests/lichii_cmd/*"]}),
 ]
 

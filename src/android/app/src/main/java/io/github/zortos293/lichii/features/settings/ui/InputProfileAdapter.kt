@@ -5,7 +5,7 @@ package io.github.zortos293.lichii.features.settings.ui
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.adapters.AbstractListAdapter
 import io.github.zortos293.lichii.databinding.ListItemInputProfileBinding
 import io.github.zortos293.lichii.viewholder.AbstractViewHolder
@@ -56,7 +56,7 @@ sealed interface ProfileItem {
 data class NewProfileItem(
     val createNewProfile: () -> Unit
 ) : ProfileItem {
-    override val name: String = LichiiApplication.appContext.getString(R.string.create_new_profile)
+    override val name: String = CherimoyaApplication.appContext.getString(R.string.create_new_profile)
 }
 
 data class ExistingProfileItem(

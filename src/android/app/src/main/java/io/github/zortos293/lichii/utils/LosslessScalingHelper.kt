@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import java.io.File
 
 object LosslessScalingHelper {
@@ -38,7 +38,7 @@ object LosslessScalingHelper {
         val result = NativeLibrary.validateLosslessDll() == RESULT_OK
         installed = result
 
-        val context = LichiiApplication.appContext
+        val context = CherimoyaApplication.appContext
         _statusText.value = if (result) {
             context.getString(R.string.lossless_scaling_installed)
         } else {

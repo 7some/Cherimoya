@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -13,7 +13,7 @@ namespace Spotlight {
 
 class PromptCard;
 
-/// A warning or question Lichii asks while it starts (Paper: Startup warnings and setup prompts):
+/// A warning or question Cherimoya asks while it starts (Paper: Startup warnings and setup prompts):
 /// a card with a tinted icon, a title, text, an optional check box and pill buttons. Enter clicks
 /// the focused button or else the accent one; Escape rejects with no button clicked.
 class StartupPrompt final : public QDialog {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <string>
@@ -79,7 +79,7 @@ TEST_CASE("Bug report logs hold no names", "[core][nx2_report]") {
         "[   0.10] Config <Info> common/settings.cpp:185:LogSettings: MC Renderer.gpu_accuracy: "
         "High\n"
         "[   0.10] Config <Info> common/settings.cpp:188:LogSettings: SaveDir: C:\\Users\\Barnaby "
-        "Fen\\Lichii\\save\n"
+        "Fen\\Cherimoya\\save\n"
         "[   0.20] Loader <Info> core/loader.cpp:1:Load: /home/tobias/games/a.nsp and "
         "/Users/tobias/b.nsp\n"
         "[   0.30] Service.ACC <Info> acc.cpp:605:StoreWithImage: called, username='Wren O'Dell', "
@@ -95,7 +95,7 @@ TEST_CASE("Bug report logs hold no names", "[core][nx2_report]") {
     REQUIRE(Has(log, "WebService.eden_username: (left out)\n"));
     REQUIRE(Has(log, "System.device_name: (left out)\r\n"));
     REQUIRE(Has(log, "Renderer.gpu_accuracy: High\n"));
-    REQUIRE(Has(log, "SaveDir: C:\\Users\\user\\Lichii\\save\n"));
+    REQUIRE(Has(log, "SaveDir: C:\\Users\\user\\Cherimoya\\save\n"));
     REQUIRE(Has(log, "/home/user/games/a.nsp and /Users/user/b.nsp\n"));
     REQUIRE(Has(log, "username='(left out)', timestamp=01"));
     REQUIRE(Has(log, "HandleChatPacket: (left out)\n"));
@@ -157,7 +157,7 @@ TEST_CASE("Redacting keeps text without names as it is", "[core][nx2_report]") {
     }
 }
 
-TEST_CASE("The names Lichii starts with are not redacted", "[core][nx2_report]") {
+TEST_CASE("The names Cherimoya starts with are not redacted", "[core][nx2_report]") {
     auto& values = Settings::values;
     const std::string user = values.eden_username.GetValue();
     const std::string console = values.device_name.GetValue();
@@ -165,10 +165,10 @@ TEST_CASE("The names Lichii starts with are not redacted", "[core][nx2_report]")
         values.eden_username.SetValue(user);
         values.device_name.SetValue(console);
     };
-    for (const std::string name : {"Lichii", "Eden", ""}) {
+    for (const std::string name : {"Cherimoya", "Eden", ""}) {
         values.eden_username.SetValue(name);
         values.device_name.SetValue(name);
-        const std::string text = "Lichii Version: Lichii build-1, Eden Configuration";
+        const std::string text = "Cherimoya Version: Cherimoya build-1, Eden Configuration";
         REQUIRE(Redact(text) == text);
         REQUIRE(Has(RedactLog("[ 0.1] Config <Info> s.cpp:1:LogSettings: M- System.device_name: " +
                               name + "\n[ 0.2] Frontend <Info> qt.cpp:1:Init: " + text),
@@ -177,7 +177,7 @@ TEST_CASE("The names Lichii starts with are not redacted", "[core][nx2_report]")
 }
 
 TEST_CASE("A trimmed log keeps the first errors of the cut part", "[core][nx2_report]") {
-    std::string log = "[   0.0] Frontend <Info> qt.cpp:1:Init: Lichii Version: test\n";
+    std::string log = "[   0.0] Frontend <Info> qt.cpp:1:Init: Cherimoya Version: test\n";
     for (int i = 0; i < 4000; ++i) {
         log += fmt::format("[ {:5}.0] Render <Info> a.cpp:1:F: line {}\n", i, i);
         if (i >= 1500 && i < 1600) {
@@ -208,7 +208,7 @@ TEST_CASE("A trimmed log keeps the first errors of the cut part", "[core][nx2_re
 
 TEST_CASE("Only a log that ends in a crash gives a crash record", "[core][nx2_report]") {
     const std::string start =
-        "[ 0.0] Frontend <Info> a.cpp:1:F: Lichii Version: build-1\n"
+        "[ 0.0] Frontend <Info> a.cpp:1:F: Cherimoya Version: build-1\n"
         "[ 1.0] Frontend <Info> a.cpp:2:F: Booting game: 0400486024DEC000 | x | 1\n";
     REQUIRE(CrashRecord(start + "[ 2.0] Render <Error> b.cpp:1:G: bad\n").empty());
     REQUIRE(CrashRecord("").empty());

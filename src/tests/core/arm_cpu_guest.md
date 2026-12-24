@@ -2,7 +2,7 @@
 
 Build and run on Linux ARM64 with 4 KiB host pages or on Apple Silicon with
 16 KiB host pages. Enable `BUILD_TESTING` and `LICHII_TESTS` when configuring
-Lichii, then run:
+Cherimoya, then run:
 
 ```sh
 cmake --build build --target arm_cpu_guest_tests

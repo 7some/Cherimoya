@@ -1,6 +1,6 @@
 # New Super Mario Bros. U Deluxe: black screen after Start
 
-Game: `0100EA80032EA000`, version 1.0.0, 32-bit. Base: Lichii `649c59d3f23cc6f2eefc1e1f00abe591f97956b7`.
+Game: `0100EA80032EA000`, version 1.0.0, 32-bit. Base: Cherimoya `649c59d3f23cc6f2eefc1e1f00abe591f97956b7`.
 
 Without installed system archive `0100000000000802`, the MiiModel fallback supplied six 16-byte headers with no texture or shape parts. After L+R, the game read addresses zero and `0x14` and attempted to execute address zero. The captured guest stack included RedPro-S offsets `0x847884`, `0x848068`, `0x83f948`, and `0x83db94`; the screen went black.
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "lichii/mod_store/mod_store_install.h"
@@ -1222,7 +1222,7 @@ QString InstallPreparedMod(const QString& root, const QString& title, const QStr
     const QString destination = title_dir.filePath(mod_id);
     const QString root_error = u"The mods directory is unavailable or is a link."_s;
     const QString conflict_error =
-        u"An existing mod folder is not owned by the Lichii Mod Store."_s;
+        u"An existing mod folder is not owned by the Cherimoya Mod Store."_s;
     if (!IsDirectory(mods_dir.path()) &&
         (!IsAbsent(mods_dir.path()) || !QDir().mkpath(mods_dir.path()) ||
          !IsDirectory(mods_dir.path()))) {
@@ -1486,7 +1486,7 @@ QString UninstallMod(const QString& root, const QString& title_id, const QString
     if (HasNameConflict(title_dir, mod_id) ||
         (!IsAbsent(destination) &&
          (!ReadOwnedMod(destination, title, mod_id) || !HasSafeContents(destination)))) {
-        return u"An existing mod folder is not owned by the Lichii Mod Store."_s;
+        return u"An existing mod folder is not owned by the Cherimoya Mod Store."_s;
     }
     if (IsAbsent(destination)) {
         return {};
@@ -1573,7 +1573,7 @@ QString SourceName(Source source) {
     case Source::Demo:
         return QCoreApplication::translate("ModStore", "Sample");
     case Source::Submission:
-        return QCoreApplication::translate("ModStore", "Lichii catalog");
+        return QCoreApplication::translate("ModStore", "Cherimoya catalog");
     }
     return {};
 }

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -60,7 +60,7 @@ struct Liveness {
 /// Takes no emulator lock.
 [[nodiscard]] nlohmann::json ActivityReport(s64 now_ns);
 
-/// The current game's shaders that Lichii could not translate: hash, stage and reason, no code.
+/// The current game's shaders that Cherimoya could not translate: hash, stage and reason, no code.
 [[nodiscard]] nlohmann::json RefusedShadersReport();
 
 /// The session's events, a line each.

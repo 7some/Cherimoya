@@ -684,7 +684,7 @@ void ConfigurePerGame::BuildSettings() {
         tr("Applets"), global_subtitle, QStringLiteral("squares-four"), Tints::Lavender());
 
     const int info =
-        settings_page->AddCategory(tr("Info"), tr("What Lichii knows about this game and its file"),
+        settings_page->AddCategory(tr("Info"), tr("What Cherimoya knows about this game and its file"),
                                    QStringLiteral("info"), Tints::Lavender());
     artwork_category = settings_page->AddCategory(
         tr("Artwork"),
@@ -802,7 +802,7 @@ void ConfigurePerGame::BuildSettings() {
         settings_page->AddBlock(
             controls,
             SettingsPage::Note(
-                tr("If a profile no longer exists, Lichii falls back to its usual input "
+                tr("If a profile no longer exists, Cherimoya falls back to its usual input "
                    "configuration.")),
             {});
     });
@@ -1331,7 +1331,7 @@ void ConfigurePerGame::BuildArtworkPage(int category) {
     layout->addLayout(top);
 
     auto* detecting = new QLabel(
-        tr("Lichii is looking for an icon. Wait for detection before closing Game Settings."));
+        tr("Cherimoya is looking for an icon. Wait for detection before closing Game Settings."));
     artwork_detecting = NoteStrip(detecting, NoteKind::Info);
     artwork_detecting->setVisible(detect_watcher.isRunning());
     layout->addWidget(artwork_detecting);

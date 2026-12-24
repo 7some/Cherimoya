@@ -57,7 +57,7 @@ void SaveToFile(const json& json, const std::filesystem::path& filename) {
     file << std::setw(4) << json << std::endl;
 }
 
-json GetLichiiVersionData() {
+json GetCherimoyaVersionData() {
     return {
         {"scm_rev", std::string(Common::g_scm_rev)},
         {"scm_branch", std::string(Common::g_scm_branch)},
@@ -120,7 +120,7 @@ json GetProcessorStateData(const std::string& architecture, u64 entry_point, u64
 json GetFullDataAuto(const std::string& timestamp, u64 title_id) {
     json out;
 
-    out["lichii_version"] = GetLichiiVersionData();
+    out["lichii_version"] = GetCherimoyaVersionData();
     out["report_common"] = GetReportCommonData(title_id, ResultSuccess, timestamp);
 
     return out;
@@ -188,7 +188,7 @@ void Reporter::SaveCrashReport(u64 title_id, Result result, u64 set_flags, u64 e
     const auto timestamp = GetTimestamp();
     json out;
 
-    out["lichii_version"] = GetLichiiVersionData();
+    out["lichii_version"] = GetCherimoyaVersionData();
     out["report_common"] = GetReportCommonData(title_id, result, timestamp);
 
     auto proc_out = GetProcessorStateData(arch, entry_point, sp, pc, pstate, registers, backtrace);
@@ -299,7 +299,7 @@ void Reporter::SavePlayReport(PlayReportType type, u64 title_id,
     const auto timestamp = GetTimestamp();
     json out;
 
-    out["lichii_version"] = GetLichiiVersionData();
+    out["lichii_version"] = GetCherimoyaVersionData();
     out["report_common"] = GetReportCommonData(title_id, ResultSuccess, timestamp, user_id);
 
     auto data_out = json::array();
@@ -327,7 +327,7 @@ void Reporter::SaveErrorReport(u64 title_id, const Frontend::ErrorCode& error,
     const auto timestamp = GetTimestamp();
     json out;
 
-    out["lichii_version"] = GetLichiiVersionData();
+    out["lichii_version"] = GetCherimoyaVersionData();
     out["report_common"] = GetReportCommonData(title_id, error.result, timestamp);
     out["error_code"] = {{"category", error.category}, {"number", error.number}};
 

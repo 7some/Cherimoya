@@ -6,7 +6,7 @@ Keep comments to a reasonable level. Do not overexplain or add/remove comments f
 
 ## Game bug reports
 
-Users report game bugs with Lichii logs (`eden_log.txt`, `eden_log.txt.old`). Each `Booting game: <program id>` line starts a session; the build is on the first line (`Lichii Version: ... | nx2-<sha>`). Known program ids:
+Users report game bugs with Cherimoya logs (`eden_log.txt`, `eden_log.txt.old`). Each `Booting game: <program id>` line starts a session; the build is on the first line (`Cherimoya Version: ... | nx2-<sha>`). Known program ids:
 
 | Program id | Game |
 |---|---|
@@ -97,10 +97,10 @@ Add ids here when a report identifies a new game.
 
 Start here for every incoming issue or PR, including performance work, before proposing a fix or writing code.
 
-1. Lichii is a fork of [Eglantine](https://github.com/Eglantine-Community/Eglantine). If `upstream` is missing, run `git remote add upstream https://github.com/Eglantine-Community/Eglantine.git`. Run `git fetch origin && git fetch upstream` and check `upstream/nx2` for comparison only. Never request or perform a sync with Eglantine. Don't merge its branches into Lichii or rebase onto them. Work from Lichii's own base even when it is behind.
-2. Search Lichii and Eglantine by game, program ID, symptom, error text, and subsystem. Check open and closed issues and PRs, including merged PRs (`gh issue list -R OWNER/REPO --state all --search "TERM" --limit 300`, `gh pr list -R OWNER/REPO --state all --search "TERM" --limit 300`). If either returns 300 results, narrow the search or page through the rest. Search branches and commits, including unmerged work (`git branch -r`, `git log --all -i --grep="TERM"`).
+1. Cherimoya is a fork of [Eglantine](https://github.com/Eglantine-Community/Eglantine). If `upstream` is missing, run `git remote add upstream https://github.com/Eglantine-Community/Eglantine.git`. Run `git fetch origin && git fetch upstream` and check `upstream/nx2` for comparison only. Never request or perform a sync with Eglantine. Don't merge its branches into Cherimoya or rebase onto them. Work from Cherimoya's own base even when it is behind.
+2. Search Cherimoya and Eglantine by game, program ID, symptom, error text, and subsystem. Check open and closed issues and PRs, including merged PRs (`gh issue list -R OWNER/REPO --state all --search "TERM" --limit 300`, `gh pr list -R OWNER/REPO --state all --search "TERM" --limit 300`). If either returns 300 results, narrow the search or page through the rest. Search branches and commits, including unmerged work (`git branch -r`, `git log --all -i --grep="TERM"`).
 3. Check other relevant emulators, including [nxnative](https://github.com/seedds/nxnative) for Switch 2 and [Eden](https://git.eden-emu.dev/eden-emu/eden) for Switch 1. Read the diffs, comments, and dependencies. On GitHub, run `gh pr diff NUMBER -R OWNER/REPO`. For Eden, append `/files` to the PR URL to open the [Forgejo diff](https://git.eden-emu.dev/eden-emu/eden/pulls/3606/files). Use logs, traces, or measurements to confirm the same root cause. Don't guess from titles or symptoms.
-4. Select individual PRs or commits that fix the same root cause. Port only the changes and dependencies the fix needs. Adapt them to preserve Lichii-specific features, follow the license, credit the authors, and link the source PR or commit. Write a new fix only if none applies. In that case, note what you checked and why any candidates didn't fit.
+4. Select individual PRs or commits that fix the same root cause. Port only the changes and dependencies the fix needs. Adapt them to preserve Cherimoya-specific features, follow the license, credit the authors, and link the source PR or commit. Write a new fix only if none applies. In that case, note what you checked and why any candidates didn't fit.
 5. Verify the fix against the original symptom. For performance work, report before-and-after measurements with the same workload, hardware, and settings.
 
 ## Live debug server
@@ -153,7 +153,7 @@ GPU traces, shader caches, shader and RADV dumps, macro captures and bug bundles
 - Cloud machines build with clang and Ninja for compile and unit-test checks.
 - The build the owner tests runs on the owner's Windows PC (DESKTOP-4UD89UT, Ryzen 9 5900X), built with clang using 12 jobs (`cmake --build <dir> --parallel 12`).
 - On the PC the toolchain is clang-cl (LLVM 22) with the VS 2022 SDK, Qt 6.8.3 in `C:/lx/qt`, Ninja and sccache. Source is `C:/lx/src`, the persistent build dir is `C:/lx/build`, and `C:/lx/configure.sh` holds the configure flags. Build and package a fix with one command: `bash C:/lx/build-fix.sh <branch> <build-name> "<Game> - <fix>" ["ENV=VAL ..."] ["log filter"]`.
-- Every round of fixes gets one debug build on that PC in `C:\Users\Zortos\.capy\work\lichii-debug\<build>\` and a desktop shortcut `Lichii Debug - <Game> - <fix>` that launches it with the owner's existing user data and keeps the log next to the build, so the owner can run it and send the log back.
+- Every round of fixes gets one debug build on that PC in `C:\Users\Zortos\.capy\work\lichii-debug\<build>\` and a desktop shortcut `Cherimoya Debug - <Game> - <fix>` that launches it with the owner's existing user data and keeps the log next to the build, so the owner can run it and send the log back.
 - Bundle a round's candidate fixes into one build behind env switches, so the owner tests one package and A/Bs it live through the debug server instead of one build per idea.
 
 ## Toggles and merging

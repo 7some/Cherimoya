@@ -13,7 +13,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import io.github.zortos293.lichii.NativeLibrary
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.model.Game
 import io.github.zortos293.lichii.model.GameDir
 import io.github.zortos293.lichii.model.MinimalDocumentFile
@@ -31,7 +31,7 @@ object GameHelper {
     fun getGames(onListingFailure: () -> Unit = {}): List<Game> {
         val games = mutableListOf<Game>()
         val gamesByProgramId = mutableMapOf<String, Game>()
-        val context = LichiiApplication.appContext
+        val context = CherimoyaApplication.appContext
         preferences = PreferenceManager.getDefaultSharedPreferences(context)
 
         val gameDirs = mutableListOf<GameDir>()

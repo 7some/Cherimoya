@@ -350,18 +350,18 @@ object InstallableActions {
             val checkStream = ZipInputStream(
                 BufferedInputStream(activity.contentResolver.openInputStream(result))
             )
-            var isLichiiBackup = false
+            var isCherimoyaBackup = false
             checkStream.use { stream ->
                 var ze: ZipEntry? = null
                 while (stream.nextEntry?.also { ze = it } != null) {
                     val itemName = ze!!.name.trim()
                     if (itemName == "/config/config.ini" || itemName == "config/config.ini") {
-                        isLichiiBackup = true
+                        isCherimoyaBackup = true
                         return@use
                     }
                 }
             }
-            if (!isLichiiBackup) {
+            if (!isCherimoyaBackup) {
                 return@newInstance MessageDialogFragment.newInstance(
                     activity,
                     titleId = R.string.invalid_lichii_backup,

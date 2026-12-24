@@ -216,7 +216,7 @@
         "artifact": "MoltenVK-macOS-95fe5ad4-r651bae27.tar",
         "bundled": true,
         "hash": "ee375697f30e3ce11ed53b1b3cc56c0217ad2d8806b61593ad49f740bd77bcd2aabab3880d190507bca351ec3eef430d6c34923363914ed1a0162ec45b191541",
-        "repo": "zortos293/Lichii",
+        "repo": "7some/Cherimoya",
         "version": "moltenvk-1.4.1-ryujinx-spirvcross-95fe5ad4-r651bae27"
     },
     "nlohmann": {

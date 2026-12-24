@@ -4,12 +4,12 @@ package io.github.zortos293.lichii.features.input
 
 import android.view.InputDevice
 import androidx.annotation.Keep
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.R
 import io.github.zortos293.lichii.utils.InputHandler.getGUID
 
 @Keep
-interface LichiiInputDevice {
+interface CherimoyaInputDevice {
     fun getName(): String
 
     fun getGUID(): String
@@ -24,15 +24,15 @@ interface LichiiInputDevice {
     fun hasKeys(keys: IntArray): BooleanArray = BooleanArray(0)
 }
 
-class LichiiPhysicalDevice(
+class CherimoyaPhysicalDevice(
     private val device: InputDevice,
     private val port: Int,
     useSystemVibrator: Boolean
-) : LichiiInputDevice {
+) : CherimoyaInputDevice {
     private val vibrator = if (useSystemVibrator) {
-        LichiiVibrator.getSystemVibrator()
+        CherimoyaVibrator.getSystemVibrator()
     } else {
-        LichiiVibrator.getControllerVibrator(device)
+        CherimoyaVibrator.getControllerVibrator(device)
     }
 
     override fun getName(): String {
@@ -59,14 +59,14 @@ class LichiiPhysicalDevice(
     override fun hasKeys(keys: IntArray): BooleanArray = device.hasKeys(*keys)
 }
 
-class LichiiInputOverlayDevice(
+class CherimoyaInputOverlayDevice(
     private val vibration: Boolean,
     private val port: Int
-) : LichiiInputDevice {
-    private val vibrator = LichiiVibrator.getSystemVibrator()
+) : CherimoyaInputDevice {
+    private val vibrator = CherimoyaVibrator.getSystemVibrator()
 
     override fun getName(): String {
-        return LichiiApplication.appContext.getString(R.string.input_overlay)
+        return CherimoyaApplication.appContext.getString(R.string.input_overlay)
     }
 
     override fun getGUID(): String {

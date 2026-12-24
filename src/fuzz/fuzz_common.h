@@ -77,7 +77,7 @@ inline void ReadRomFS(const FileSys::VirtualFile& romfs, Budget& budget) {
 // Points HOME, the XDG base directories and TMPDIR at a fresh directory under the system temp
 // directory, and returns it, so a harness that touches the user data, cache or keys directories
 // never reads or writes the user's own files. Call it first in LLVMFuzzerInitialize, before
-// anything asks for a Lichii path.
+// anything asks for a Cherimoya path.
 // A new private directory under the temporary directory (mode 0700, random name). mkdtemp fails
 // rather than reuse a path, so nobody can plant a directory, or a symlink inside it, ahead of the
 // harness.

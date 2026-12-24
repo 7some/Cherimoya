@@ -267,7 +267,7 @@ struct CheatVmOpcode {
 
 class DmntCheatVm {
 public:
-    /// Helper Type for DmntCheatVm <=> Lichii Interface
+    /// Helper Type for DmntCheatVm <=> Cherimoya Interface
     class Callbacks {
     public:
         virtual ~Callbacks();

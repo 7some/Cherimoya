@@ -8,7 +8,7 @@
     <color name="panorama_on_accent">#200F18</color>
     <color name="panorama_outline">#1CFFFFFF</color>
 
-    <string name="panorama_brand" translatable="false">Lichii</string>
+    <string name="panorama_brand" translatable="false">Cherimoya</string>
     <string name="panorama_home">Home</string>
     <string name="panorama_library">Library</string>
     <string name="panorama_all_games">All games</string>
@@ -22,7 +22,7 @@
     <string name="panorama_favorites">Favorites</string>
     <string name="panorama_sort">Sort games</string>
     <string name="panorama_empty_title">Your library starts here</string>
-    <string name="panorama_empty_detail">Choose a folder to see your games in Lichii.</string>
+    <string name="panorama_empty_detail">Choose a folder to see your games in Cherimoya.</string>
     <string name="panorama_no_matches">No games match this filter</string>
     <string name="panorama_loading">Loading games…</string>
     <string name="panorama_scan_failed">Couldn’t read the game folder</string>

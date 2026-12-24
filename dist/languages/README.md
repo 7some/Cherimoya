@@ -1,6 +1,6 @@
 # Translating
 
-This directory stores Qt translation files (`.ts`) for the Lichii Qt frontend. These files originated from upstream Eden's Transifex project; to contribute or update translations for Lichii, edit the relevant `.ts` file and open a pull request on GitHub (see `tools/translations/qt-source.sh` for regenerating `en.ts`).
+This directory stores Qt translation files (`.ts`) for the Cherimoya Qt frontend. These files originated from upstream Eden's Transifex project; to contribute or update translations for Cherimoya, edit the relevant `.ts` file and open a pull request on GitHub (see `tools/translations/qt-source.sh` for regenerating `en.ts`).
 
 When creating/improving translations, please keep in mind:
 

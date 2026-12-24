@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "lichii/util/steamgriddb.h"
@@ -259,7 +259,7 @@ Reply Fetch(const Host& host, const std::string& path, const std::string& api_ke
         client.set_write_timeout(std::min(budget, ConnectTimeout));
         client.set_max_timeout(budget);
         Common::Net::ConfigureCaStore(client);
-        httplib::Headers headers{{"User-Agent", fmt::format("Lichii/{}", Common::g_build_version)},
+        httplib::Headers headers{{"User-Agent", fmt::format("Cherimoya/{}", Common::g_build_version)},
                                  {"Accept", "application/json"}};
         if (!api_key.empty()) {
             headers.emplace("Authorization", "Bearer " + api_key);

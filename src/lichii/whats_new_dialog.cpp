@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -213,7 +213,7 @@ WhatsNewDialog::WhatsNewDialog(quint32 build, QDate build_date, bool include_pen
       current_label(build && releases.first().build == build ? std::move(build_label) : QString{}) {
     setObjectName(QStringLiteral("WhatsNewDialog"));
     const Spotlight::ToolsDialogLayout look(this);
-    setWindowTitle(look.active ? tr("What's new") : tr("What's new in Lichii"));
+    setWindowTitle(look.active ? tr("What's new") : tr("What's new in Cherimoya"));
     SetIcon(look.active ? u"star" : u"newspaper", Spotlight::Color::Accent());
     if (look.active) {
         SetCardWidth(look.CardWidth(700, 1100, 700));
@@ -310,7 +310,7 @@ WhatsNewDialog::WhatsNewDialog(quint32 build, QDate build_date, bool include_pen
     archive->setText(tr("All releases"));
     connect(archive, &QToolButton::clicked, this, [] {
         QDesktopServices::openUrl(
-            QUrl(QStringLiteral("https://github.com/zortos293/Lichii/releases")));
+            QUrl(QStringLiteral("https://github.com/7some/Cherimoya/releases")));
     });
     history->addWidget(archive, 0, 1, Qt::AlignHCenter);
 
@@ -358,8 +358,8 @@ void WhatsNewDialog::ShowRelease(qsizetype index) {
     const Spotlight::ToolsDialogLayout look(this);
     const auto& release = releases[index];
     const auto build = index == 0 && !current_label.isEmpty() ? current_label
-                       : release.build ? tr("Lichii build %1").arg(release.build)
-                                       : tr("Lichii");
+                       : release.build ? tr("Cherimoya build %1").arg(release.build)
+                                       : tr("Cherimoya");
     const auto release_label =
         release.preview ? tr("Coming in the next release (preview)")
         : release.date.isValid()

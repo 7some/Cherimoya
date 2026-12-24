@@ -8,7 +8,7 @@ import android.os.Build
 import android.widget.Toast
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.activities.EmulationActivity
 import io.github.zortos293.lichii.features.input.NativeInput
 import io.github.zortos293.lichii.features.input.model.AnalogDirection
@@ -52,7 +52,7 @@ class SettingsFragmentPresenter(
 
     private var postProcessingSynced = false
 
-    private val context get() = LichiiApplication.appContext
+    private val context get() = CherimoyaApplication.appContext
 
     // Extension for altering settings list based on each setting's properties
     fun ArrayList<SettingsItem>.add(key: String) {

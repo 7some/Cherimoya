@@ -106,14 +106,14 @@ jfieldID GetPlayerInputButtonColorRightField();
 jfieldID GetPlayerInputProfileNameField();
 jfieldID GetPlayerInputUseSystemVibratorField();
 
-jclass GetLichiiInputDeviceInterface();
-jmethodID GetLichiiDeviceGetName();
-jmethodID GetLichiiDeviceGetGUID();
-jmethodID GetLichiiDeviceGetPort();
-jmethodID GetLichiiDeviceGetSupportsVibration();
-jmethodID GetLichiiDeviceVibrate();
-jmethodID GetLichiiDeviceGetAxes();
-jmethodID GetLichiiDeviceHasKeys();
+jclass GetCherimoyaInputDeviceInterface();
+jmethodID GetCherimoyaDeviceGetName();
+jmethodID GetCherimoyaDeviceGetGUID();
+jmethodID GetCherimoyaDeviceGetPort();
+jmethodID GetCherimoyaDeviceGetSupportsVibration();
+jmethodID GetCherimoyaDeviceVibrate();
+jmethodID GetCherimoyaDeviceGetAxes();
+jmethodID GetCherimoyaDeviceHasKeys();
 jmethodID GetAddNetPlayMessage();
 jmethodID ClearChat();
 

@@ -6,7 +6,7 @@
 // Refer to the license.txt file included.
 
 // The channel switch and the commit-aware skip key follow Eglantine's Daily channel (Aidan
-// Kinzett, Djihads80/Eglantine a39b614822 and e1b287e623), adapted to Lichii's build-N and
+// Kinzett, Djihads80/Eglantine a39b614822 and e1b287e623), adapted to Cherimoya's build-N and
 // rolling nightly tags.
 
 #include <charconv>

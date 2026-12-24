@@ -47,15 +47,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <location filename="../../src/lichii/aboutdialog.ui" line="+14"/>
-        <source>About Lichii</source>
-        <translation>关于 Lichii</translation>
+        <source>About Cherimoya</source>
+        <translation>关于 Cherimoya</translation>
     </message>
     <message>
         <location line="+13"/>
-        <source>Lichii is an experimental open-source emulator for the Nintendo Switch 2, based on Eglantine and Eden.
+        <source>Cherimoya is an experimental open-source emulator for the Nintendo Switch 2, based on Eglantine and Eden.
 
 This software should not be used to play games you have not legally obtained.</source>
-        <translation>Lichii 是一个面向 Nintendo Switch 2 的实验性开源模拟器，基于 Eglantine 与 Eden。
+        <translation>Cherimoya 是一个面向 Nintendo Switch 2 的实验性开源模拟器，基于 Eglantine 与 Eden。
 
 请勿用本软件运行你未通过合法途径获得的游戏。</translation>
     </message>
@@ -66,8 +66,8 @@ This software should not be used to play games you have not legally obtained.</s
     </message>
     <message>
         <location line="+16"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:7pt;"&gt;&amp;quot;Nintendo Switch&amp;quot; is a trademark of Nintendo. Lichii is not affiliated with Nintendo in any way.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:7pt;"&gt;「Nintendo Switch」是任天堂的商标。Lichii 与任天堂没有任何关联。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:7pt;"&gt;&amp;quot;Nintendo Switch&amp;quot; is a trademark of Nintendo. Cherimoya is not affiliated with Nintendo in any way.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:7pt;"&gt;「Nintendo Switch」是任天堂的商标。Cherimoya 与任天堂没有任何关联。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2203,14 +2203,14 @@ Enabling it bypasses such prompts and directly exits the emulation.</source>
 Off (default): always SDR.
 Auto: HDR while Windows HDR ("Use HDR") is on for the monitor that shows the game, SDR otherwise and on hosts that cannot tell.
 On: HDR whenever the display driver offers an HDR format.
-The game is told the display is HDR only while Lichii really presents HDR. SDR games and menus are shown at the reference white.
+The game is told the display is HDR only while Cherimoya really presents HDR. SDR games and menus are shown at the reference white.
 While HDR is active, anti-aliasing, post-processing and FSR/SGSR upscaling are off and the window is scaled bilinearly. Frame generation keeps working.
 Screenshots are tone mapped to SDR.</source>
         <translation>为支持 HDR 模式的游戏输出 HDR。需要 Vulkan。
 关（默认）：始终 SDR。
 自动：显示游戏的显示器在 Windows 中开启 HDR（“使用 HDR”）时输出 HDR，否则输出 SDR；无法判断的主机也输出 SDR。
 开：只要显示驱动提供 HDR 格式就输出 HDR。
-只有在 Lichii 真正输出 HDR 时才告诉游戏显示器是 HDR。SDR 游戏与菜单按参考白显示。
+只有在 Cherimoya 真正输出 HDR 时才告诉游戏显示器是 HDR。SDR 游戏与菜单按参考白显示。
 HDR 启用期间，抗锯齿、后处理与 FSR/SGSR 上采样都会关闭，窗口使用双线性缩放。插帧仍然有效。
 截图会色调映射到 SDR。</translation>
     </message>
@@ -2259,11 +2259,11 @@ Optical Flow Interpolation is built in. LSFG requires Lossless.dll in the user d
     </message>
     <message>
         <location line="+4"/>
-        <source>Lichii Optical Flow Frame Generation is built in and runs on any GPU.
-NVIDIA DLSS Frame Generation (Windows only) needs a GeForce RTX 40 series or newer GPU (3x and 4x need an RTX 50 series), Hardware-accelerated GPU scheduling on in Windows' graphics settings, "Use NVIDIA DLSS" on and NVIDIA's files from the NVIDIA DLSS panel. It takes the game's depth and motion vectors from the DLSS evaluation, so it runs in The Legend of Zelda: Ocarina of Time only, docked, with DLSS as its upscaler. Other games, and scRGB HDR output, use Lichii Optical Flow Frame Generation instead.
+        <source>Cherimoya Optical Flow Frame Generation is built in and runs on any GPU.
+NVIDIA DLSS Frame Generation (Windows only) needs a GeForce RTX 40 series or newer GPU (3x and 4x need an RTX 50 series), Hardware-accelerated GPU scheduling on in Windows' graphics settings, "Use NVIDIA DLSS" on and NVIDIA's files from the NVIDIA DLSS panel. It takes the game's depth and motion vectors from the DLSS evaluation, so it runs in The Legend of Zelda: Ocarina of Time only, docked, with DLSS as its upscaler. Other games, and scRGB HDR output, use Cherimoya Optical Flow Frame Generation instead.
 VSync is off while it runs. Choosing it takes effect when a game starts.</source>
-        <translation>Lichii 光流插帧是内置的，任何 GPU 都能运行。
-NVIDIA DLSS 插帧（仅 Windows）需要 GeForce RTX 40 系列或更新的 GPU（3 倍与 4 倍需要 RTX 50 系列）、在 Windows 显卡设置里开启硬件加速 GPU 计划、开启“使用 NVIDIA DLSS”，以及来自 NVIDIA DLSS 面板的 NVIDIA 文件。它从 DLSS 求值中取得游戏的深度与运动矢量，因此只在《塞尔达传说 时之笛》的主机模式、且以 DLSS 作为上采样器时可用。其他游戏以及 scRGB HDR 输出会改用 Lichii 光流插帧。
+        <translation>Cherimoya 光流插帧是内置的，任何 GPU 都能运行。
+NVIDIA DLSS 插帧（仅 Windows）需要 GeForce RTX 40 系列或更新的 GPU（3 倍与 4 倍需要 RTX 50 系列）、在 Windows 显卡设置里开启硬件加速 GPU 计划、开启“使用 NVIDIA DLSS”，以及来自 NVIDIA DLSS 面板的 NVIDIA 文件。它从 DLSS 求值中取得游戏的深度与运动矢量，因此只在《塞尔达传说 时之笛》的主机模式、且以 DLSS 作为上采样器时可用。其他游戏以及 scRGB HDR 输出会改用 Cherimoya 光流插帧。
 它运行时 VSync 会关闭。选择后在该游戏启动时生效。</translation>
     </message>
     <message>
@@ -2385,10 +2385,10 @@ Automatic uses the compute fallback on AMD RDNA2 GPUs (RX 6000 series), where na
     <message>
         <location line="+2"/>
         <source>Runs a Switch 2 game's own DLSS (its upscaling network, translated for this GPU) instead of AMD FSR 3.1 in its place.
-AMD FSR 3.1 still draws while the network is checked, when it can't run on this GPU, with resolution scaling, and for the rest of the session if its output fails Lichii's checks.
+AMD FSR 3.1 still draws while the network is checked, when it can't run on this GPU, with resolution scaling, and for the rest of the session if its output fails Cherimoya's checks.
 Takes effect when a game starts.</source>
         <translation>以 Switch 2 游戏自带的 DLSS（把它的一次性上采样网络为本 GPU 转换）代替 AMD FSR 3.1。
-在网络校验期间、它无法在本 GPU 上运行、开启分辨率缩放、以及它的输出未通过 Lichii 检查后直到本次会话结束，仍会由 AMD FSR 3.1 绘制。
+在网络校验期间、它无法在本 GPU 上运行、开启分辨率缩放、以及它的输出未通过 Cherimoya 检查后直到本次会话结束，仍会由 AMD FSR 3.1 绘制。
 游戏启动时生效。</translation>
     </message>
     <message>
@@ -2414,28 +2414,28 @@ Also sets the sharpening of the AMD FSR 1 and SGSR window adapting filters.</sou
     </message>
     <message>
         <location line="+1"/>
-        <source>Uses fsr4-vk, a community Vulkan port of AMD's ML-based FSR 4.1.1 that Lichii's x86-64 Linux packages include, where FSR replaces a game's upscaler (Ocarina of Time with the setting above). It is not AMD's official FSR 4 and is not affiliated with or endorsed by AMD. Radeon RX 6000 or newer, or an RDNA 3 Ryzen GPU, on Mesa's RADV driver; RDNA 4 runs the FP8 network, older GPUs the INT8 one.
+        <source>Uses fsr4-vk, a community Vulkan port of AMD's ML-based FSR 4.1.1 that Cherimoya's x86-64 Linux packages include, where FSR replaces a game's upscaler (Ocarina of Time with the setting above). It is not AMD's official FSR 4 and is not affiliated with or endorsed by AMD. Radeon RX 6000 or newer, or an RDNA 3 Ryzen GPU, on Mesa's RADV driver; RDNA 4 runs the FP8 network, older GPUs the INT8 one.
 If FSR 4 can't run, FSR 3.1 is used and the log says why. Takes effect when a game starts.</source>
-        <translation>在 FSR 替代游戏上采样器时（配合上面的设置，即《时之笛》），使用 fsr4-vk —— 一个把 AMD 基于机器学习的 FSR 4.1.1 移植到 Vulkan 的社区版本，Lichii 的 x86-64 Linux 包已自带。它不是 AMD 官方的 FSR 4，与 AMD 无关，也未获其认可。需要 Radeon RX 6000 或更新，或 RDNA 3 的 Ryzen GPU，并使用 Mesa 的 RADV 驱动；RDNA 4 运行 FP8 网络，较老的 GPU 运行 INT8 版本。
+        <translation>在 FSR 替代游戏上采样器时（配合上面的设置，即《时之笛》），使用 fsr4-vk —— 一个把 AMD 基于机器学习的 FSR 4.1.1 移植到 Vulkan 的社区版本，Cherimoya 的 x86-64 Linux 包已自带。它不是 AMD 官方的 FSR 4，与 AMD 无关，也未获其认可。需要 Radeon RX 6000 或更新，或 RDNA 3 的 Ryzen GPU，并使用 Mesa 的 RADV 驱动；RDNA 4 运行 FP8 网络，较老的 GPU 运行 INT8 版本。
 如果 FSR 4 无法运行，会改用 FSR 3.1，并在日志里说明原因。游戏启动时生效。</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Uses AMD's ML-based FSR 4 where FSR replaces a game's upscaler (Ocarina of Time with the setting above). Radeon RX 6000 or newer, or a Ryzen AI processor, with a current AMD driver.
-Needs AMD's FidelityFX runtime, which Lichii downloads from AMD when you ask. The files are AMD's, under AMD's licence. Without them, or if FSR 4 can't run, FSR 3.1 is used. Takes effect when a game starts.</source>
+Needs AMD's FidelityFX runtime, which Cherimoya downloads from AMD when you ask. The files are AMD's, under AMD's licence. Without them, or if FSR 4 can't run, FSR 3.1 is used. Takes effect when a game starts.</source>
         <translation>在 FSR 替代游戏上采样器时（配合上面的设置，即《时之笛》），使用 AMD 基于机器学习的 FSR 4。需要 Radeon RX 6000 或更新，或 Ryzen AI 处理器，并安装较新的 AMD 驱动。
-需要 AMD 的 FidelityFX 运行库，由 Lichii 在你请求时从 AMD 下载。这些文件属于 AMD，受 AMD 许可约束。没有它们，或 FSR 4 无法运行时，会改用 FSR 3.1。游戏启动时生效。</translation>
+需要 AMD 的 FidelityFX 运行库，由 Cherimoya 在你请求时从 AMD 下载。这些文件属于 AMD，受 AMD 许可约束。没有它们，或 FSR 4 无法运行时，会改用 FSR 3.1。游戏启动时生效。</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Uses NVIDIA DLSS on GeForce RTX cards in place of a Switch 2 game's own DLSS, instead of AMD FSR 3.1.
-Needs NVIDIA's Streamline loader, and NVIDIA DLSS unless the NVIDIA app has downloaded it; Lichii does not ship NVIDIA's files. Use the download button below.
+Needs NVIDIA's Streamline loader, and NVIDIA DLSS unless the NVIDIA app has downloaded it; Cherimoya does not ship NVIDIA's files. Use the download button below.
 In Fire Emblem: Fortune's Weave it replaces the game's DLSS while "Use the game's own DLSS" is off.
 In The Legend of Zelda: Ocarina of Time it replaces the game's upscaler at 1x resolution scale.
 The window adapting filter (the FSR 1, Bilinear and similar button in the status bar) is separate and runs after DLSS. While DLSS runs, the status bar shows DLSS, its mode and its preset. If DLSS fails, it stays off until the game restarts and the log says why.
 Takes effect when a game starts.</source>
         <translation>在 GeForce RTX 显卡上用 NVIDIA DLSS 替代 Switch 2 游戏自带的 DLSS，而不用 AMD FSR 3.1。
-需要 NVIDIA 的 Streamline 加载器，以及 NVIDIA DLSS（除非 NVIDIA app 已下载过）；Lichii 不分发 NVIDIA 的文件，请用下面的下载按钮。
+需要 NVIDIA 的 Streamline 加载器，以及 NVIDIA DLSS（除非 NVIDIA app 已下载过）；Cherimoya 不分发 NVIDIA 的文件，请用下面的下载按钮。
 在《火焰纹章 万缕千丝》里，它会在关闭“使用游戏自带的 DLSS”时替代游戏的 DLSS。
 在《塞尔达传说 时之笛》里，它会在 1 倍分辨率缩放时替代游戏的上采样器。
 窗口适配滤镜（状态栏里的 FSR 1、双线性等按钮）是另一套，在 DLSS 之后运行。DLSS 运行时，状态栏会显示 DLSS、它的模式与预设。如果 DLSS 失败，它会一直关闭到游戏重启，并在日志里说明原因。
@@ -2455,11 +2455,11 @@ In other games, explicit modes only apply when the game's render size is within 
     <message>
         <location line="+14"/>
         <source>Applies only when a game uses its own DLSS.
-M (DLSS 4.5) is Lichii's default for every quality mode. NVIDIA recommends K for DLAA/Quality/Balanced, M for Performance, and L for Ultra Performance.
+M (DLSS 4.5) is Cherimoya's default for every quality mode. NVIDIA recommends K for DLAA/Quality/Balanced, M for Performance, and L for Ultra Performance.
 L/M cost more on RTX 20/30 GPUs; consider K. J may reduce ghosting but flicker more. E/F are deprecated CNN models. NVIDIA default lets the runtime choose.
 L/M require DLSS 310.5 or newer; the download button provides 310.9.16. If Fire Emblem shows horizontal lines with L/M at 2x, try K. NVIDIA app overrides may supersede this choice. Apply/OK updates it while playing.</source>
         <translation>仅在游戏使用自带 DLSS 时有效。
-M（DLSS 4.5）是 Lichii 对每个质量模式的默认值。NVIDIA 建议 DLAA/质量/平衡用 K，性能用 M，超高性能用 L。
+M（DLSS 4.5）是 Cherimoya 对每个质量模式的默认值。NVIDIA 建议 DLAA/质量/平衡用 K，性能用 M，超高性能用 L。
 L/M 在 RTX 20/30 显卡上开销更高，可以考虑 K。J 可能减少拖影但闪烁更多。E/F 是已弃用的 CNN 模型。「NVIDIA 默认」让运行时自行选择。
 L/M 需要 DLSS 310.5 或更新；下载按钮提供 310.9.16。如果《火焰纹章》在 2 倍时用 L/M 出现横线，可以试试 K。NVIDIA app 的覆盖设置可能会取代这里的选项。游玩中点「应用」/「确定」会立即更新。</translation>
     </message>
@@ -2508,8 +2508,8 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+6"/>
-        <source>Lichii Optical Flow Frame Generation</source>
-        <translation>Lichii 光流插帧</translation>
+        <source>Cherimoya Optical Flow Frame Generation</source>
+        <translation>Cherimoya 光流插帧</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2984,7 +2984,7 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="341"/>
         <source>When checked, it executes shaders without loop logic changes</source>
-        <translation>启用后，Lichii 在执行着色器时，不会修改循环结构的条件判断</translation>
+        <translation>启用后，Cherimoya 在执行着色器时，不会修改循环结构的条件判断</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="344"/>
@@ -3004,7 +3004,7 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="364"/>
         <source>When checked, it enables Nsight Aftermath crash dumps</source>
-        <translation>启用后，Lichii 将会保存 Nsight Aftermath 格式的崩溃转储文件</translation>
+        <translation>启用后，Cherimoya 将会保存 Nsight Aftermath 格式的崩溃转储文件</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="367"/>
@@ -3058,8 +3058,8 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="449"/>
-        <source>When checked, Lichii will log statistics about the compiled pipeline cache</source>
-        <translation>选中时，Lichii 将记录有关已编译着色器缓存的统计信息。</translation>
+        <source>When checked, Cherimoya will log statistics about the compiled pipeline cache</source>
+        <translation>选中时，Cherimoya 将记录有关已编译着色器缓存的统计信息。</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="452"/>
@@ -3093,8 +3093,8 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="488"/>
-        <source>Enables Lichii to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing Lichii.</source>
-        <translation>允许 Lichii 在启动时检查 Vulkan 环境是否正常工作。如果是其他程序导致 Lichii 出现相关问题，请禁用此选项。</translation>
+        <source>Enables Cherimoya to check for a working Vulkan environment when the program starts up. Disable this if this is causing issues with external programs seeing Cherimoya.</source>
+        <translation>允许 Cherimoya 在启动时检查 Vulkan 环境是否正常工作。如果是其他程序导致 Cherimoya 出现相关问题，请禁用此选项。</translation>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_debug.ui" line="491"/>
@@ -3208,8 +3208,8 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+36"/>
-        <source>**This will be reset automatically when Lichii closes.</source>
-        <translation>**Lichii 关闭时会自动重置。</translation>
+        <source>**This will be reset automatically when Cherimoya closes.</source>
+        <translation>**Cherimoya 关闭时会自动重置。</translation>
     </message>
 </context>
 <context>
@@ -3349,8 +3349,8 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure.ui" line="+14"/>
-        <source>Lichii Configuration</source>
-        <translation>Lichii 设置</translation>
+        <source>Cherimoya Configuration</source>
+        <translation>Cherimoya 设置</translation>
     </message>
 </context>
 <context>
@@ -3635,8 +3635,8 @@ Would you like to delete the old save data?</source>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_general.cpp" line="+101"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -4246,8 +4246,8 @@ Would you like to delete the old save data?</source>
     </message>
     <message>
         <location line="+16"/>
-        <source>Requires restarting Lichii</source>
-        <translation>需要重启 Lichii</translation>
+        <source>Requires restarting Cherimoya</source>
+        <translation>需要重启 Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -4979,8 +4979,8 @@ To invert the axes, first move your joystick vertically, and then horizontally.<
     </message>
     <message>
         <location line="+94"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -5111,8 +5111,8 @@ Current values are %1% and %2% respectively.</source>
     </message>
     <message>
         <location line="+7"/>
-        <source>Plays local wireless games with other Lichii instances or ldn_mitm consoles on the same network, without a room. If you are in a room when a game starts local play, the room is used instead.</source>
-        <translation>在同一网络上的其他 Lichii 实例或 ldn_mitm 主机之间游玩本地无线游戏，无需房间。如果游戏开始本地联机时你正处于某个房间，则会使用该房间。</translation>
+        <source>Plays local wireless games with other Cherimoya instances or ldn_mitm consoles on the same network, without a room. If you are in a room when a game starts local play, the room is used instead.</source>
+        <translation>在同一网络上的其他 Cherimoya 实例或 ldn_mitm 主机之间游玩本地无线游戏，无需房间。如果游戏开始本地联机时你正处于某个房间，则会使用该房间。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -5171,8 +5171,8 @@ Current values are %1% and %2% respectively.</source>
     </message>
     <message>
         <location line="+7"/>
-        <source>Other host names don't resolve, and games can reach only this PC and the server address. Games get an id token Lichii makes for the current user instead of their Nextendo one. Multiplayer rooms are not affected.</source>
-        <translation>其他主机名不会解析，游戏只能访问本机和服务器地址。游戏会拿到 Lichii 为当前用户生成的 id token，而不是 Nextendo 的。多人房间不受影响。</translation>
+        <source>Other host names don't resolve, and games can reach only this PC and the server address. Games get an id token Cherimoya makes for the current user instead of their Nextendo one. Multiplayer rooms are not affected.</source>
+        <translation>其他主机名不会解析，游戏只能访问本机和服务器地址。游戏会拿到 Cherimoya 为当前用户生成的 id token，而不是 Nextendo 的。多人房间不受影响。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -5346,8 +5346,8 @@ Current values are %1% and %2% respectively.</source>
     </message>
     <message>
         <location line="+10"/>
-        <source>Friends and presence aren't available for Lichii on Nextendo right now.</source>
-        <translation>Lichii 目前在 Nextendo 上无法使用好友与在线状态功能。</translation>
+        <source>Friends and presence aren't available for Cherimoya on Nextendo right now.</source>
+        <translation>Cherimoya 目前在 Nextendo 上无法使用好友与在线状态功能。</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -6400,8 +6400,8 @@ Drag points to change position, or double-click table cells to edit values.</sou
     </message>
     <message>
         <location line="+12"/>
-        <source>Warning: The settings in this page affect the inner workings of Lichii's emulated touchscreen. Changing them may result in undesirable behavior, such as the touchscreen partially or not working. You should only use this page if you know what you are doing.</source>
-        <translation>警告：本页设置会影响 Lichii 模拟触摸屏的内部机制。修改它们可能导致不良后果，例如触摸屏部分失灵或完全无法使用。只有在你清楚自己在做什么时，才应使用本页。</translation>
+        <source>Warning: The settings in this page affect the inner workings of Cherimoya's emulated touchscreen. Changing them may result in undesirable behavior, such as the touchscreen partially or not working. You should only use this page if you know what you are doing.</source>
+        <translation>警告：本页设置会影响 Cherimoya 模拟触摸屏的内部机制。修改它们可能导致不良后果，例如触摸屏部分失灵或完全无法使用。只有在你清楚自己在做什么时，才应使用本页。</translation>
     </message>
 </context>
 <context>
@@ -6785,8 +6785,8 @@ Drag points to change position, or double-click table cells to edit values.</sou
     </message>
     <message>
         <location line="+8"/>
-        <source>Lichii Web Service</source>
-        <translation>Lichii Web 服务</translation>
+        <source>Cherimoya Web Service</source>
+        <translation>Cherimoya Web 服务</translation>
     </message>
 </context>
 <context>
@@ -6907,18 +6907,18 @@ Drag points to change position, or double-click table cells to edit values.</sou
     </message>
     <message>
         <location filename="../../src/lichii/deps_dialog.ui" line="+14"/>
-        <source>Lichii Dependencies</source>
-        <translation>Lichii 依赖</translation>
+        <source>Cherimoya Dependencies</source>
+        <translation>Cherimoya 依赖</translation>
     </message>
     <message>
         <location line="+58"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:28pt;"&gt;Lichii Dependencies&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:28pt;"&gt;Lichii 依赖&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:28pt;"&gt;Cherimoya Dependencies&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-size:28pt;"&gt;Cherimoya 依赖&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The projects that make Lichii possible&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;成就了 Lichii 的这些项目&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The projects that make Cherimoya possible&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;成就了 Cherimoya 的这些项目&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7813,8 +7813,8 @@ Debug Message: </source>
     </message>
     <message>
         <location filename="../../src/lichii/configuration/configure_hotkeys.cpp" line="-400"/>
-        <source>Exit Lichii</source>
-        <translation>退出 Lichii</translation>
+        <source>Exit Cherimoya</source>
+        <translation>退出 Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -7991,8 +7991,8 @@ Debug Message: </source>
     <name>MainWindow</name>
     <message>
         <location filename="../../src/lichii/main.ui" line="14"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
     <message>
         <location filename="../../src/lichii/main.ui" line="53"/>
@@ -8442,7 +8442,7 @@ Debug Message: </source>
     <message>
         <location filename="../../src/lichii/main_window.cpp" line="503"/>
         <source>Running a game</source>
-        <extracomment>TRANSLATORS: This string is shown to the user to explain why Lichii needs to prevent the computer from sleeping</extracomment>
+        <extracomment>TRANSLATORS: This string is shown to the user to explain why Cherimoya needs to prevent the computer from sleeping</extracomment>
         <translation>运行游戏</translation>
     </message>
     <message>
@@ -9378,18 +9378,18 @@ Would you like to bypass this and exit anyway?</source>
     </message>
     <message>
         <location line="+141"/>
-        <source>Your Nextendo session expired, so Lichii signed you out.</source>
-        <translation>你的 Nextendo 会话已过期，Lichii 已让你退出登录。</translation>
+        <source>Your Nextendo session expired, so Cherimoya signed you out.</source>
+        <translation>你的 Nextendo 会话已过期，Cherimoya 已让你退出登录。</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Your session was ended on nextendo.network, so Lichii signed you out.</source>
-        <translation>你的会话已在 nextendo.network 上结束，Lichii 已让你退出登录。</translation>
+        <source>Your session was ended on nextendo.network, so Cherimoya signed you out.</source>
+        <translation>你的会话已在 nextendo.network 上结束，Cherimoya 已让你退出登录。</translation>
     </message>
     <message>
         <location line="+4"/>
-        <source>Your Nextendo sign-in didn't allow online play, so Lichii signed you out.</source>
-        <translation>你的 Nextendo 登录未允许在线游玩，Lichii 已让你退出登录。</translation>
+        <source>Your Nextendo sign-in didn't allow online play, so Cherimoya signed you out.</source>
+        <translation>你的 Nextendo 登录未允许在线游玩，Cherimoya 已让你退出登录。</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -9541,8 +9541,8 @@ This setup isn't supported, so please don't open issues or ask for help about cr
     </message>
     <message>
         <location line="+1"/>
-        <source>Lichii could not allocate the game's memory. Close other applications and check that your system has enough available memory and paging-file space, then try again.</source>
-        <translation>Lichii 无法为游戏分配内存。请关闭其他程序，确认系统有足够的可用内存和页面文件空间，然后重试。</translation>
+        <source>Cherimoya could not allocate the game's memory. Close other applications and check that your system has enough available memory and paging-file space, then try again.</source>
+        <translation>Cherimoya 无法为游戏分配内存。请关闭其他程序，确认系统有足够的可用内存和页面文件空间，然后重试。</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -9753,8 +9753,8 @@ You can change this in Configure, Graphics, Advanced.</source>
     </message>
     <message>
         <location line="-38"/>
-        <source>This is a test or development build (%1) without a published release tag, so Lichii cannot compare it with published releases. Download a release from GitHub to get updates.</source>
-        <translation>这是测试或开发版本（%1），没有已发布的版本标签，因此 Lichii 无法与已发布版本比较。请从 GitHub 下载正式版本以获得更新。</translation>
+        <source>This is a test or development build (%1) without a published release tag, so Cherimoya cannot compare it with published releases. Download a release from GitHub to get updates.</source>
+        <translation>这是测试或开发版本（%1），没有已发布的版本标签，因此 Cherimoya 无法与已发布版本比较。请从 GitHub 下载正式版本以获得更新。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -9773,8 +9773,8 @@ You can change this in Configure, Graphics, Advanced.</source>
     </message>
     <message>
         <location line="+7"/>
-        <source>Could not check for updates: GitHub rate limit reached. Lichii will try again at the next start.</source>
-        <translation>无法检查更新：已达 GitHub 速率限制。Lichii 会在下次启动时再试。</translation>
+        <source>Could not check for updates: GitHub rate limit reached. Cherimoya will try again at the next start.</source>
+        <translation>无法检查更新：已达 GitHub 速率限制。Cherimoya 会在下次启动时再试。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -9853,8 +9853,8 @@ You can change this in Configure, Graphics, Advanced.</source>
     </message>
     <message>
         <location line="+3"/>
-        <source>This GPU lacks Vulkan features LSFG needs (Vulkan memory model and null descriptors). Lichii Optical Flow Frame Generation may still work.</source>
-        <translation>此 GPU 缺少 LSFG 需要的 Vulkan 特性（Vulkan 内存模型与 null 描述符）。Lichii 光流插帧或许仍可使用。</translation>
+        <source>This GPU lacks Vulkan features LSFG needs (Vulkan memory model and null descriptors). Cherimoya Optical Flow Frame Generation may still work.</source>
+        <translation>此 GPU 缺少 LSFG 需要的 Vulkan 特性（Vulkan 内存模型与 null 描述符）。Cherimoya 光流插帧或许仍可使用。</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -9878,8 +9878,8 @@ You can change this in Configure, Graphics, Advanced.</source>
     </message>
     <message>
         <location line="+5"/>
-        <source> NVIDIA DLSS Frame Generation can't run for this game or setup, so Lichii Optical Flow Frame Generation runs instead; the log says why.</source>
-        <translation> 此游戏或此配置无法运行 NVIDIA DLSS 插帧，因此改用 Lichii 光流插帧；具体原因见日志。</translation>
+        <source> NVIDIA DLSS Frame Generation can't run for this game or setup, so Cherimoya Optical Flow Frame Generation runs instead; the log says why.</source>
+        <translation> 此游戏或此配置无法运行 NVIDIA DLSS 插帧，因此改用 Cherimoya 光流插帧；具体原因见日志。</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -9903,20 +9903,20 @@ You can change this in Configure, Graphics, Advanced.</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Restart Lichii to apply the X11 backend.</source>
-        <translation>重启 Lichii 以应用 X11 后端。</translation>
+        <source>Restart Cherimoya to apply the X11 backend.</source>
+        <translation>重启 Cherimoya 以应用 X11 后端。</translation>
     </message>
     <message>
         <location line="+127"/>
-        <source>Are you sure you want to close Lichii?</source>
-        <translation>确定要关闭 Lichii 吗？</translation>
+        <source>Are you sure you want to close Cherimoya?</source>
+        <translation>确定要关闭 Cherimoya 吗？</translation>
     </message>
     <message>
         <location line="+116"/>
-        <source>The currently running application has requested Lichii to not exit.
+        <source>The currently running application has requested Cherimoya to not exit.
 
 Would you like to bypass this and exit anyway?</source>
-        <translation>当前运行的应用请求 Lichii 不要退出。
+        <translation>当前运行的应用请求 Cherimoya 不要退出。
 
 要忽略它并仍然退出吗？</translation>
     </message>
@@ -10017,10 +10017,10 @@ Would you like to bypass this and exit anyway?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Lichii found Nextendo sign-ins for %n profile(s) this NAND doesn't have. Profiles deleted in an older build left theirs behind.
+        <source>Cherimoya found Nextendo sign-ins for %n profile(s) this NAND doesn't have. Profiles deleted in an older build left theirs behind.
 
 Remove and sign out those sign-ins? Keep them if the profiles are in another NAND folder.</source>
-        <translation>Lichii 在这个 NAND 里找不到 %n 个账户档案对应的 Nextendo 登录。旧版本删除账户档案时把这些登录留了下来。
+        <translation>Cherimoya 在这个 NAND 里找不到 %n 个账户档案对应的 Nextendo 登录。旧版本删除账户档案时把这些登录留了下来。
 
 要移除并登出这些登录吗？如果这些账户档案在另一个 NAND 文件夹里，请保留它们。</translation>
     </message>
@@ -10335,8 +10335,8 @@ Proceed anyway?</source>
     </message>
     <message>
         <location line="+7"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -10992,19 +10992,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+43"/>
-        <source>Import an existing emulator profile into Lichii?
+        <source>Import an existing emulator profile into Cherimoya?
 Copy keeps the original profile unchanged and is recommended.
 Move retains a recovery backup and requires space for a full copy.
 Link shares settings and saves with the source emulator.
-Existing Lichii data is kept in backup directories, not merged or deleted.
+Existing Cherimoya data is kept in backup directories, not merged or deleted.
 
 Close the source emulator, then choose its profile below.
 Close this window to decide on the next launch.</source>
-        <translation>要把已有的模拟器配置导入 Lichii 吗？
+        <translation>要把已有的模拟器配置导入 Cherimoya 吗？
 「复制」会保持原配置不变，推荐使用。
 「移动」会保留一份恢复备份，并需要足够的空间做一次完整复制。
 「关联」与来源模拟器共用设置与存档。
-现有的 Lichii 数据会保存在备份目录里，不会被合并或删除。
+现有的 Cherimoya 数据会保存在备份目录里，不会被合并或删除。
 
 请先关闭来源模拟器，然后在下面选择它的配置。
 关闭此窗口可在下次启动时再决定。</translation>
@@ -11021,13 +11021,13 @@ Close this window to decide on the next launch.</source>
     </message>
     <message>
         <location line="+28"/>
-        <source>Lichii will use its own profile. Your old emulator data has not been changed.</source>
-        <translation>Lichii 将使用自己的配置。你原来的模拟器数据没有被改动。</translation>
+        <source>Cherimoya will use its own profile. Your old emulator data has not been changed.</source>
+        <translation>Cherimoya 将使用自己的配置。你原来的模拟器数据没有被改动。</translation>
     </message>
     <message>
         <location filename="../../src/lichii/main.cpp" line="+261"/>
-        <source>Lichii startup stopped</source>
-        <translation>Lichii 启动已中止</translation>
+        <source>Cherimoya startup stopped</source>
+        <translation>Cherimoya 启动已中止</translation>
     </message>
     <message>
         <location filename="../../src/lichii/nx_tools.cpp" line="-875"/>
@@ -12459,15 +12459,15 @@ By selecting &quot;From Eden&quot;, previous save data stored in Ryujinx will be
         <location line="+12"/>
         <source>Ryujinx save ID: %1
 
-Choose which save both emulators should use. Replaced saves are kept as backups. Close any running game in Lichii and Ryujinx before linking.</source>
+Choose which save both emulators should use. Replaced saves are kept as backups. Close any running game in Cherimoya and Ryujinx before linking.</source>
         <translation>Ryujinx 存档 ID：%1
 
-请选择两个模拟器共用哪一份存档。被替换的存档会保留为备份。关联之前，请先关闭 Lichii 与 Ryujinx 中正在运行的游戏。</translation>
+请选择两个模拟器共用哪一份存档。被替换的存档会保留为备份。关联之前，请先关闭 Cherimoya 与 Ryujinx 中正在运行的游戏。</translation>
     </message>
     <message>
         <location line="+14"/>
-        <source>From Lichii</source>
-        <translation>来自 Lichii</translation>
+        <source>From Cherimoya</source>
+        <translation>来自 Cherimoya</translation>
     </message>
 </context>
 <context>
@@ -12646,8 +12646,8 @@ Error code: %3</source>
     </message>
     <message>
         <location line="+63"/>
-        <source>Another Lichii window is already updating this installation.</source>
-        <translation>另一个 Lichii 窗口正在更新这个安装。</translation>
+        <source>Another Cherimoya window is already updating this installation.</source>
+        <translation>另一个 Cherimoya 窗口正在更新这个安装。</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -12690,10 +12690,10 @@ Restart now?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Lichii will close, install the update and start again. The previous version is kept, and your settings and data are not changed.
+        <source>Cherimoya will close, install the update and start again. The previous version is kept, and your settings and data are not changed.
 
 Restart now?</source>
-        <translation>Lichii 将关闭、安装更新并重新启动。旧版本会保留，你的设置与数据不会改变。
+        <translation>Cherimoya 将关闭、安装更新并重新启动。旧版本会保留，你的设置与数据不会改变。
 
 现在重启吗？</translation>
     </message>
@@ -12796,8 +12796,8 @@ Restart now?</source>
         <translation>预填值描述的是启动设置，而不是实测性能。请检查游玩过程中做过的改动。“未知”表示未采集。请勿粘贴日志、路径、密钥或私人信息。</translation>
     </message>
     <message>
-        <source>Lichii build</source>
-        <translation>Lichii 版本</translation>
+        <source>Cherimoya build</source>
+        <translation>Cherimoya 版本</translation>
     </message>
     <message>
         <source>Game version</source>
@@ -13462,8 +13462,8 @@ or click to browse</source>
         <translation>下载 NVIDIA DLSS</translation>
     </message>
     <message>
-        <source>Lichii will download %1 from NVIDIA's Streamline %2 release on GitHub into %3.&lt;br&gt;These files are NVIDIA's, under NVIDIA's licence terms below.</source>
-        <translation>Lichii 会把 %1 从 GitHub 上 NVIDIA 的 Streamline %2 发布包下载到 %3。&lt;br&gt;这些文件属于 NVIDIA，适用下方 NVIDIA 的许可条款。</translation>
+        <source>Cherimoya will download %1 from NVIDIA's Streamline %2 release on GitHub into %3.&lt;br&gt;These files are NVIDIA's, under NVIDIA's licence terms below.</source>
+        <translation>Cherimoya 会把 %1 从 GitHub 上 NVIDIA 的 Streamline %2 发布包下载到 %3。&lt;br&gt;这些文件属于 NVIDIA，适用下方 NVIDIA 的许可条款。</translation>
     </message>
     <message>
         <source>Accept and Download</source>
@@ -13520,8 +13520,8 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+14"/>
-        <source>Lichii is saving this moment: the log, your settings, a screenshot and the next frame with its shaders. Describe what went wrong and what you expected.</source>
-        <translation>Lichii 正在保存这一刻的状态：日志、你的设置、一张截图，以及带有着色器的下一帧。请描述出了什么问题、你原本期望是什么。</translation>
+        <source>Cherimoya is saving this moment: the log, your settings, a screenshot and the next frame with its shaders. Describe what went wrong and what you expected.</source>
+        <translation>Cherimoya 正在保存这一刻的状态：日志、你的设置、一张截图，以及带有着色器的下一帧。请描述出了什么问题、你原本期望是什么。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -13530,8 +13530,8 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+4"/>
-        <source>&lt;b&gt;Send this report privately to the Lichii maintainers&lt;/b&gt; (the log bot's /bug command or a direct message), not to a public channel or issue. It holds the game's textures and shaders from one frame. Your user name is removed from paths and online service settings are left out.</source>
-        <translation>&lt;b&gt;请把这份报告私下发给 Lichii 维护者&lt;/b&gt;（日志机器人的 /bug 命令或私信），不要发到公开频道或 issue。它包含游戏某一帧的纹理与着色器。路径中已移除你的用户名，在线服务设置也不会包含在内。</translation>
+        <source>&lt;b&gt;Send this report privately to the Cherimoya maintainers&lt;/b&gt; (the log bot's /bug command or a direct message), not to a public channel or issue. It holds the game's textures and shaders from one frame. Your user name is removed from paths and online service settings are left out.</source>
+        <translation>&lt;b&gt;请把这份报告私下发给 Cherimoya 维护者&lt;/b&gt;（日志机器人的 /bug 命令或私信），不要发到公开频道或 issue。它包含游戏某一帧的纹理与着色器。路径中已移除你的用户名，在线服务设置也不会包含在内。</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -13583,21 +13583,21 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+36"/>
-        <source>They improve performance for most games. Games with their own value for one of these settings in their per-game settings use the recommended value too; other per-game settings do not change. Lichii keeps your own settings, global and per-game, so you can go back at any time with Help &gt; Restore My Previous Settings.</source>
-        <translation>这些设置能提升大多数游戏的性能。若某个游戏在自己的专属设置里为其中某项设了值，也会改用推荐值；其他专属设置不会改变。Lichii 会保留你自己的全局与专属设置，你随时可以用「帮助 &gt; 恢复原设置」改回去。</translation>
+        <source>They improve performance for most games. Games with their own value for one of these settings in their per-game settings use the recommended value too; other per-game settings do not change. Cherimoya keeps your own settings, global and per-game, so you can go back at any time with Help &gt; Restore My Previous Settings.</source>
+        <translation>这些设置能提升大多数游戏的性能。若某个游戏在自己的专属设置里为其中某项设了值，也会改用推荐值；其他专属设置不会改变。Cherimoya 会保留你自己的全局与专属设置，你随时可以用「帮助 &gt; 恢复原设置」改回去。</translation>
     </message>
     <message>
         <location line="+20"/>
-        <source>Lichii now uses the recommended settings, in every game.</source>
-        <translation>Lichii 现在在所有游戏中都使用推荐设置。</translation>
+        <source>Cherimoya now uses the recommended settings, in every game.</source>
+        <translation>Cherimoya 现在在所有游戏中都使用推荐设置。</translation>
     </message>
 </context>
 <context>
     <name>WhatsNewDialog</name>
     <message>
         <location filename="../../src/lichii/whats_new_dialog.cpp" line="+178"/>
-        <source>What's new in Lichii</source>
-        <translation>Lichii 新功能</translation>
+        <source>What's new in Cherimoya</source>
+        <translation>Cherimoya 新功能</translation>
     </message>
     <message>
         <location line="+38"/>
@@ -13631,13 +13631,13 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+18"/>
-        <source>Lichii build %1</source>
-        <translation>Lichii 版本 %1</translation>
+        <source>Cherimoya build %1</source>
+        <translation>Cherimoya 版本 %1</translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Lichii</source>
-        <translation>Lichii</translation>
+        <source>Cherimoya</source>
+        <translation>Cherimoya</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -13719,8 +13719,8 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+8"/>
-        <source>Some thumbnails could not load because iiDB asked Lichii to wait.</source>
-        <translation>部分缩略图无法加载，因为 iiDB 要求 Lichii 稍后再试。</translation>
+        <source>Some thumbnails could not load because iiDB asked Cherimoya to wait.</source>
+        <translation>部分缩略图无法加载，因为 iiDB 要求 Cherimoya 稍后再试。</translation>
     </message>
     <message>
         <location line="+56"/>
@@ -13739,13 +13739,13 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+0"/>
-        <source>Icon in Lichii</source>
-        <translation>在 Lichii 中的图标</translation>
+        <source>Icon in Cherimoya</source>
+        <translation>在 Cherimoya 中的图标</translation>
     </message>
     <message>
         <location line="+18"/>
-        <source>The original is shown in proportion. Lichii crops and scales it to a 256 × 256 icon, just like Upload Icon.</source>
-        <translation>原图按比例显示。Lichii 会像「上传图标」那样，把它裁切并缩放到 256 × 256 的图标。</translation>
+        <source>The original is shown in proportion. Cherimoya crops and scales it to a 256 × 256 icon, just like Upload Icon.</source>
+        <translation>原图按比例显示。Cherimoya 会像「上传图标」那样，把它裁切并缩放到 256 × 256 的图标。</translation>
     </message>
     <message>
         <location line="+20"/>
@@ -13907,8 +13907,8 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+3"/>
-        <source>The key is available only until Lichii closes.</source>
-        <translation>该密钥仅在 Lichii 关闭前有效。</translation>
+        <source>The key is available only until Cherimoya closes.</source>
+        <translation>该密钥仅在 Cherimoya 关闭前有效。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -13922,13 +13922,13 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+5"/>
-        <source>Lichii couldn't save this key in Windows Credential Manager. It is available for this session only. Any saved key is unchanged.</source>
-        <translation>Lichii 无法把该密钥保存到 Windows 凭据管理器，它仅在本次会话中有效。已保存的密钥不受影响。</translation>
+        <source>Cherimoya couldn't save this key in Windows Credential Manager. It is available for this session only. Any saved key is unchanged.</source>
+        <translation>Cherimoya 无法把该密钥保存到 Windows 凭据管理器，它仅在本次会话中有效。已保存的密钥不受影响。</translation>
     </message>
     <message>
         <location line="+5"/>
-        <source>Lichii couldn't remove a saved key. Remove “Lichii/iiDB API Key” in Windows Credential Manager. Any key entered here is session-only.</source>
-        <translation>Lichii 无法删除已保存的密钥。请在 Windows 凭据管理器中删除「Lichii/iiDB API Key」。此处输入的密钥仅在本次会话有效。</translation>
+        <source>Cherimoya couldn't remove a saved key. Remove “Cherimoya/iiDB API Key” in Windows Credential Manager. Any key entered here is session-only.</source>
+        <translation>Cherimoya 无法删除已保存的密钥。请在 Windows 凭据管理器中删除「Cherimoya/iiDB API Key」。此处输入的密钥仅在本次会话有效。</translation>
     </message>
 </context>
 <context>
@@ -13995,8 +13995,8 @@ Would you like to manually select a portable folder to use?</source>
     </message>
     <message>
         <location line="+3"/>
-        <source>This game keeps its shaders in a format Lichii can't read, so none are prepared from the game files.</source>
-        <translation>此游戏的着色器采用了 Lichii 无法读取的格式，因此没有从游戏文件中准备任何着色器。</translation>
+        <source>This game keeps its shaders in a format Cherimoya can't read, so none are prepared from the game files.</source>
+        <translation>此游戏的着色器采用了 Cherimoya 无法读取的格式，因此没有从游戏文件中准备任何着色器。</translation>
     </message>
     <message>
         <location line="+2"/>

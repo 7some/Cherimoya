@@ -57,18 +57,18 @@ async function audit(page) {
 describe("words", () => {
   it("names builds from their release name and falls back to the tag", () => {
     assert.equal(buildName({ tag: "nightly-1", name: "Nightly · 22 Dec 2026 · 20:42 UTC" }), "Nightly 22 Dec");
-    assert.equal(buildName({ tag: "build-731", name: "Lichii 2026.12.2" }), "2026.12.2");
+    assert.equal(buildName({ tag: "build-731", name: "Cherimoya 2026.12.2" }), "2026.12.2");
     assert.equal(buildName({ tag: "build-731", name: "" }), "build-731");
     assert.equal(buildName({ tag: "build-771", name: "", channel: "dev" }), "Test build 771");
     const nightly = (d) => ({ tag: d, name: `Nightly · ${d} Dec 2026 · 00:41 UTC` });
     assert.equal(buildRange({ count: 2, first: nightly(22), last: nightly(23) }), "Nightly 22 Dec, 23 Dec");
-    assert.equal(buildRange({ count: 5, first: { tag: "build-731", name: "Lichii 2026.12.2" }, last: nightly(23) }), "2026.12.2 to nightly 23 Dec");
+    assert.equal(buildRange({ count: 5, first: { tag: "build-731", name: "Cherimoya 2026.12.2" }, last: nightly(23) }), "2026.12.2 to nightly 23 Dec");
   });
 
   it("shortens names without inventing any", () => {
     assert.equal(gpuName("NVIDIA GeForce RTX 4060 Laptop GPU"), "GeForce RTX 4060 Laptop");
     assert.equal(gpuName("Intel(R) Arc(TM) B580 Graphics"), "Intel Arc B580");
-    assert.equal(issueName("https://github.com/zortos293/lichii/issues/9001"), "lichii#9001");
+    assert.equal(issueName("https://github.com/7some/Cherimoya/issues/9001"), "Cherimoya#9001");
     assert.equal(issueName("javascript:alert(1)"), "");
     assert.equal(gameTile("0400C3F00006E000", "").short, "MKW");
     assert.equal(gameTile("0400000000000000", "The Legend of Zelda: Ocarina of Time").short, "LZOT");
@@ -77,7 +77,7 @@ describe("words", () => {
     assert.equal(gameTile("", "").short, "?");
   });
 
-  it("tells players the same as Lichii does", () => {
+  it("tells players the same as Cherimoya does", () => {
     const read = (players, channel = "nightly") => { const { title, detail } = playerWords({ answer: "", nightly: null, stable: null, reopened_in: null, ...players }, channel); return [title, detail].filter(Boolean).join(" / "); };
     const nightly = { tag: "nightly-0123456789", date: "2026-12-04T23:41:00Z" };
     const stable = { tag: "build-780", date: "2026-12-24T01:00:00Z" };
@@ -276,16 +276,16 @@ describe("dashboard with sample reports", () => {
     await button(page, "Open an issue").click();
     const dialog = page.getByRole("dialog");
     const href = await dialog.getByRole("link", { name: "Open it on GitHub" }).getAttribute("href");
-    assert.ok(href.startsWith("https://github.com/zortos293/lichii/issues/new?title="));
+    assert.ok(href.startsWith("https://github.com/7some/Cherimoya/issues/new?title="));
     assert.ok(!href.includes("LR-"));
     const link = dialog.getByLabel(/Then paste the link/);
-    await link.fill("https://evil.example/zortos293/lichii/issues/1");
+    await link.fill("https://evil.example/7some/Cherimoya/issues/1");
     await button(dialog, "Link this issue").click();
     await dialog.getByText("That is not a link to a GitHub issue").waitFor();
     await link.fill("#9002");
     await button(dialog, "Link this issue").click();
-    await page.getByRole("link", { name: "lichii#9002, linked" }).waitFor();
-    assert.equal((await api(server, `/problems/${id}`)).issue, "https://github.com/zortos293/lichii/issues/9002");
+    await page.getByRole("link", { name: "Cherimoya#9002, linked" }).waitFor();
+    assert.equal((await api(server, `/problems/${id}`)).issue, "https://github.com/7some/Cherimoya/issues/9002");
     await button(page, "Unlink").click();
     await page.getByText("No issue is linked.").waitFor();
     await done();
@@ -662,12 +662,12 @@ describe("hostile reports", () => {
     for (const viewport of [DESKTOP, PHONE]) {
       for (const path of paths) {
         const { page, done } = await open(server, path, { viewport });
-        assert.match(await page.title(), / · Lichii bug reports$/, path);
+        assert.match(await page.title(), / · Cherimoya bug reports$/, path);
         const added = await page.evaluate(() => ({
           scripts: document.querySelectorAll("script").length,
           markup: document.querySelectorAll("main b, main i, main script, main iframe, main object, main svg[onload], [onerror], [onload]").length,
           images: [...document.images].map((image) => image.getAttribute("src")).filter((src) => !/^\/(lichii\.png|api\/v1\/reports\/LR-[0-9A-Z-]+\/files\/)/.test(src)),
-          links: [...document.links].map((link) => link.href).filter((href) => !href.startsWith(location.origin) && !href.startsWith("https://github.com/zortos293/lichii/")),
+          links: [...document.links].map((link) => link.href).filter((href) => !href.startsWith(location.origin) && !href.startsWith("https://github.com/7some/Cherimoya/")),
           wide: document.documentElement.scrollWidth > innerWidth,
         }));
         assert.deepEqual(added, { scripts: 1, markup: 0, images: [], links: [], wide: false }, path);

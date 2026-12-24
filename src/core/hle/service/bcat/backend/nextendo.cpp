@@ -231,7 +231,7 @@ std::optional<Response> Download(u64 title_id, std::chrono::steady_clock::time_p
     client.set_follow_location(false);
     client.set_max_timeout(left);
     const httplib::Headers headers{
-        {"User-Agent", fmt::format("Lichii/{}", Common::g_build_version)},
+        {"User-Agent", fmt::format("Cherimoya/{}", Common::g_build_version)},
         {"X-Nextendo-Client-Id", Settings::values.nextendo_client_id.GetValue()},
     };
     Response response;

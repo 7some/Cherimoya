@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Exceptions the C++ library throws from inside itself must reach a handler for their type.

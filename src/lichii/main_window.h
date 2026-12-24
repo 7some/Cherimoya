@@ -427,6 +427,7 @@ private slots:
     void OnToggleAdaptingFilter();
     void OnConfigurePerGame();
     void OnOpenModStore();
+    void OnOpenRomConverto();
     void OnLoadAmiibo();
     void OnOpenRootDataFolder();
     void OnOpenNANDFolder();
@@ -653,7 +654,7 @@ private:
         QByteArray geometry;
         bool maximized = false;
         bool fullscreen = false;
-        Lichii::LibraryPlatform platform = Lichii::LibraryPlatform::All;
+        Cherimoya::LibraryPlatform platform = Cherimoya::LibraryPlatform::All;
         QString search_text;
         bool valid = false;
     } desktop_before_big_picture;
@@ -734,7 +735,7 @@ private:
     std::unique_ptr<QtConfig> config;
     bool per_game_auto_preset = false;
 
-    // Whether emulation is currently running in Lichii.
+    // Whether emulation is currently running in Cherimoya.
     bool emulation_running = false;
     std::optional<CompatibilityReporting::Session> report_session;
     bool boot_in_progress = false;
@@ -744,7 +745,7 @@ private:
     // Failsafe for a library scan that never finishes while a launch waits for it.
     QTimer boot_wait_timer;
     bool close_pending = false;
-    // The "Close Lichii?" card while it is shown (ConfirmClose)
+    // The "Close Cherimoya?" card while it is shown (ConfirmClose)
     QPointer<QDialog> close_confirmation;
     // The path to the game currently running
     QString current_game_path;

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii contributors
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "core/hle/service/sockets/numeric_name_info.h"

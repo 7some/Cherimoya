@@ -458,7 +458,7 @@ void NPad::RequestPadStateUpdate(Kernel::KernelCore& kernel, u64 aruid, Core::HI
         }
     }
 
-    // This function is unique to Lichii for the turbo buttons and motion to work properly
+    // This function is unique to Cherimoya for the turbo buttons and motion to work properly
     if (step_status) {
         controller.device->StatusUpdate();
     }

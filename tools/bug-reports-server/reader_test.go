@@ -113,7 +113,7 @@ func TestHostileZIPsAreRejected(t *testing.T) {
 		"no guide":            {makeZIP(entry{"bundle.json", "{}"}), "missing"},
 		"manifest elsewhere":  {makeZIP(entry{"README.md", ""}, entry{"x/bundle.json", "{}"}), "missing"},
 		"manifest not JSON":   {makeZIP(entry{"README.md", ""}, entry{"bundle.json", "{"}), "not valid JSON"},
-		"manifest not ours":   {makeZIP(entry{"README.md", ""}, entry{"bundle.json", `{"format":"x"}`}), "not from Lichii"},
+		"manifest not ours":   {makeZIP(entry{"README.md", ""}, entry{"bundle.json", `{"format":"x"}`}), "not from Cherimoya"},
 		"manifest too large":  {makeZIP(entry{"README.md", ""}, entry{"bundle.json", strings.Repeat(" ", 9<<20)}), "too large"},
 		"encrypted":           {patch(t, big, "zeros", func(r []byte) { r[8] |= 1 }), "encrypted"},
 		"unknown compression": {patch(t, big, "zeros", func(r []byte) { r[10] = 12 }), "compression"},
@@ -304,7 +304,7 @@ func TestFailureLines(t *testing.T) {
 		"GPU unresponsive: tick 7 not reached after 45 s":                           "gpu_stopped|The GPU stopped making progress",
 		"The GPU driver ran out of host memory building a pipeline. Close programs": "out_of_memory|Graphics driver ran out of memory",
 		"Emulated program broke execution! reason=0x00000000000001, info1=0x2":      "game_error|The game stopped itself with error 0x00000000000001",
-		"/a/b/block.cpp: unreachable Can't commit":                                  "unreachable|Lichii gave up in block.cpp",
+		"/a/b/block.cpp: unreachable Can't commit":                                  "unreachable|Cherimoya gave up in block.cpp",
 		"/a/b/block.cpp: assert x":                                                  "",
 	} {
 		got := ""

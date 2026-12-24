@@ -21,8 +21,8 @@ TEXT = [
     (r"(?<![A-Za-z0-9_])yuzu(?=/)", "lichii", QT),
     (r"(?<![A-Za-z0-9])yuzu_", "lichii_", QT),
     # Namespace, camel-case object names and prose.
-    (r"Yuzu", "Lichii", QT),
-    (r"(?<![A-Za-z0-9_])yuzu(?![A-Za-z0-9_])", "Lichii", QT),
+    (r"Yuzu", "Cherimoya", QT),
+    (r"(?<![A-Za-z0-9_])yuzu(?![A-Za-z0-9_])", "Cherimoya", QT),
 ]
 
 KEEP = [

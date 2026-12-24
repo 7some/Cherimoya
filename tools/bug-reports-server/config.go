@@ -25,7 +25,7 @@ const (
 	silentUpload      = time.Hour
 	partSlots         = 24
 	partsPerReport    = 2
-	defaultGitHubAPI  = "https://api.github.com/repos/zortos293/lichii"
+	defaultGitHubAPI  = "https://api.github.com/repos/7some/Cherimoya"
 )
 
 type config struct {

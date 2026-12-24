@@ -12,7 +12,7 @@ export function buildName(build) {
   const name = clean(build?.name);
   const nightly = /^Nightly · (\d{1,2} [A-Z][a-z]{2}) /.exec(name);
   if (nightly) return `Nightly ${nightly[1]}`;
-  const stable = /^Lichii ([\d.]+)/.exec(name);
+  const stable = /^Cherimoya ([\d.]+)/.exec(name);
   return stable ? stable[1] : clean(build?.tag) || "Unknown build";
 }
 
@@ -58,7 +58,7 @@ export const fixedIn = (problem, builds) =>
 
 export const STATUS = { new: ["New", "accent-light"], investigating: ["In progress", "purple"], fixed: ["Fixed", "success"], ignored: ["Ignored", "secondary"] };
 
-/** What Lichii tells a player, for a preview. Its own words are in src/lichii/report_status.cpp. */
+/** What Cherimoya tells a player, for a preview. Its own words are in src/lichii/report_status.cpp. */
 export function playerWords({ status, answer, nightly, stable, reopened_in: back }, channel) {
   const name = (build) => (build.tag.startsWith("build-") ? `build ${build.tag.slice(6)}` : build.date ? `nightly ${new Date(build.date).toUTCString().slice(5, 11).replace(/^0/, "")}` : build.tag.replace("-", " "));
   const words = (title, detail, icon, tone) => ({ title, detail, icon, tone });

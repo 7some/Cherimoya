@@ -25,7 +25,7 @@ private:
     std::array<DataWidget*, 5> rows{};
 };
 
-/// One kind of Lichii data in the storage card: its size, a bar of its share and the buttons
+/// One kind of Cherimoya data in the storage card: its size, a bar of its share and the buttons
 /// that open, export, import and clear it.
 class DataWidget : public QWidget {
     Q_OBJECT

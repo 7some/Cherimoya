@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -37,7 +37,7 @@ class TestClientFrameWindow final : public QWidget {
 public:
     explicit TestClientFrameWindow(QWidget* parent = nullptr) : QWidget(parent) {
         setAttribute(Qt::WA_OpaquePaintEvent);
-        setWindowTitle(QStringLiteral("Lichii Frame Test"));
+        setWindowTitle(QStringLiteral("Cherimoya Frame Test"));
         Spotlight::UseClientFrame(this);
 
         auto* root = new QVBoxLayout(this);
@@ -229,14 +229,14 @@ LRESULT CALLBACK UnprotectedBaselineWndProc(HWND hwnd, UINT msg, WPARAM wparam, 
 
 void ProbeBaselineWin10Artifact(int width, int height, const QRect& line_band,
                                 const QRect& button_band) {
-    constexpr wchar_t ClassName[] = L"LichiiUnprotectedFrameProbe";
+    constexpr wchar_t ClassName[] = L"CherimoyaUnprotectedFrameProbe";
     WNDCLASSW wc{};
     wc.lpfnWndProc = UnprotectedBaselineWndProc;
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.lpszClassName = ClassName;
     RegisterClassW(&wc);
 
-    HWND hwnd = CreateWindowExW(0, ClassName, L"Lichii Baseline Probe", WS_OVERLAPPEDWINDOW, 100,
+    HWND hwnd = CreateWindowExW(0, ClassName, L"Cherimoya Baseline Probe", WS_OVERLAPPEDWINDOW, 100,
                                 100, width, height, nullptr, nullptr, wc.hInstance, nullptr);
     if (!hwnd) {
         UnregisterClassW(ClassName, wc.hInstance);
@@ -257,7 +257,7 @@ void ProbeBaselineWin10Artifact(int width, int height, const QRect& line_band,
     SendMessageW(hwnd, WM_NCPAINT, 1, 0);
     SendMessageW(hwnd, WM_NCACTIVATE, TRUE, 0);
     SendMessageW(hwnd, TestWmNcUahDrawCaption, DC_ACTIVE | DC_TEXT | DC_ICON | DC_GRADIENT, 0);
-    SetWindowTextW(hwnd, L"Lichii Baseline Updated");
+    SetWindowTextW(hwnd, L"Cherimoya Baseline Updated");
 
     const QImage shot = CaptureWindowDC(hwnd);
     if (!shot.isNull()) {
@@ -380,7 +380,7 @@ private slots:
             static_cast<LRESULT>(0));
         QCOMPARE(SendMessageW(hwnd, TestWmNcUahDrawFrame, 0, 0), static_cast<LRESULT>(0));
 
-        const QString updated_title = QStringLiteral("Lichii Updated Title");
+        const QString updated_title = QStringLiteral("Cherimoya Updated Title");
         window.setWindowTitle(updated_title);
         std::array<wchar_t, 128> title_buf{};
         const int copied =

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -16,12 +16,12 @@ class QRect;
 namespace ConsoleBadge {
 
 /// The chip's size; the compact one is for artwork too small for the full one.
-QSize Size(Lichii::LibraryPlatform console, bool compact);
+QSize Size(Cherimoya::LibraryPlatform console, bool compact);
 
 /// The console's name for tooltips and screen readers.
-QString Name(Lichii::LibraryPlatform console);
+QString Name(Cherimoya::LibraryPlatform console);
 
 /// Paints the chip in a rect of either Size.
-void Paint(QPainter& painter, const QRect& rect, Lichii::LibraryPlatform console);
+void Paint(QPainter& painter, const QRect& rect, Cherimoya::LibraryPlatform console);
 
 } // namespace ConsoleBadge

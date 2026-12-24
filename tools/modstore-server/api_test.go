@@ -132,7 +132,7 @@ func TestDemoCatalogAndDownload(t *testing.T) {
 	m := parse[modDetail](t, api.get("/api/v1/mods/"+list.Mods[0].ID, 200))
 	if len(m.Versions) != 1 || !reflect.DeepEqual(m.TitleIDs, []string{"0400C3F00006E000"}) ||
 		m.Versions[0].GameVersion != demoGameVersion || m.Versions[0].BuildID != demoBuildID ||
-		m.Versions[0].MinLichiiBuild != "build-1" || m.Status != "" {
+		m.Versions[0].MinCherimoyaBuild != "build-1" || m.Status != "" {
 		t.Fatalf("unexpected demo detail: %#v", m)
 	}
 	imageData, h := api.request("GET", api.public, *m.PreviewURL, "", "", nil, 200)
@@ -179,7 +179,7 @@ func TestDemoCatalogAndDownload(t *testing.T) {
 		}
 	}
 	marker, err := os.ReadFile(filepath.Join(install, "romfs", "lichii-modstore-"+m.ID+"-marker.txt"))
-	if err != nil || string(marker) != "Inert Lichii Mod Store test marker.\n" {
+	if err != nil || string(marker) != "Inert Cherimoya Mod Store test marker.\n" {
 		t.Fatal("demo marker did not install at the expected fixture path")
 	}
 	api.put("/mods/"+m.ID+"/status", `{"status":"rejected"}`, 204)
@@ -224,7 +224,7 @@ func TestPrivateModerationAndMultipleTargets(t *testing.T) {
 	oneBody, _ := api.request("PUT", api.admin, oneURL, api.token, "application/zip", zipBody.Bytes(), 201)
 	one := parse[version](t, oneBody)
 	if one.Status != "pending" || one.BuildID != strings.ToUpper(q.Get("build_id")) ||
-		one.GameVersion != "1.0.2" || one.MinLichiiBuild != "build-401" || one.TitleID != "040074A01BF12000" {
+		one.GameVersion != "1.0.2" || one.MinCherimoyaBuild != "build-401" || one.TitleID != "040074A01BF12000" {
 		t.Fatalf("unexpected uploaded compatibility: %#v", one)
 	}
 	api.request("PUT", api.admin, oneURL, api.token, "application/zip", zipBody.Bytes(), 409)

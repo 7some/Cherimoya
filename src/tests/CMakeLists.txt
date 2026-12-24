@@ -659,11 +659,11 @@ target_link_libraries(log_file_lock_tests PRIVATE common Catch2::Catch2WithMain)
 add_test(NAME log_file_lock_parents
     COMMAND log_file_lock_tests "The log folder is created with its missing parents")
 add_test(NAME log_file_lock_live
-    COMMAND log_file_lock_tests "A second Lichii leaves a log another one still writes")
+    COMMAND log_file_lock_tests "A second Cherimoya leaves a log another one still writes")
 add_test(NAME log_file_lock_third
-    COMMAND log_file_lock_tests "A third Lichii takes the next free log")
+    COMMAND log_file_lock_tests "A third Cherimoya takes the next free log")
 add_test(NAME log_file_lock_full
-    COMMAND log_file_lock_tests "A Lichii that finds every log held keeps no log file")
+    COMMAND log_file_lock_tests "A Cherimoya that finds every log held keeps no log file")
 # The live cases wait for child processes: fail instead of hanging the run if one never ends.
 set_tests_properties(log_file_lock_parents log_file_lock_live log_file_lock_third
     log_file_lock_full PROPERTIES TIMEOUT 60)

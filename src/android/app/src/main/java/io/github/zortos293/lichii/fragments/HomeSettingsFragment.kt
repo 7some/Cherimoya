@@ -30,7 +30,7 @@ import androidx.recyclerview.widget.ConcatAdapter
 import io.github.zortos293.lichii.HomeNavigationDirections
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.adapters.HomeSettingAdapter
 import io.github.zortos293.lichii.databinding.FragmentHomeSettingsBinding
 import io.github.zortos293.lichii.features.DocumentProvider
@@ -236,7 +236,7 @@ class HomeSettingsFragment : Fragment() {
                                 )
                             } else {
                                 val failedNames = result.joinToString("\n")
-                                val errorMessage = LichiiApplication.appContext.getString(
+                                val errorMessage = CherimoyaApplication.appContext.getString(
                                     R.string.verification_failed_for,
                                     failedNames
                                 )

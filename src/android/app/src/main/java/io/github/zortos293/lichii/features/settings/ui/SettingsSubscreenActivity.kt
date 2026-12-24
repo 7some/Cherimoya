@@ -17,7 +17,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.navArgs
 import com.google.android.material.color.MaterialColors
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.ActivitySettingsBinding
 import io.github.zortos293.lichii.utils.DirectoryInitialization
 import io.github.zortos293.lichii.utils.FullscreenHelper
@@ -45,7 +45,7 @@ class SettingsSubscreenActivity : AppCompatActivity() {
     private val args by navArgs<SettingsSubscreenActivityArgs>()
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(LichiiApplication.applyLanguage(base))
+        super.attachBaseContext(CherimoyaApplication.applyLanguage(base))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

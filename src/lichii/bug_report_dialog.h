@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -29,7 +29,7 @@ namespace BugReports {
 struct SentReport;
 }
 
-/// The Report a Bug panel in the corner of the game (Paper: 08 · Lichii · Ctrl+F12): the
+/// The Report a Bug panel in the corner of the game (Paper: 08 · Cherimoya · Ctrl+F12): the
 /// screenshot, one optional line of text and Send, or Save in a build without a report server. The
 /// game goes on behind it.
 class BugReportDialog final : public Spotlight::Dialog {
@@ -79,7 +79,7 @@ private:
     QPoint placed;
 };
 
-/// The small card that follows a report (Paper: 09 · Lichii · Ctrl+F12, sent). It never takes the
+/// The small card that follows a report (Paper: 09 · Cherimoya · Ctrl+F12, sent). It never takes the
 /// focus from the game.
 class BugReportCard final : public QWidget {
     Q_OBJECT
@@ -95,7 +95,7 @@ public:
     void ShowSaved(const QString& text);
     void ShowCancelled();
     void ShowFailed(const QString& text, bool can_retry);
-    /// An automatic report that goes in a few seconds (Paper: 10 · Lichii · After a crash).
+    /// An automatic report that goes in a few seconds (Paper: 10 · Cherimoya · After a crash).
     void ShowReporting(const QString& what_happened, int seconds);
     void ShowReported(const QString& what_was_reported, const QString& id);
 

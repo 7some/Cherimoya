@@ -68,7 +68,7 @@ def bundle_files():
         "mod_files.json": "[]",
         "refused_shaders.json": json.dumps({"complete": True, "shaders": []}),
         "screenshot.png": b"\x89PNG fake",
-        "logs/eden_log.txt": "Lichii Version: Lichii build-177 | nx2-build-177\n",
+        "logs/eden_log.txt": "Cherimoya Version: Cherimoya build-177 | nx2-build-177\n",
         "frame/manifest.jsonl": "\n".join(json.dumps(e) for e in [
             {"kind": "frame", "frame": 51234, "seconds": 60},
             {"kind": "pass", "name": "0001_pass0_rt0", "pass": 0, "slot": 0, "first_draw": 0, "draw_count": 2,
@@ -160,10 +160,10 @@ class BundleIndexTest(unittest.TestCase):
         write_zip(plain, {"eden_log.txt": "log"})
         result = self.run_cli(plain)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("not a Lichii bug bundle", result.stderr)
+        self.assertIn("not a Cherimoya bug bundle", result.stderr)
         other = self.dir / "other.zip"
         write_zip(other, {"bundle.json": json.dumps({"format": "something-else"})})
-        self.assertIn("not a Lichii bug bundle", self.run_cli(other).stderr)
+        self.assertIn("not a Cherimoya bug bundle", self.run_cli(other).stderr)
         self.assertFalse((self.dir / "logs").exists())
 
 

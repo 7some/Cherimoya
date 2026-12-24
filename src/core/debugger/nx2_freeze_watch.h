@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -22,7 +22,7 @@ enum class FreezeKind {
     Freeze,
     /// The game showed none since the last loading step
     NoFirstFrame,
-    /// Lichii's window doesn't react
+    /// Cherimoya's window doesn't react
     UiFreeze,
 };
 

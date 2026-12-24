@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -20,7 +20,7 @@ namespace Core::Nx2Debug {
 /// player or the PC chose (names, paths, addresses).
 [[nodiscard]] bool IsPrivateSetting(const Settings::BasicSetting& setting);
 
-/// Replaces the PC's user name, the folder name after Users or home in any path, and the Lichii
+/// Replaces the PC's user name, the folder name after Users or home in any path, and the Cherimoya
 /// user name and console name when the player chose them.
 [[nodiscard]] std::string Redact(std::string text);
 

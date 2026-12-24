@@ -1,4 +1,4 @@
-# Lichii Mod Store server
+# Cherimoya Mod Store server
 
 This standalone service serves a moderated catalog from SQLite and a directory of
 local files. The server does not fetch, proxy or rehost third-party files or

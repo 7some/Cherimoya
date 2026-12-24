@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """Player-facing labels for release-binaries. Tags remain the updater's identity."""
@@ -11,8 +11,8 @@ import sys
 from datetime import datetime
 
 
-STABLE_TITLE = re.compile(r"Lichii ([0-9]{4}\.(?:0[1-9]|1[012]))\.([1-9][0-9]*)")
-LEGACY_TITLE = re.compile(r"(?:Lichii|Eglantine) .+ build [0-9]+ \([0-9a-f]{7}\)")
+STABLE_TITLE = re.compile(r"Cherimoya ([0-9]{4}\.(?:0[1-9]|1[012]))\.([1-9][0-9]*)")
+LEGACY_TITLE = re.compile(r"(?:Cherimoya|Eglantine) .+ build [0-9]+ \([0-9a-f]{7}\)")
 
 
 def stable_label(number, month, releases):
@@ -34,7 +34,7 @@ def stable_label(number, month, releases):
             return ""
     if newest >= int(number) or sorted(ordinals) != list(range(1, len(ordinals) + 1)):
         return ""
-    return f"Lichii {month}.{len(ordinals) + 1}"
+    return f"Cherimoya {month}.{len(ordinals) + 1}"
 
 
 def api(path, *args):

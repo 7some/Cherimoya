@@ -207,7 +207,7 @@ struct FeatureStruct {
     const char* extension;
 };
 
-// Lichii enables these when the device has them. Promoted features come from the Vulkan 1.1-1.3
+// Cherimoya enables these when the device has them. Promoted features come from the Vulkan 1.1-1.3
 // structures, which must not be chained next to the extension structures they replace.
 constexpr FeatureStruct feature_structs[] = {
     {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES, nullptr},
@@ -289,7 +289,7 @@ std::string FileName(std::string text) {
 
 // The Shader::HostTranslateInfo and Shader::Profile fields PipelineCache's constructor
 // (vk_pipeline_cache.cpp) and Vulkan::Device take from this device, as shader-sweep's
-// --device-profile JSON. Lichii's other device workarounds don't touch RADV.
+// --device-profile JSON. Cherimoya's other device workarounds don't touch RADV.
 template <typename HasExtension>
 void PrintProfile(VkPhysicalDevice physical, const HasExtension& has_extension) {
     VkPhysicalDeviceShaderQuadControlFeaturesKHR quad_control{
@@ -523,7 +523,7 @@ int main(int argc, char** argv) {
     }
     FN(vkGetPhysicalDeviceFeatures2)(physical, &features);
 
-    // Lichii keeps robustBufferAccess and nullDescriptor but turns robustness2's access checks
+    // Cherimoya keeps robustBufferAccess and nullDescriptor but turns robustness2's access checks
     // off (Device::Device, VK_EXT_robustness2).
     if (!desc.robust_buffer_access) {
         features.features.robustBufferAccess = VK_FALSE;

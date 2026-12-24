@@ -16,7 +16,7 @@ import java.io.InputStream
 import java.net.URLDecoder
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.DocumentProvider
 import io.github.zortos293.lichii.model.MinimalDocumentFile
 import io.github.zortos293.lichii.model.TaskState
@@ -35,7 +35,7 @@ object FileUtil {
     const val APPLICATION_OCTET_STREAM = "application/octet-stream"
     const val TEXT_PLAIN = "text/plain"
 
-    private val context get() = LichiiApplication.appContext
+    private val context get() = CherimoyaApplication.appContext
 
     /**
      * Create a file from directory with filename.
@@ -207,7 +207,7 @@ object FileUtil {
             )
         }
 
-        val resolver = LichiiApplication.appContext.contentResolver
+        val resolver = CherimoyaApplication.appContext.contentResolver
         val columns = arrayOf(
             DocumentsContract.Document.COLUMN_DISPLAY_NAME
         )
@@ -453,10 +453,10 @@ object FileUtil {
             val newFile = File(file, it.name!!)
             if (it.isDirectory) {
                 newFile.mkdirs()
-                DocumentFile.fromTreeUri(LichiiApplication.appContext, it.uri)?.copyFilesTo(newFile)
+                DocumentFile.fromTreeUri(CherimoyaApplication.appContext, it.uri)?.copyFilesTo(newFile)
             } else {
                 val inputStream =
-                    LichiiApplication.appContext.contentResolver.openInputStream(it.uri)
+                    CherimoyaApplication.appContext.contentResolver.openInputStream(it.uri)
                 BufferedInputStream(inputStream).use { bos ->
                     if (!newFile.exists()) {
                         newFile.createNewFile()
@@ -530,17 +530,17 @@ object FileUtil {
         String(stream.readBytes(), StandardCharsets.UTF_8)
 
     fun DocumentFile.inputStream(): InputStream =
-        LichiiApplication.appContext.contentResolver.openInputStream(uri)!!
+        CherimoyaApplication.appContext.contentResolver.openInputStream(uri)!!
 
     fun DocumentFile.outputStream(): OutputStream =
-        LichiiApplication.appContext.contentResolver.openOutputStream(uri)!!
+        CherimoyaApplication.appContext.contentResolver.openOutputStream(uri)!!
 
     fun Uri.inputStream(): InputStream =
-        LichiiApplication.appContext.contentResolver.openInputStream(this)!!
+        CherimoyaApplication.appContext.contentResolver.openInputStream(this)!!
 
     fun Uri.outputStream(): OutputStream =
-        LichiiApplication.appContext.contentResolver.openOutputStream(this)!!
+        CherimoyaApplication.appContext.contentResolver.openOutputStream(this)!!
 
     fun Uri.asDocumentFile(): DocumentFile? =
-        DocumentFile.fromSingleUri(LichiiApplication.appContext, this)
+        DocumentFile.fromSingleUri(CherimoyaApplication.appContext, this)
 }

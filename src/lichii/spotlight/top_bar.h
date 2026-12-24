@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -130,7 +130,7 @@ public:
 
     QSize minimumSizeHint() const override;
     void SetFormFactor(BigPictureFormFactor factor, qreal tv_scale = 1.0);
-    void SetPlatform(Lichii::LibraryPlatform platform);
+    void SetPlatform(Cherimoya::LibraryPlatform platform);
     void CyclePlatform(int delta);
     /// There is something new in the settings.
     void SetSettingsDot(bool on);
@@ -144,7 +144,7 @@ public:
     }
 
 signals:
-    void PlatformChanged(Lichii::LibraryPlatform platform);
+    void PlatformChanged(Cherimoya::LibraryPlatform platform);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;

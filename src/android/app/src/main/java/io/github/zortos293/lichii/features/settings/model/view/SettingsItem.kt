@@ -8,7 +8,7 @@ package io.github.zortos293.lichii.features.settings.model.view
 import androidx.annotation.StringRes
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.features.input.NativeInput
 import io.github.zortos293.lichii.features.input.model.NpadStyleIndex
 import io.github.zortos293.lichii.features.settings.model.AbstractBooleanSetting
@@ -51,14 +51,14 @@ abstract class SettingsItem(
 
     val title: String by lazy {
         if (titleId != 0) {
-            return@lazy LichiiApplication.appContext.getString(titleId)
+            return@lazy CherimoyaApplication.appContext.getString(titleId)
         }
         return@lazy titleString
     }
 
     val description: String by lazy {
         if (descriptionId != 0) {
-            return@lazy LichiiApplication.appContext.getString(descriptionId)
+            return@lazy CherimoyaApplication.appContext.getString(descriptionId)
         }
         return@lazy descriptionString
     }

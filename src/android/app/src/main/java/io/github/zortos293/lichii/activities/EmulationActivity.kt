@@ -46,7 +46,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.preference.PreferenceManager
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.ActivityEmulationBinding
 import io.github.zortos293.lichii.dialogs.NetPlayDialog
 import io.github.zortos293.lichii.features.input.NativeInput
@@ -109,7 +109,7 @@ class EmulationActivity : AppCompatActivity(), SensorEventListener, InputManager
     }
 
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(LichiiApplication.applyLanguage(base))
+        super.attachBaseContext(CherimoyaApplication.applyLanguage(base))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -191,7 +191,7 @@ class EmulationActivity : AppCompatActivity(), SensorEventListener, InputManager
         foregroundService = Intent(this, ForegroundService::class.java)
         startForegroundService(foregroundService)
 
-        val preferences = PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+        val preferences = PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
         if (!preferences.getBoolean(Settings.PREF_MEMORY_WARNING_SHOWN, false)) {
             if (MemoryUtil.isLessThan(MemoryUtil.REQUIRED_MEMORY, MemoryUtil.totalMemory)) {
                 Toast.makeText(

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <cstdlib>
@@ -83,7 +83,7 @@ TEST_CASE("A lost graphics device leaves a record", "[common][crash_record]") {
 }
 
 #if defined(__linux__) && defined(__x86_64__)
-TEST_CASE("A breakpoint still ends Lichii", "[common][crash_record]") {
+TEST_CASE("A breakpoint still ends Cherimoya", "[common][crash_record]") {
     const std::string record = RecordOf("trap");
     INFO(record);
     CHECK(Has(record, "code SIGTRAP\n"));

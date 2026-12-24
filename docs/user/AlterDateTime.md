@@ -1,6 +1,6 @@
 # Setting a Custom Date/Time
 
-Use this guide when you want to modify the Date or Time that Lichii reports to games (for example, to test date-based events or skip wait timers).
+Use this guide when you want to modify the Date or Time that Cherimoya reports to games (for example, to test date-based events or skip wait timers).
 
 ## Steps
 

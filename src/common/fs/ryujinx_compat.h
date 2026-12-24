@@ -27,7 +27,7 @@ std::filesystem::path GetKvdbPath(const std::filesystem::path& root);
 IMENReadResult ReadRyujinxSaves(const std::filesystem::path& root, u64 program_id, u128 lichii_user,
                                 u128 ryujinx_user, std::vector<RyujinxSave>& saves);
 
-enum class RyujinxSaveOperation { FromRyujinx, FromLichii, Unlink };
+enum class RyujinxSaveOperation { FromRyujinx, FromCherimoya, Unlink };
 
 struct RyujinxSaveResult {
     std::string error;

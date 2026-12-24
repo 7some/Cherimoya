@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Lichii.Splash.Main" parent="Theme.SplashScreen">
+    <style name="Theme.Cherimoya.Splash.Main" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/panorama_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/panorama_splash</item>
-        <item name="postSplashScreenTheme">@style/Theme.Lichii.Panorama</item>
+        <item name="postSplashScreenTheme">@style/Theme.Cherimoya.Panorama</item>
         <item name="android:statusBarColor">@color/panorama_background</item>
         <item name="android:navigationBarColor">@color/panorama_background</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
 
-    <style name="Theme.Lichii.Main" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Cherimoya.Main" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/panorama_background</item>
         <item name="colorError">@color/lichii_error</item>
         <item name="colorErrorContainer">@color/lichii_errorContainer</item>
@@ -22,17 +22,17 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
-        <item name="sliderStyle">@style/LichiiSlider</item>
+        <item name="sliderStyle">@style/CherimoyaSlider</item>
 
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
 
         <item name="android:enforceStatusBarContrast">false</item>
         <item name="android:enforceNavigationBarContrast">false</item>
         <!-- Popup menu theme -->
-        <item name="popupMenuStyle">@style/LichiiPopupMenu</item>
+        <item name="popupMenuStyle">@style/CherimoyaPopupMenu</item>
     </style>
 
-    <style name="Theme.Lichii.Panorama" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Cherimoya.Panorama" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:windowBackground">@color/panorama_background</item>
         <item name="android:colorBackground">@color/panorama_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -64,11 +64,11 @@
         <item name="android:textColorPrimary">@color/panorama_text</item>
         <item name="android:textColorSecondary">@color/panorama_settings_secondary</item>
         <item name="materialAlertDialogTheme">@style/PanoramaDialog</item>
-        <item name="popupMenuStyle">@style/LichiiPopupMenu</item>
-        <item name="sliderStyle">@style/LichiiSlider</item>
+        <item name="popupMenuStyle">@style/CherimoyaPopupMenu</item>
+        <item name="sliderStyle">@style/CherimoyaSlider</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Blue" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Blue" parent="Theme.Cherimoya.Main">
         <!-- Blue theme colors -->
         <item name="colorPrimary">@color/lichii_primary_blue</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_blue</item>
@@ -93,10 +93,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_blue</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_blue</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Blue</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Blue</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Red" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Red" parent="Theme.Cherimoya.Main">
         <!-- Red theme colors -->
         <item name="colorPrimary">@color/lichii_primary_red</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_red</item>
@@ -121,10 +121,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_red</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_red</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Red</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Red</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Green" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Green" parent="Theme.Cherimoya.Main">
         <!-- Green theme colors -->
         <item name="colorPrimary">@color/lichii_primary_green</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_green</item>
@@ -149,10 +149,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_green</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_green</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Green</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Green</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Orange" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Orange" parent="Theme.Cherimoya.Main">
         <!-- Orange theme colors -->
         <item name="colorPrimary">@color/lichii_primary_orange</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_orange</item>
@@ -177,10 +177,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_orange</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_orange</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Orange</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Orange</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Yellow" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Yellow" parent="Theme.Cherimoya.Main">
         <!-- Yellow theme colors -->
         <item name="colorPrimary">@color/lichii_primary_yellow</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_yellow</item>
@@ -205,10 +205,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_yellow</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_yellow</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Yellow</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Yellow</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Violet" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Violet" parent="Theme.Cherimoya.Main">
         <!-- Violet theme colors -->
         <item name="colorPrimary">@color/lichii_primary_violet</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_violet</item>
@@ -233,10 +233,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_violet</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_violet</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Violet</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Violet</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Cyan" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Cyan" parent="Theme.Cherimoya.Main">
         <!-- Cyan theme colors -->
         <item name="colorPrimary">@color/lichii_primary_cyan</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_cyan</item>
@@ -261,10 +261,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_cyan</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_cyan</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Cyan</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Cyan</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Gray" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Gray" parent="Theme.Cherimoya.Main">
         <!-- Gray Theme Colors -->
         <item name="colorPrimary">@color/lichii_primary_gray</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_gray</item>
@@ -289,10 +289,10 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_gray</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_gray</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.Gray</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.Gray</item>
     </style>
 
-    <style name="Theme.Lichii.Main.Pink" parent="Theme.Lichii.Main">
+    <style name="Theme.Cherimoya.Main.Pink" parent="Theme.Cherimoya.Main">
         <!-- Pink Theme Colors -->
         <item name="colorPrimary">@color/lichii_primary_pink</item>
         <item name="colorOnPrimary">@color/lichii_onPrimary_pink</item>
@@ -317,7 +317,7 @@
         <item name="colorSurfaceInverse">@color/lichii_inverseSurface_pink</item>
         <item name="colorPrimaryInverse">@color/lichii_inversePrimary_pink</item>
 
-        <item name="materialAlertDialogTheme">@style/LichiiMaterialDialog.PINK</item>
+        <item name="materialAlertDialogTheme">@style/CherimoyaMaterialDialog.PINK</item>
     </style>
 
 </resources>

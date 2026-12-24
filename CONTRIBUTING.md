@@ -1,7 +1,7 @@
 # Contributing
 
-Lichii is developed in this fork. Open issues and pull requests on
-[zortos293/Lichii](https://github.com/zortos293/Lichii).
+Cherimoya is developed in this fork. Open issues and pull requests on
+[7some/Cherimoya](https://github.com/7some/Cherimoya).
 
 See the [build guide](docs/Build.md) for your platform and the
 [coding guidelines](docs/Coding.md) for technical guidance. Keep changes focused,

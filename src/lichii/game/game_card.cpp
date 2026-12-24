@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -295,8 +295,8 @@ QRect GameCard::OnlineBadgeRect(const QRect& tile, u64 program_id, bool favorite
 }
 
 QRect GameCard::ConsoleBadgeRect(const QRect& cell, const QModelIndex& index) const {
-    const auto console = Lichii::PlatformOf(index);
-    if (!console_badges || console == Lichii::LibraryPlatform::All) {
+    const auto console = Cherimoya::PlatformOf(index);
+    if (!console_badges || console == Cherimoya::LibraryPlatform::All) {
         return {};
     }
     const QRect tile = CardRect(cell, index);
@@ -340,7 +340,7 @@ QString GameCard::ToolTip(const QPoint& point, const QRect& cell, const QModelIn
         return Spotlight::OnlineBadgeToolTip(program_id);
     }
     if (ConsoleBadgeRect(cell, index).contains(point)) {
-        return ConsoleBadge::Name(Lichii::PlatformOf(index));
+        return ConsoleBadge::Name(Cherimoya::PlatformOf(index));
     }
     if (FolderBadgeRect(cell, index, true).contains(point)) {
         return FolderBadge::ToolTip(index);
@@ -460,7 +460,7 @@ void GameCard::paint(QPainter* painter, const QStyleOptionViewItem& option,
     const QRect online = OnlineBadgeRect(tile, program_id, favorite);
     PaintOnlineBadge(*painter, online, program_id);
     const QRect console = ConsoleBadgeRect(option.rect, index);
-    ConsoleBadge::Paint(*painter, console, Lichii::PlatformOf(index));
+    ConsoleBadge::Paint(*painter, console, Cherimoya::PlatformOf(index));
     FolderBadge::Paint(*painter, FolderBadgeRect(option.rect, index, hover),
                        FolderBadge::Name(index));
     painter->setFont(Font(12));

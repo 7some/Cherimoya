@@ -11,7 +11,7 @@
 
 #include "qt_common/game_list/game_list_p.h"
 
-namespace Lichii {
+namespace Cherimoya {
 
 enum class LibraryPlatform { All, Switch2, Switch1 };
 enum class LibrarySort { Recent, Name, PlayTime, Size };
@@ -67,4 +67,4 @@ inline bool FilterMatches(const QString& filter, const QStandardItem* item) {
            (file_program_id.size() == 16 && file_program_id.contains(norm_filter));
 }
 
-} // namespace Lichii
+} // namespace Cherimoya

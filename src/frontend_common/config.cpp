@@ -312,8 +312,8 @@ void Config::SetUpIni() {
         seed(Settings::values.gpu_accuracy, ToString(u32(Settings::GpuAccuracy::Low)));
         seed(Settings::values.nvdec_emulation, ToString(u32(Settings::NvdecEmulation::Gpu)));
         seed(Settings::values.async_presentation, ToString(true));
-        seed(Settings::values.device_name, "Lichii");
-        seed(Settings::values.eden_username, "Lichii");
+        seed(Settings::values.device_name, "Cherimoya");
+        seed(Settings::values.eden_username, "Cherimoya");
     }
 #endif
 }

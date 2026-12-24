@@ -124,7 +124,7 @@ struct HostsEntry {
 };
 
 // Atmosphère's syntax: "<address> <name>...", "#" starts a comment, "*" matches any run of
-// characters and "%" stands for the environment. Lichii resolves IPv4 only.
+// characters and "%" stands for the environment. Cherimoya resolves IPv4 only.
 std::vector<HostsEntry> ReadHostsFile() {
     const auto path = Common::FS::GetEdenPath(Common::FS::EdenPath::SDMCDir) / "atmosphere" /
                       "hosts" / "default.txt";

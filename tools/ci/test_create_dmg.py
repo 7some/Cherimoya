@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """Offline tests for tools/ci/create-dmg.sh against fake hdiutil and sleep binaries."""
@@ -144,7 +144,7 @@ class CreateDmgTest(unittest.TestCase):
     def test_succeeds_on_first_attempt_with_expected_hdiutil_args(self) -> None:
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[{"exit_code": 0, "write_bytes": "DMG-OK", "stdout": "created: ok\n"}],
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -155,7 +155,7 @@ class CreateDmgTest(unittest.TestCase):
         call_args = state["calls"][0]["args"]
         self.assertEqual(
             call_args[:-1],
-            ["create", "-volname", "Lichii", "-srcfolder", str(self.src_dir), "-ov", "-format", "UDZO"],
+            ["create", "-volname", "Cherimoya", "-srcfolder", str(self.src_dir), "-ov", "-format", "UDZO"],
         )
         self.assertTrue(call_args[-1].endswith(".dmg"))
         self.assert_no_temp_dirs(self.out_dir)
@@ -163,7 +163,7 @@ class CreateDmgTest(unittest.TestCase):
     def test_retries_resource_busy_with_exponential_backoff_and_succeeds(self) -> None:
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {
                     "exit_code": 1,
@@ -196,7 +196,7 @@ class CreateDmgTest(unittest.TestCase):
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         out_dmg.write_text("STALE-DMG", encoding="utf-8")
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {"exit_code": 1, "write_bytes": "partial-1", "stderr": "hdiutil: create failed - Resource busy\n"},
                 {"exit_code": 1, "write_bytes": "partial-2", "stderr": "hdiutil: create failed - Resource busy\n"},
@@ -216,7 +216,7 @@ class CreateDmgTest(unittest.TestCase):
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         out_dmg.write_text("STALE-DMG", encoding="utf-8")
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {
                     "exit_code": 13,
@@ -235,7 +235,7 @@ class CreateDmgTest(unittest.TestCase):
     def test_deterministic_error_with_resource_busy_in_path_does_not_retry(self) -> None:
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {
                     "exit_code": 2,
@@ -255,7 +255,7 @@ class CreateDmgTest(unittest.TestCase):
     def test_resource_busy_then_deterministic_error_stops_immediately(self) -> None:
         out_dmg = self.out_dir / "lichii-abc-macos-arm64.dmg"
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {"exit_code": 1, "write_bytes": "partial", "stderr": "hdiutil: create failed - Resource busy\n"},
                 {"exit_code": 28, "write_bytes": "partial", "stderr": "hdiutil: create failed - No space left on device\n"},
@@ -273,7 +273,7 @@ class CreateDmgTest(unittest.TestCase):
                 out_dmg = self.out_dir / "empty-check.dmg"
                 out_dmg.write_text("STALE-DMG", encoding="utf-8")
                 proc, state = self.run_script(
-                    ["Lichii", str(self.src_dir), str(out_dmg)],
+                    ["Cherimoya", str(self.src_dir), str(out_dmg)],
                     plan=[{"exit_code": 0, "write_bytes": write_bytes}],
                 )
                 self.assertEqual(proc.returncode, 1)
@@ -287,7 +287,7 @@ class CreateDmgTest(unittest.TestCase):
         out_dmg = self.out_dir / "stale-file.dmg"
         out_dmg.write_text("OLD", encoding="utf-8")
         proc, _ = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[{"exit_code": 0, "write_bytes": "NEW"}],
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -299,7 +299,7 @@ class CreateDmgTest(unittest.TestCase):
         link_dmg = self.out_dir / "stale-link.dmg"
         link_dmg.symlink_to(target)
         proc, _ = self.run_script(
-            ["Lichii", str(self.src_dir), str(link_dmg)],
+            ["Cherimoya", str(self.src_dir), str(link_dmg)],
             plan=[{"exit_code": 0, "write_bytes": "FRESH"}],
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -313,7 +313,7 @@ class CreateDmgTest(unittest.TestCase):
         sentinel = dir_dmg / "sentinel"
         sentinel.write_text("SAFE", encoding="utf-8")
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(dir_dmg)],
+            ["Cherimoya", str(self.src_dir), str(dir_dmg)],
             plan=[{"exit_code": 0, "write_bytes": "NEVER"}],
         )
         self.assertEqual(proc.returncode, 2)
@@ -323,20 +323,20 @@ class CreateDmgTest(unittest.TestCase):
     def test_validates_arguments_and_env_overrides(self) -> None:
         out_dmg = self.out_dir / "valid.dmg"
         bad_cases = [
-            (["Lichii", str(self.src_dir)], None),
+            (["Cherimoya", str(self.src_dir)], None),
             (["", str(self.src_dir), str(out_dmg)], None),
-            (["Lichii", str(self.root / "missing-src"), str(out_dmg)], None),
-            (["Lichii", str(self.src_dir), str(self.out_dir / "no-ext.iso")], None),
-            (["Lichii", str(self.src_dir), str(self.out_dir / ".dmg")], None),
-            (["Lichii", str(self.src_dir), str(self.root / "missing-dir" / "a.dmg")], None),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "0"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "101"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "99999999999999999999999"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "abc"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "-1"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "3601"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "99999999999999999999999"}),
-            (["Lichii", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "abc"}),
+            (["Cherimoya", str(self.root / "missing-src"), str(out_dmg)], None),
+            (["Cherimoya", str(self.src_dir), str(self.out_dir / "no-ext.iso")], None),
+            (["Cherimoya", str(self.src_dir), str(self.out_dir / ".dmg")], None),
+            (["Cherimoya", str(self.src_dir), str(self.root / "missing-dir" / "a.dmg")], None),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "0"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "101"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "99999999999999999999999"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_MAX_ATTEMPTS": "abc"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "-1"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "3601"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "99999999999999999999999"}),
+            (["Cherimoya", str(self.src_dir), str(out_dmg)], {"DMG_CREATE_RETRY_DELAY": "abc"}),
         ]
         for args, env in bad_cases:
             with self.subTest(args=args, env=env):
@@ -347,7 +347,7 @@ class CreateDmgTest(unittest.TestCase):
 
         # Zero retry delay still retries without invoking sleep.
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {"exit_code": 1, "stderr": "hdiutil: create failed - Resource busy\n"},
                 {"exit_code": 0, "write_bytes": "OK-ZERO-DELAY"},
@@ -361,7 +361,7 @@ class CreateDmgTest(unittest.TestCase):
 
         # Exponential backoff caps at 3600s without integer overflow.
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[
                 {"exit_code": 1, "stderr": "hdiutil: create failed - Resource busy\n"},
                 {"exit_code": 1, "stderr": "hdiutil: create failed - Resource busy\n"},
@@ -375,7 +375,7 @@ class CreateDmgTest(unittest.TestCase):
 
         # Single attempt disables retries and preserves exit code.
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             plan=[{"exit_code": 16, "stderr": "hdiutil: create failed - Resource busy\n"}],
             extra_env={"DMG_CREATE_MAX_ATTEMPTS": "1", "DMG_CREATE_RETRY_DELAY": "5"},
         )
@@ -388,7 +388,7 @@ class CreateDmgTest(unittest.TestCase):
         out_dmg = self.out_dir / "missing-hdiutil.dmg"
         out_dmg.write_text("STALE", encoding="utf-8")
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), str(out_dmg)],
+            ["Cherimoya", str(self.src_dir), str(out_dmg)],
             include_hdiutil=False,
         )
         self.assertEqual(proc.returncode, 127)
@@ -399,7 +399,7 @@ class CreateDmgTest(unittest.TestCase):
     def test_relative_output_path_in_cwd_matches_workflow_invocation(self) -> None:
         rel_name = "lichii-deadbeef-macos-arm64.dmg"
         proc, state = self.run_script(
-            ["Lichii", str(self.src_dir), rel_name],
+            ["Cherimoya", str(self.src_dir), rel_name],
             plan=[
                 {"exit_code": 1, "write_bytes": "partial", "stderr": "hdiutil: create failed - Resource busy\n"},
                 {"exit_code": 0, "write_bytes": "REL-OK"},
@@ -414,7 +414,7 @@ class CreateDmgTest(unittest.TestCase):
 
     def test_workflow_uses_create_dmg_helper_and_preserves_exit_status(self) -> None:
         wf = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('tools/ci/create-dmg.sh "Lichii" "$dmgdir"', wf)
+        self.assertIn('tools/ci/create-dmg.sh "Cherimoya" "$dmgdir"', wf)
         self.assertNotIn("hdiutil create", wf)
         self.assertIn('exit "$dmg_status"', wf)
 

@@ -25,7 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.DialogMultiplayerConnectBinding
 import io.github.zortos293.lichii.databinding.DialogMultiplayerLobbyBinding
 import io.github.zortos293.lichii.databinding.DialogMultiplayerRoomBinding
@@ -575,7 +575,7 @@ class NetPlayDialog(context: Context) : BottomSheetDialog(context) {
                     if (!isCreateRoom) NetPlayManager.setRoomAddress(activity, ipAddress)
 
                     Toast.makeText(
-                        LichiiApplication.appContext,
+                        CherimoyaApplication.appContext,
                         if (isCreateRoom) {
                             R.string.multiplayer_create_room_success
                         } else {

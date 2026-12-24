@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -234,7 +234,7 @@ public:
             model.appendRow(row);
         }
         grid.setModel(&model);
-        hero.SetGame(Titles.first(), Lichii::LibraryPlatform::Switch2, 44760, 0, u"1.2.0"_s);
+        hero.SetGame(Titles.first(), Cherimoya::LibraryPlatform::Switch2, 44760, 0, u"1.2.0"_s);
         header.SetCount(model.rowCount());
         root_column = new QVBoxLayout(this);
         root_column->setContentsMargins(0, 0, 0, 0);

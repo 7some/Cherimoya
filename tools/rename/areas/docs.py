@@ -15,9 +15,9 @@ TEXT = [
     (r"`yuzu`", "`lichii`", {"files": MD}),
     (r"--target yuzu\b", "--target lichii", {"files": MD}),
     # The project name in prose.
-    (r"\bfor Yuzu Qt frontend\b", "for the Lichii Qt frontend", {"files": MD}),
-    (WORD.format("yuzu"), "Lichii", {"files": MD}),
-    (WORD.format("Yuzu"), "Lichii", {"files": MD}),
+    (r"\bfor Yuzu Qt frontend\b", "for the Cherimoya Qt frontend", {"files": MD}),
+    (WORD.format("yuzu"), "Cherimoya", {"files": MD}),
+    (WORD.format("Yuzu"), "Cherimoya", {"files": MD}),
 ]
 
 KEEP = [

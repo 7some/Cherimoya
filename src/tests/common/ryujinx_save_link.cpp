@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <array>
@@ -159,22 +159,22 @@ TEST_CASE("Malformed Ryujinx index never exposes a partial result", "[ryujinx]")
 
 TEST_CASE("A failed Ryujinx link leaves both saves untouched", "[ryujinx]") {
     Fixture f;
-    WriteSave(f.lichii, "Lichii save");
+    WriteSave(f.lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     const auto fail_link = [](fs::path from, fs::path to) {
         const auto lichii = from.parent_path() / "lichii";
         CHECK(to != lichii);
-        CHECK(ReadSave(lichii) == "Lichii save");
+        CHECK(ReadSave(lichii) == "Cherimoya save");
         CHECK(ReadSave(from) == "Ryujinx save");
         return false;
     };
 
     for (const auto operation :
-         {RyujinxSaveOperation::FromRyujinx, RyujinxSaveOperation::FromLichii}) {
+         {RyujinxSaveOperation::FromRyujinx, RyujinxSaveOperation::FromCherimoya}) {
         const auto result = UpdateRyujinxSave(f.lichii, f.ryujinx, operation, fail_link);
         CHECK_FALSE(result.error.empty());
         CHECK(result.backups.empty());
-        CHECK(ReadSave(f.lichii) == "Lichii save");
+        CHECK(ReadSave(f.lichii) == "Cherimoya save");
         CHECK(ReadSave(f.ryujinx) == "Ryujinx save");
         CHECK(std::distance(fs::directory_iterator(f.root), fs::directory_iterator{}) == 2);
     }
@@ -182,38 +182,38 @@ TEST_CASE("A failed Ryujinx link leaves both saves untouched", "[ryujinx]") {
 
 TEST_CASE("A missing source never replaces the destination with a dangling link", "[ryujinx]") {
     Fixture f;
-    WriteSave(f.lichii, "Lichii save");
+    WriteSave(f.lichii, "Cherimoya save");
     const auto result = UpdateRyujinxSave(f.lichii, f.ryujinx, RyujinxSaveOperation::FromRyujinx,
                                           [](fs::path, fs::path) {
                                               FAIL("Link creation ran without a source");
                                               return false;
                                           });
     CHECK_FALSE(result.error.empty());
-    CHECK(ReadSave(f.lichii) == "Lichii save");
+    CHECK(ReadSave(f.lichii) == "Cherimoya save");
     CHECK_FALSE(fs::exists(f.ryujinx));
 }
 
-TEST_CASE("A failed Lichii copy does not replace the Ryujinx save", "[ryujinx]") {
+TEST_CASE("A failed Cherimoya copy does not replace the Ryujinx save", "[ryujinx]") {
     Fixture f;
-    WriteSave(f.lichii, "Lichii save");
+    WriteSave(f.lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     REQUIRE(CreateSymlink(f.ryujinx, f.lichii / "link"));
-    const auto result = UpdateRyujinxSave(f.lichii, f.ryujinx, RyujinxSaveOperation::FromLichii);
+    const auto result = UpdateRyujinxSave(f.lichii, f.ryujinx, RyujinxSaveOperation::FromCherimoya);
     CHECK_FALSE(result.error.empty());
     CHECK(result.backups.empty());
-    CHECK(ReadSave(f.lichii) == "Lichii save");
+    CHECK(ReadSave(f.lichii) == "Cherimoya save");
     CHECK(ReadSave(f.ryujinx) == "Ryujinx save");
     CHECK(fs::remove(f.lichii / "link"));
 }
 
 #ifndef _WIN32
-TEST_CASE("A failed Lichii publish rolls back the already replaced Ryujinx save", "[ryujinx]") {
+TEST_CASE("A failed Cherimoya publish rolls back the already replaced Ryujinx save", "[ryujinx]") {
     if (geteuid() == 0) {
         SKIP("Directory permissions do not prevent root from renaming");
     }
     Fixture f;
     const auto lichii = f.root / "nand" / "lichii";
-    WriteSave(lichii, "Lichii save");
+    WriteSave(lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     const auto deny_publish = [](fs::path from, fs::path to) {
         if (!CreateSymlink(from, to)) {
@@ -224,14 +224,14 @@ TEST_CASE("A failed Lichii publish rolls back the already replaced Ryujinx save"
         return true;
     };
     const auto result =
-        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromLichii, deny_publish);
+        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromCherimoya, deny_publish);
     fs::permissions(lichii.parent_path(), fs::perms::owner_write, fs::perm_options::add);
     CHECK_FALSE(result.error.empty());
-    // Ryujinx publish succeeded before Lichii failed: reclaimed live content is reported, not wiped.
+    // Ryujinx publish succeeded before Cherimoya failed: reclaimed live content is reported, not wiped.
     REQUIRE(result.backups.size() == 1);
-    CHECK(ReadSave(result.backups[0]) == "Lichii save");
+    CHECK(ReadSave(result.backups[0]) == "Cherimoya save");
     CHECK(fs::exists(result.backups[0]));
-    CHECK(ReadSave(lichii) == "Lichii save");
+    CHECK(ReadSave(lichii) == "Cherimoya save");
     CHECK(ReadSave(f.ryujinx) == "Ryujinx save");
 }
 
@@ -241,10 +241,10 @@ TEST_CASE("Rollback recovery keeps newer writes from a published Ryujinx save", 
     }
     Fixture f;
     const auto lichii = f.root / "nand" / "lichii";
-    WriteSave(lichii, "Lichii save");
+    WriteSave(lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     // Link creation runs after CopyFrom but before Publish. Mutate the staged Ryujinx copy so the
-    // published live path differs from the Lichii source; an identity check would drop this.
+    // published live path differs from the Cherimoya source; an identity check would drop this.
     // RyujinxLinkCreator is a function pointer, so stash the parent path for the callback.
     static fs::path mutate_parent;
     mutate_parent = f.ryujinx.parent_path();
@@ -267,12 +267,12 @@ TEST_CASE("Rollback recovery keeps newer writes from a published Ryujinx save", 
         return true;
     };
     const auto result =
-        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromLichii, deny_publish);
+        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromCherimoya, deny_publish);
     fs::permissions(lichii.parent_path(), fs::perms::owner_write, fs::perm_options::add);
     CHECK_FALSE(result.error.empty());
     REQUIRE(result.backups.size() == 1);
     CHECK(ReadSave(result.backups[0]) == "Newer Ryujinx write");
-    CHECK(ReadSave(lichii) == "Lichii save");
+    CHECK(ReadSave(lichii) == "Cherimoya save");
     CHECK(ReadSave(f.ryujinx) == "Ryujinx save");
 }
 
@@ -282,7 +282,7 @@ TEST_CASE("Rollback still reports recovery when old-save restore fails", "[ryuji
     }
     Fixture f;
     const auto lichii = f.root / "nand" / "lichii";
-    WriteSave(lichii, "Lichii save");
+    WriteSave(lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     static fs::path occupy_destination;
     occupy_destination = f.ryujinx;
@@ -300,7 +300,7 @@ TEST_CASE("Rollback still reports recovery when old-save restore fails", "[ryuji
         return true;
     };
     const auto result =
-        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromLichii, deny_publish);
+        UpdateRyujinxSave(lichii, f.ryujinx, RyujinxSaveOperation::FromCherimoya, deny_publish);
     SetRyujinxAfterPublishedReclaimHook(nullptr);
     fs::permissions(lichii.parent_path(), fs::perms::owner_write, fs::perm_options::add);
     CHECK_FALSE(result.error.empty());
@@ -308,24 +308,24 @@ TEST_CASE("Rollback still reports recovery when old-save restore fails", "[ryuji
     // Old save remains at backup; reclaimed published content is also reported.
     REQUIRE(result.backups.size() == 2);
     CHECK(ReadSave(result.backups[0]) == "Ryujinx save");
-    CHECK(ReadSave(result.backups[1]) == "Lichii save");
+    CHECK(ReadSave(result.backups[1]) == "Cherimoya save");
     CHECK(fs::exists(result.backups[1]));
-    CHECK(ReadSave(lichii) == "Lichii save");
+    CHECK(ReadSave(lichii) == "Cherimoya save");
 }
 #endif
 
 TEST_CASE("Ryujinx link and unlink preserve saves and backups", "[ryujinx]") {
     Fixture f;
-    WriteSave(f.lichii, "Lichii save");
+    WriteSave(f.lichii, "Cherimoya save");
     WriteSave(f.ryujinx, "Ryujinx save");
     const auto operation =
-        GENERATE(RyujinxSaveOperation::FromRyujinx, RyujinxSaveOperation::FromLichii);
+        GENERATE(RyujinxSaveOperation::FromRyujinx, RyujinxSaveOperation::FromCherimoya);
     const auto result = UpdateRyujinxSave(f.lichii, f.ryujinx, operation);
     INFO(result.error);
     REQUIRE(result.error.empty());
-    REQUIRE(result.backups.size() == (operation == RyujinxSaveOperation::FromLichii ? 2U : 1U));
-    CHECK(ReadSave(result.backups[0]) == "Lichii save");
-    if (operation == RyujinxSaveOperation::FromLichii) {
+    REQUIRE(result.backups.size() == (operation == RyujinxSaveOperation::FromCherimoya ? 2U : 1U));
+    CHECK(ReadSave(result.backups[0]) == "Cherimoya save");
+    if (operation == RyujinxSaveOperation::FromCherimoya) {
         CHECK(ReadSave(result.backups[1]) == "Ryujinx save");
     }
     REQUIRE(IsSymlink(f.lichii));
@@ -337,6 +337,6 @@ TEST_CASE("Ryujinx link and unlink preserve saves and backups", "[ryujinx]") {
     CHECK_FALSE(IsSymlink(f.lichii));
     CHECK_FALSE(fs::equivalent(f.lichii, f.ryujinx));
     CHECK(ReadSave(f.lichii) ==
-          (operation == RyujinxSaveOperation::FromLichii ? "Lichii save" : "Ryujinx save"));
+          (operation == RyujinxSaveOperation::FromCherimoya ? "Cherimoya save" : "Ryujinx save"));
     CHECK(ReadSave(f.lichii) == ReadSave(f.ryujinx));
 }

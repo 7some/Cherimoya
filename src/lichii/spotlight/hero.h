@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -26,7 +26,7 @@ public:
     static constexpr int MaximumHeight = 420;
 
     explicit Hero(QWidget* parent = nullptr);
-    void SetGame(const QString& name, Lichii::LibraryPlatform platform, u64 seconds,
+    void SetGame(const QString& name, Cherimoya::LibraryPlatform platform, u64 seconds,
                  u64 program_id, const QString& game_version);
     void SetEmpty(bool has_library, bool filtered);
     void SetFormFactor(BigPictureFormFactor factor, qreal tv_scale = 1.0);

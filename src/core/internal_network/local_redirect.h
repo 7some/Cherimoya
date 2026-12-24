@@ -54,7 +54,7 @@ void Configure();
 /// ConnectTarget, so the configured server stays reachable.
 [[nodiscard]] bool Allowed(const SockAddrIn& address);
 
-/// Whether the redirect is on with loopback only. Games then get an id token Lichii makes for the
+/// Whether the redirect is on with loopback only. Games then get an id token Cherimoya makes for the
 /// profile instead of their Nextendo one, since it can reach only the user's server.
 [[nodiscard]] bool LoopbackOnly();
 

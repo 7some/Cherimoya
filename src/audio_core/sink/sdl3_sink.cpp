@@ -45,7 +45,7 @@ namespace {
         //
         // SDL 3.4 names audio clients from the app name and has no audio-specific hint for it.
         // Keep in sync with cubeb_sink.cpp name.
-        SDL_SetHint(SDL_HINT_APP_NAME, "Lichii");
+        SDL_SetHint(SDL_HINT_APP_NAME, "Cherimoya");
     }
     bool acquired = false;
 #ifdef __ANDROID__

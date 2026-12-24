@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -653,11 +653,11 @@ Files Pack(const Bundle& bundle) {
     CSimpleIniA ini;
     ini.SetUnicode(true);
     ini.SetSpaces(false);
-    ini.SetLongValue("Lichii", "format_version", manifest.format_version);
-    ini.SetValue("Lichii", "build", manifest.build.c_str());
-    ini.SetValue("Lichii", "revision", manifest.revision.c_str());
-    ini.SetValue("Lichii", "os", manifest.os.c_str());
-    ini.SetValue("Lichii", "created", manifest.created.c_str());
+    ini.SetLongValue("Cherimoya", "format_version", manifest.format_version);
+    ini.SetValue("Cherimoya", "build", manifest.build.c_str());
+    ini.SetValue("Cherimoya", "revision", manifest.revision.c_str());
+    ini.SetValue("Cherimoya", "os", manifest.os.c_str());
+    ini.SetValue("Cherimoya", "created", manifest.created.c_str());
     ini.SetValue("Paths", "data_dir", manifest.data_dir.c_str());
     ini.SetValue("Paths", "config_dir", manifest.config_dir.c_str());
     ini.SetValue("Paths", "cache_dir", manifest.cache_dir.c_str());
@@ -675,11 +675,11 @@ Opened Unpack(const Files& entries) {
     }
     const auto ini = LoadIni(found->second);
     auto& manifest = opened.manifest;
-    manifest.format_version = static_cast<int>(ini->GetLongValue("Lichii", "format_version", 0));
-    manifest.build = ini->GetValue("Lichii", "build", "");
-    manifest.revision = ini->GetValue("Lichii", "revision", "");
-    manifest.os = ini->GetValue("Lichii", "os", "");
-    manifest.created = ini->GetValue("Lichii", "created", "");
+    manifest.format_version = static_cast<int>(ini->GetLongValue("Cherimoya", "format_version", 0));
+    manifest.build = ini->GetValue("Cherimoya", "build", "");
+    manifest.revision = ini->GetValue("Cherimoya", "revision", "");
+    manifest.os = ini->GetValue("Cherimoya", "os", "");
+    manifest.created = ini->GetValue("Cherimoya", "created", "");
     manifest.data_dir = ini->GetValue("Paths", "data_dir", "");
     manifest.config_dir = ini->GetValue("Paths", "config_dir", "");
     manifest.cache_dir = ini->GetValue("Paths", "cache_dir", "");

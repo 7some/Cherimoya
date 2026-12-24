@@ -755,7 +755,7 @@ private:
     bool available;
 };
 
-// Under the host redirect with loopback only, answers with a token Lichii makes for the profile.
+// Under the host redirect with loopback only, answers with a token Cherimoya makes for the profile.
 // Otherwise, while Nextendo Network is on, with the id token of the profile's account.
 static bool ReplyNextendoIdToken(Core::System& system, HLERequestContext& ctx,
                                  const Common::UUID& profile) {
@@ -1126,7 +1126,7 @@ Result Module::Interface::InitializeApplicationInfoBase() {
     case FileSys::StorageId::NandSystem:
     case FileSys::StorageId::NandUser:
     case FileSys::StorageId::SdCard:
-    case FileSys::StorageId::None: // Lichii specific, differs from hardware
+    case FileSys::StorageId::None: // Cherimoya specific, differs from hardware
         application_info.application_type = ApplicationType::Digital;
         break;
     default:

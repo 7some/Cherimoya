@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <QDateTime>
@@ -342,7 +342,7 @@ bool SettingsTransferDialog::AskExport(QWidget* parent, const ST::Bundle& bundle
     buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
     save->setDefault(true);
     return Show(dialog, u"export", Spotlight::Color::Info(),
-                tr("Save your settings to one file, then import it into a new Lichii install or "
+                tr("Save your settings to one file, then import it into a new Cherimoya install or "
                    "on another PC."),
                 {new RowList(dialog, ContentRows(ContentsOf(bundle.files), false)),
                  Text(NotIncluded(), 12, Spotlight::Color::TextSecondary())},
@@ -356,7 +356,7 @@ void SettingsTransferDialog::ShowExported(QWidget* parent, const QString& path) 
     location->setTextInteractionFlags(Qt::TextSelectableByMouse);
     Show(dialog, u"check-circle", Spotlight::Color::Success(),
          tr("Your settings are saved in this file:"),
-         {location, Text(tr("To use them, open Tools \u203a Import Settings... in the other Lichii "
+         {location, Text(tr("To use them, open Tools \u203a Import Settings... in the other Cherimoya "
                             "and pick this file."),
                          12, Spotlight::Color::TextSecondary())},
          new QDialogButtonBox(QDialogButtonBox::Ok));
@@ -378,8 +378,8 @@ void SettingsTransferDialog::ShowOpenError(QWidget* parent, const ST::Opened& op
     if (opened.error == ST::OpenError::NewerFormat) {
         QMessageBox::warning(
             parent, tr("Import settings"),
-            tr("This file comes from a newer Lichii (%1) and uses a settings format this build "
-               "can't read (format %2; this build reads up to format %3). Update Lichii, then "
+            tr("This file comes from a newer Cherimoya (%1) and uses a settings format this build "
+               "can't read (format %2; this build reads up to format %3). Update Cherimoya, then "
                "import it again.\n\nYour settings did not change.")
                 .arg(QString::fromStdString(opened.manifest.build))
                 .arg(opened.manifest.format_version)
@@ -387,7 +387,7 @@ void SettingsTransferDialog::ShowOpenError(QWidget* parent, const ST::Opened& op
         return;
     }
     QMessageBox::warning(parent, tr("Import settings"),
-                         tr("This file is not a Lichii settings file, or it is damaged.\n\nYour "
+                         tr("This file is not a Cherimoya settings file, or it is damaged.\n\nYour "
                             "settings did not change."));
 }
 
@@ -408,10 +408,10 @@ bool SettingsTransferDialog::AskImport(QWidget* parent, const ST::Manifest& sour
             Text(tr("Folders this PC doesn't have"), 13, Spotlight::Color::Text(), 600));
         widgets.push_back(new RowList(dialog, DroppedRows(plan), 3));
     }
-    QString footer = tr("Lichii keeps a copy of your current settings: Tools \u203a Undo Settings "
+    QString footer = tr("Cherimoya keeps a copy of your current settings: Tools \u203a Undo Settings "
                         "Import puts them back.");
     if (!plan.moved.empty()) {
-        footer.prepend(tr("Folders inside the other install's Lichii folders use this install's "
+        footer.prepend(tr("Folders inside the other install's Cherimoya folders use this install's "
                           "instead. "));
     }
     widgets.push_back(Text(footer, 12, Spotlight::Color::TextSecondary()));
@@ -430,11 +430,11 @@ void SettingsTransferDialog::ShowImported(QWidget* parent, const ST::ImportPlan&
             Text(tr("Folders this PC doesn't have"), 13, Spotlight::Color::Text(), 600));
         widgets.push_back(new RowList(dialog, DroppedRows(plan), 3));
     }
-    widgets.push_back(Text(tr("A few settings, such as the language, apply the next time Lichii "
+    widgets.push_back(Text(tr("A few settings, such as the language, apply the next time Cherimoya "
                               "starts. To go back, use Tools \u203a Undo Settings Import."),
                            12, Spotlight::Color::TextSecondary()));
     Show(dialog, u"check-circle", Spotlight::Color::Success(),
-         tr("Lichii now uses the imported settings."), widgets,
+         tr("Cherimoya now uses the imported settings."), widgets,
          new QDialogButtonBox(QDialogButtonBox::Ok));
 }
 

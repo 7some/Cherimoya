@@ -151,7 +151,7 @@ ConfigureUi::ConfigureUi(Core::System& system_, QWidget* parent)
     ui->setupUi(this);
     connect(ui->iidb_api_key, &QPushButton::clicked, this, [this] { IiDB::ConfigureKey(this); });
 
-    // Banners and missing icons from SteamGridDB, through Lichii's proxy unless a key is set.
+    // Banners and missing icons from SteamGridDB, through Cherimoya's proxy unless a key is set.
     {
         steamgriddb_auto_art = new QCheckBox(tr("Download artwork automatically"), this);
         steamgriddb_auto_art->setObjectName(QStringLiteral("steamgriddb_auto_art"));
@@ -170,7 +170,7 @@ ConfigureUi::ConfigureUi(Core::System& system_, QWidget* parent)
         steamgriddb_key_edit->setClearButtonEnabled(true);
         const QString tooltip =
             tr("Optional. Without a key, artwork comes through a shared proxy that needs none. "
-               "With your own key, Lichii asks steamgriddb.com directly.");
+               "With your own key, Cherimoya asks steamgriddb.com directly.");
         key_label->setToolTip(tooltip);
         steamgriddb_key_edit->setToolTip(tooltip);
         auto* const key_link = new QLabel(

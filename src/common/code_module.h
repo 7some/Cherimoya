@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #pragma once
@@ -23,7 +23,7 @@ struct CodeModule {
 /// The module that holds a code address. Can wait for the module loader's lock.
 [[nodiscard]] std::optional<CodeModule> CodeModuleAt(u64 address);
 
-/// Lichii itself.
+/// Cherimoya itself.
 [[nodiscard]] std::optional<CodeModule> MainCodeModule();
 
 } // namespace Common

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+// SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
@@ -473,7 +473,7 @@ TEST_CASE("A cancelled report is deleted on the server and kept on the PC",
     REQUIRE(std::filesystem::exists(setup.zip));
 }
 
-TEST_CASE("A report cancelled just before Lichii closes is not sent later",
+TEST_CASE("A report cancelled just before Cherimoya closes is not sent later",
           "[frontend_common][report_upload]") {
     const Setup setup;
     FakeServer server;
@@ -901,7 +901,7 @@ TEST_CASE("A nightly's name gives its date", "[frontend_common][report_outcome]"
     REQUIRE(NightlyDate("Nightly \u00b7 24 Dec 2026 \u00b7 04:43 UTC") == NewNightly.date);
     REQUIRE(NightlyDate("Nightly \u00b7 1 Jan 1970 \u00b7 00:01 UTC") == 60);
     for (const char* const name :
-         {"", "Lichii 2026.12.4", "Test build 731", "Nightly \u00b7 24 Foo 2026 \u00b7 04:43 UTC",
+         {"", "Cherimoya 2026.12.4", "Test build 731", "Nightly \u00b7 24 Foo 2026 \u00b7 04:43 UTC",
           "Nightly \u00b7 31 Feb 2026 \u00b7 04:43 UTC"}) {
         INFO(name);
         REQUIRE(NightlyDate(name) == 0);
@@ -942,7 +942,7 @@ TEST_CASE("The player's channel and build decide what a report says",
     REQUIRE_FALSE(BugReports::ReadOutcome(json::array()));
 }
 
-TEST_CASE("Lichii asks about each report once a day", "[frontend_common][report_outcome]") {
+TEST_CASE("Cherimoya asks about each report once a day", "[frontend_common][report_outcome]") {
     News news{3};
     news.SetOutcome({{"status", "in_progress"}, {"answer", ""}});
     {
@@ -1029,7 +1029,7 @@ TEST_CASE("Still happens is told once the server answers", "[frontend_common][re
     }
     REQUIRE_FALSE(news.Reports().front().still_happens_told);
     news.SetFail(nullptr);
-    // Lichii was closed before it could.
+    // Cherimoya was closed before it could.
     BugReports::OutcomeWatch watch{news.Options(player), {}};
     REQUIRE(News::Wait([&] { return news.Reports().front().still_happens_told; }));
     REQUIRE(news.server.last_build == NewNightly.tag);

@@ -35,7 +35,7 @@ const (
 var (
 	nightlyTag    = regexp.MustCompile(`^nightly(-\d{4}-\d{2}-\d{2}(-\d+)?)?$`)
 	builtFrom     = regexp.MustCompile(`\b[0-9a-f]{40}\b`)
-	ownIssue      = regexp.MustCompile(`(?i)^https://github\.com/zortos293/lichii/(?:issues|pull)/([0-9]+)$`)
+	ownIssue      = regexp.MustCompile(`(?i)^https://github\.com/7some/Cherimoya/(?:issues|pull)/([0-9]+)$`)
 	errGitHubBusy = errors.New("the request limit of this round is used up")
 )
 

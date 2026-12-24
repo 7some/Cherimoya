@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import io.github.zortos293.lichii.NativeLibrary
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.utils.GameHelper
 import io.github.zortos293.lichii.utils.NativeConfig
 import java.util.concurrent.atomic.AtomicBoolean
@@ -108,7 +108,7 @@ class GamesViewModel : ViewModel() {
                     if (firstStartup) {
                         // Retrieve list of cached games
                         val storedGames =
-                            PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+                            PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
                                 .getStringSet(GameHelper.KEY_GAMES, emptySet())
                         if (storedGames!!.isNotEmpty()) {
                             val deserializedGames = mutableSetOf<Game>()
@@ -123,7 +123,7 @@ class GamesViewModel : ViewModel() {
 
                                 val gameExists =
                                     DocumentFile.fromSingleUri(
-                                        LichiiApplication.appContext,
+                                        CherimoyaApplication.appContext,
                                         Uri.parse(game.path)
                                     )?.exists()
                                 if (gameExists == true) {
@@ -141,10 +141,10 @@ class GamesViewModel : ViewModel() {
                         setShouldSwapData(true)
                     }
                 } catch (error: IOException) {
-                    android.util.Log.w("Lichii", "Could not read game directory", error)
+                    android.util.Log.w("Cherimoya", "Could not read game directory", error)
                     scanFailed = true
                 } catch (error: SecurityException) {
-                    android.util.Log.w("Lichii", "Game directory access was revoked", error)
+                    android.util.Log.w("Cherimoya", "Game directory access was revoked", error)
                     scanFailed = true
                 } finally {
                     reloading.set(false)
@@ -160,7 +160,7 @@ class GamesViewModel : ViewModel() {
                 when (gameDir.type) {
                     DirectoryType.GAME -> {
                         NativeConfig.addGameDir(gameDir)
-                        val isFirstTimeSetup = PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+                        val isFirstTimeSetup = PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
                             .getBoolean(io.github.zortos293.lichii.features.settings.model.Settings.PREF_FIRST_APP_LAUNCH, true)
                         getGameDirsAndExternalContent(!isFirstTimeSetup)
                     }
@@ -175,7 +175,7 @@ class GamesViewModel : ViewModel() {
             if (savedFromGameFragment) {
                 NativeConfig.saveGlobalConfig()
                 Toast.makeText(
-                    LichiiApplication.appContext,
+                    CherimoyaApplication.appContext,
                     R.string.add_directory_success,
                     Toast.LENGTH_SHORT
                 ).show()

@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.zortos293.lichii.HomeNavigationDirections
 import io.github.zortos293.lichii.R
-import io.github.zortos293.lichii.LichiiApplication
+import io.github.zortos293.lichii.CherimoyaApplication
 import io.github.zortos293.lichii.databinding.CardGameListBinding
 import io.github.zortos293.lichii.databinding.CardGameGridBinding
 import io.github.zortos293.lichii.databinding.CardGameCarouselBinding
@@ -50,13 +50,13 @@ class GameAdapter(private val activity: AppCompatActivity) :
 
         fun launch(activity: AppCompatActivity, origin: android.view.View, game: Game) {
             val gameExists = DocumentFile.fromSingleUri(
-                LichiiApplication.appContext,
+                CherimoyaApplication.appContext,
                 game.path.toUri()
             )?.exists() == true
 
             if (!gameExists) {
                 Toast.makeText(
-                    LichiiApplication.appContext,
+                    CherimoyaApplication.appContext,
                     R.string.loader_error_file_not_found,
                     Toast.LENGTH_LONG
                 ).show()
@@ -67,7 +67,7 @@ class GameAdapter(private val activity: AppCompatActivity) :
 
             val launch: () -> Unit = {
                 val preferences =
-                    PreferenceManager.getDefaultSharedPreferences(LichiiApplication.appContext)
+                    PreferenceManager.getDefaultSharedPreferences(CherimoyaApplication.appContext)
                 preferences.edit {
                     putLong(
                         game.keyLastPlayedTime,
@@ -78,13 +78,13 @@ class GameAdapter(private val activity: AppCompatActivity) :
                 activity.lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
                         val shortcut =
-                            ShortcutInfoCompat.Builder(LichiiApplication.appContext, game.path)
+                            ShortcutInfoCompat.Builder(CherimoyaApplication.appContext, game.path)
                                 .setShortLabel(game.title)
                                 .setIcon(GameIconUtils.getShortcutIcon(activity, game))
                                 .setIntent(game.launchIntent)
                                 .build()
                         ShortcutManagerCompat.pushDynamicShortcut(
-                            LichiiApplication.appContext,
+                            CherimoyaApplication.appContext,
                             shortcut
                         )
                     }

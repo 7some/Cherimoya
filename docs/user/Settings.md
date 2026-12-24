@@ -14,11 +14,11 @@ Before touching the settings, see the game boots with stock options. We try our 
 
 ## Recommended settings
 
-Open **Settings → Quick settings** and choose **Save & review** next to **Apply recommended settings**. Lichii saves your current edits and shows the proposed global changes. Choose **Not now** to keep your edits without applying the recommendations.
+Open **Settings → Quick settings** and choose **Save & review** next to **Apply recommended settings**. Cherimoya saves your current edits and shows the proposed global changes. Choose **Not now** to keep your edits without applying the recommendations.
 
 **Use recommended** applies the developer's Graphics, System and CPU settings to every game. It resets per-game overrides for those settings only. Language, region, resolution and graphics backend stay as they are.
 
-You can also open the review from **Tools & help → Help → Apply Recommended Settings**. Choose **Help → Restore My Previous Settings** to bring back the earliest value Lichii backed up for each global setting and per-game override.
+You can also open the review from **Tools & help → Help → Apply Recommended Settings**. Choose **Help → Restore My Previous Settings** to bring back the earliest value Cherimoya backed up for each global setting and per-game override.
 
 Neither is available while a game runs.
 

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Copyright 2026 Lichii Project
+# SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import os
@@ -19,26 +19,26 @@ class BuildLabelTest(unittest.TestCase):
                          PUBLISH_RELEASE="true", NIGHTLY="false")
         env.start()
         self.addCleanup(env.stop)
-        self.old = release(650, "Lichii nx2 build 650 (4c0e80c)")
-        self.first = release(710, "Lichii 2026.12.1")
+        self.old = release(650, "Cherimoya nx2 build 650 (4c0e80c)")
+        self.first = release(710, "Cherimoya 2026.12.1")
 
     @patch("build_label.api")
     def test_month_counts_only_labelled_releases_including_prereleases(self, api):
         other = [{"tag_name": "nightly"}, {"tag_name": "lichii-tester"},
-                 release(711, "Lichii 2026.12.2", draft=True)]
+                 release(711, "Cherimoya 2026.12.2", draft=True)]
         api.side_effect = [{"created_at": "2026-12-15T12:50:44Z"}, [other, [self.old]],
                            {"created_at": "2026-12-31T23:59:59Z"}, [other, [self.first]],
                            {"created_at": "2027-01-01T00:00:00Z"}, [[self.first]]]
-        self.assertEqual(build_label(), ("Lichii 2026.12.1", ""))
+        self.assertEqual(build_label(), ("Cherimoya 2026.12.1", ""))
         os.environ["GITHUB_RUN_NUMBER"] = "800"
-        self.assertEqual(build_label(), ("Lichii 2026.12.2", ""))
-        self.assertEqual(build_label(), ("Lichii 2027.01.1", ""))
+        self.assertEqual(build_label(), ("Cherimoya 2026.12.2", ""))
+        self.assertEqual(build_label(), ("Cherimoya 2027.01.1", ""))
 
     def test_repeat_and_ambiguous_history(self):
-        second = release(725, "Lichii 2026.12.2")
+        second = release(725, "Cherimoya 2026.12.2")
         self.assertEqual(stable_label("710", "2027.01", [second, self.first]), self.first["name"])
         for releases in ([second], [self.first, release(711, self.first["name"])],
-                         [release(710, "Lichii 2026.12.0")], [release(710, None)],
+                         [release(710, "Cherimoya 2026.12.0")], [release(710, None)],
                          [release(710, "Edited title")]):
             self.assertEqual(stable_label("800", "2026.12", releases), "")
         self.assertEqual(stable_label("650", "2026.12", [self.old]), "")

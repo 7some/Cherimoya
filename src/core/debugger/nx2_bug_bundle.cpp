@@ -62,9 +62,9 @@ constexpr s64 FRAME_HISTORY_SECONDS = 5 * 60;
 constexpr u64 CAPTURE_ID_BIT = 1ULL << 63;
 std::atomic<u64> captures{};
 
-constexpr std::string_view README = R"(# Lichii bug bundle
+constexpr std::string_view README = R"(# Cherimoya bug bundle
 
-Written by Lichii's "Report a Bug" (hotkey or Help menu). It holds a screenshot, logs and game
+Written by Cherimoya's "Report a Bug" (hotkey or Help menu). It holds a screenshot, logs and game
 textures and shaders: keep it private to the maintainers.
 
 - bundle.json: start here. Build, game, GPU, what the frame capture holds, frame times, and the
@@ -72,12 +72,12 @@ textures and shaders: keep it private to the maintainers.
 - system.json, settings.txt, mods.json: the machine, every setting (with this game's overrides),
   and the game's update, DLC and mods. mod_files.json: the names and sizes of the enabled mods'
   files.
-- threads-host.txt: every thread of Lichii with its call stack, looked at three times half a second
+- threads-host.txt: every thread of Cherimoya with its call stack, looked at three times half a second
   apart. Frames are module+offset: resolve them with llvm-symbolizer and this build's symbols.
 - threads-guest.txt: every thread of the game with what it waits for and its call stack.
 - activity.json: the last frame, the GPU queue, what is waiting on the driver now and for how long,
   pipeline builds, audio streams and video decoders. memory.json: RAM and GPU memory in use.
-- refused_shaders.json: the shaders Lichii could not translate since the game started, and why.
+- refused_shaders.json: the shaders Cherimoya could not translate since the game started, and why.
 - events.txt: what happened in the session: boots, pauses, changed settings, sleep.
 - frame_history.json: frames per second and the longest frame of each second, up to five minutes.
 - crashes/: the crash lines and the end of the log of earlier sessions that crashed.
@@ -286,8 +286,8 @@ std::filesystem::path BugBundle::DefaultDirectory() {
     return Common::FS::GetEdenPath(Common::FS::EdenPath::LogDir) / "bug-reports";
 }
 
-/// Removes what reports left behind when Lichii ended while it made them. A folder in use by
-/// another Lichii is never this old.
+/// Removes what reports left behind when Cherimoya ended while it made them. A folder in use by
+/// another Cherimoya is never this old.
 static void RemoveAbandonedWork(const std::filesystem::path& directory) {
     std::error_code error;
     std::vector<std::filesystem::path> abandoned;

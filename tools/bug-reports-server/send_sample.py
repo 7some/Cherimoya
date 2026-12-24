@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Sends made-up bug reports the way Lichii does, to fill a development server or to check a deployed one.
+"""Sends made-up bug reports the way Cherimoya does, to fill a development server or to check a deployed one.
 
     python3 -I send_sample.py http://127.0.0.1:8770 --count 20
     python3 -I send_sample.py https://lichii-bugs.example --count 1 --megabytes 40 --delete
@@ -27,7 +27,7 @@ GAMES = [("0400C3F00006E000", "Mario Kart World", "1.4.0"), ("040074A01BF12000",
 GPUS = [("GeForce RTX 4070", "621.47"), ("GeForce RTX 3060", "620.15"), ("Radeon RX 7800 XT", "26.12.1"), ("Intel Arc B390", "32.0")]
 BUILDS = [("nightly-f290bbeded", "nightly", "f290bbeded", "Nightly · 22 Dec 2026 · 20:42 UTC | nightly"),
           ("nightly-0d1788a731", "nightly", "0d1788a731", "Nightly · 21 Dec 2026 · 00:57 UTC | nightly"),
-          ("build-731", "stable", "4c0e80c1aa", "Lichii 2026.12.2 | build-731")]
+          ("build-731", "stable", "4c0e80c1aa", "Cherimoya 2026.12.2 | build-731")]
 FAILURES = [
     ("previous", 'Host crash: unhandled exception 0xc0000005 at lichii.exe+0x1c4e7a2 on thread 18244 "GPU", info 0x0 0x18; '
                  "stack: lichii.exe+0x1c4e7a2 lichii.exe+0x1c4b310 lichii.exe+0x1c39f86"),
@@ -93,7 +93,7 @@ def sample(megabytes):
 class Client:
     def __init__(self, url):
         self.url = url.rstrip("/")
-        self.headers = {"Authorization": "Bearer " + secrets.token_urlsafe(32), "User-Agent": "Lichii/sample",
+        self.headers = {"Authorization": "Bearer " + secrets.token_urlsafe(32), "User-Agent": "Cherimoya/sample",
                         "Accept": "application/json"}
         if self.url.startswith("http://127.0.0.1"):
             self.headers["CF-Connecting-IP"] = f"10.{random.randrange(256)}.{random.randrange(256)}.{random.randrange(256)}"

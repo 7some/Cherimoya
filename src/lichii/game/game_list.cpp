@@ -85,21 +85,21 @@ public:
     /// Names the game's console to screen readers, which can't see the console badge.
     QVariant data(const QModelIndex& index, int role) const override {
         if (role == Qt::AccessibleDescriptionRole && index.column() == 0) {
-            const auto console = Lichii::PlatformOf(index);
-            return console == Lichii::LibraryPlatform::All ? QVariant{}
+            const auto console = Cherimoya::PlatformOf(index);
+            return console == Cherimoya::LibraryPlatform::All ? QVariant{}
                                                            : ConsoleBadge::Name(console);
         }
         return QSortFilterProxyModel::data(index, role);
     }
 
-    void SetFilter(const QString& text, Lichii::LibraryPlatform platform) {
+    void SetFilter(const QString& text, Cherimoya::LibraryPlatform platform) {
         query = text;
         platform_filter = platform;
         invalidateRowsFilter();
     }
 
     bool HasFilter() const {
-        return !query.isEmpty() || platform_filter != Lichii::LibraryPlatform::All;
+        return !query.isEmpty() || platform_filter != Cherimoya::LibraryPlatform::All;
     }
 
     void SortLibrary(int column, Qt::SortOrder order, bool recent) {
@@ -116,9 +116,9 @@ protected:
         const QModelIndex item = library->index(row, 0, parent);
         switch (item.data(GameListItem::TypeRole).value<GameListItemType>()) {
         case GameListItemType::Game: {
-            return (platform_filter == Lichii::LibraryPlatform::All ||
-                    platform_filter == Lichii::PlatformOf(item)) &&
-                   Lichii::FilterMatches(query, library->itemFromIndex(item));
+            return (platform_filter == Cherimoya::LibraryPlatform::All ||
+                    platform_filter == Cherimoya::PlatformOf(item)) &&
+                   Cherimoya::FilterMatches(query, library->itemFromIndex(item));
         }
         case GameListItemType::Favorites:
             return !HasFilter() && library->rowCount(item) > 0;
@@ -162,7 +162,7 @@ protected:
 private:
     GameListModel* library;
     QString query;
-    Lichii::LibraryPlatform platform_filter = Lichii::LibraryPlatform::All;
+    Cherimoya::LibraryPlatform platform_filter = Cherimoya::LibraryPlatform::All;
     bool recent_first = true;
 };
 
@@ -329,28 +329,28 @@ void GameList::SetFilterText(const QString& text) {
     ApplyFilter();
 }
 
-void GameList::SetPlatform(Lichii::LibraryPlatform new_platform) {
+void GameList::SetPlatform(Cherimoya::LibraryPlatform new_platform) {
     platform = new_platform;
     ApplyFilter();
     Spotlight::FadeIn(m_currentView);
 }
 
-Lichii::LibrarySort GameList::CurrentSort() const {
+Cherimoya::LibrarySort GameList::CurrentSort() const {
     const int column = tree_view->header()->sortIndicatorSection();
     if (column < 0) {
-        return Lichii::LibrarySort::Recent;
+        return Cherimoya::LibrarySort::Recent;
     }
     if (column == GameListModel::COLUMN_PLAY_TIME) {
-        return Lichii::LibrarySort::PlayTime;
+        return Cherimoya::LibrarySort::PlayTime;
     }
     if (column == GameListModel::COLUMN_SIZE) {
-        return Lichii::LibrarySort::Size;
+        return Cherimoya::LibrarySort::Size;
     }
-    return Lichii::LibrarySort::Name;
+    return Cherimoya::LibrarySort::Name;
 }
 
-void GameList::SetLibrarySort(Lichii::LibrarySort sort) {
-    using enum Lichii::LibrarySort;
+void GameList::SetLibrarySort(Cherimoya::LibrarySort sort) {
+    using enum Cherimoya::LibrarySort;
     int column = sort == Recent ? -1 : GameListModel::COLUMN_NAME;
     if (sort == PlayTime) {
         column = GameListModel::COLUMN_PLAY_TIME;
@@ -668,7 +668,7 @@ void GameList::ResetViewMode() {
 }
 
 void GameList::UpdateConsoleBadges() {
-    const bool shown = platform == Lichii::LibraryPlatform::All &&
+    const bool shown = platform == Cherimoya::LibraryPlatform::All &&
                        UISettings::values.show_console_badges.GetValue();
     tree_view->SetConsoleBadges(shown);
     grid_view->SetConsoleBadges(shown);

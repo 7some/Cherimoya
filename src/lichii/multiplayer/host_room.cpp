@@ -147,7 +147,7 @@ void HostRoomWindow::PrepareForShow() {
 }
 
 void HostRoomWindow::UpdateGameList(QStandardItemModel* list) {
-    Lichii::CopyLibraryGames(*game_list, *list);
+    Cherimoya::CopyLibraryGames(*game_list, *list);
     for (int row = 0; row < game_list->rowCount(); ++row) {
         auto* game = game_list->item(row);
         game->setIcon(ArtworkImage::Icon(game->data(Qt::DecorationRole).value<QPixmap>(), 16, 4));
