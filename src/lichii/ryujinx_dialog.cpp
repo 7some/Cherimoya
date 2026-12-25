@@ -15,6 +15,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include "lichii/activation_button.h"
 #include "lichii/game_dialog_layout.h"
 #include "lichii/spotlight/notice.h"
 #include "lichii/spotlight/theme.h"
@@ -56,7 +57,7 @@ QString SaveSummary(const std::filesystem::path& path) {
 
 // One side to keep: a card with a save icon, its name and its summary; the checked card wears the
 // accent outline.
-class SaveCard : public QAbstractButton {
+class SaveCard : public ActivationButton {
 public:
     SaveCard(const QString& title, const QString& summary, const QColor& tint) {
         setCheckable(true);
