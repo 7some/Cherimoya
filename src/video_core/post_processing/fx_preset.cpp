@@ -171,6 +171,9 @@ const FxPresetDesc* FindFxPreset(std::string_view name) {
 }
 
 bool ApplyFxPreset(std::string_view name) {
+    if (Settings::IsSafeMode()) {
+        return false;
+    }
     const FxPresetDesc* preset = FindFxPreset(name);
     if (preset == nullptr) {
         return false;
@@ -184,7 +187,7 @@ bool ApplyFxPreset(std::string_view name) {
 }
 
 bool SaveFxPreset(std::string_view name, std::string_view description) {
-    if (!IsFxPresetName(name)) {
+    if (Settings::IsSafeMode() || !IsFxPresetName(name)) {
         return false;
     }
 
@@ -211,6 +214,9 @@ bool SaveFxPreset(std::string_view name, std::string_view description) {
 }
 
 bool DeleteFxPreset(std::string_view name) {
+    if (Settings::IsSafeMode()) {
+        return false;
+    }
     const FxPresetDesc* preset = FindFxPreset(name);
     if (preset == nullptr || preset->bundled) {
         return false;
@@ -240,6 +246,9 @@ std::string GetActiveFxPreset() {
 }
 
 void SetActiveFxPreset(std::string_view name) {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     Settings::values.post_shader_preset.SetValue(std::string(name));
 }
 

@@ -315,7 +315,8 @@ void Layer::SetPostProcessPass(const Device& device, bool is_applet) {
     };
 
     const u64 generation = VideoCore::FxChain::Instance().Snapshot().generation;
-    const bool enabled = Settings::values.post_shader_enabled.GetValue();
+    const bool enabled =
+        !Settings::IsSafeMode() && Settings::values.post_shader_enabled.GetValue();
 
     if (post_process_generation == generation && post_process_enabled == enabled &&
         post_process_extent.width == render_area.width &&

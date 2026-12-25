@@ -277,10 +277,12 @@ void FxChain::ResetValues(size_t index) {
 }
 
 void FxChain::LoadFromSettings() {
-    auto parsed = ParseFxChain(Settings::values.post_shader_chain.GetValue());
+    const bool safe_mode = Settings::IsSafeMode();
+    auto parsed = safe_mode ? std::vector<FxChainEntry>{}
+                            : ParseFxChain(Settings::values.post_shader_chain.GetValue());
 
     std::scoped_lock lock{mutex};
-    if (entries == parsed) {
+    if (!safe_mode && entries == parsed) {
         return;
     }
     entries = std::move(parsed);
@@ -288,6 +290,9 @@ void FxChain::LoadFromSettings() {
 }
 
 void FxChain::StoreToSettings() const {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     std::string serialized;
     {
         std::scoped_lock lock{mutex};

@@ -95,8 +95,12 @@ ConfigurePostProcessing::ConfigurePostProcessing(QWidget* parent) : Spotlight::D
     auto* enabled = new Spotlight::ToggleSwitch;
     enabled->setAccessibleName(tr("Enable post-processing"));
     enabled->setChecked(Settings::values.post_shader_enabled.GetValue());
-    connect(enabled, &QAbstractButton::toggled, this,
-            [](bool checked) { Settings::values.post_shader_enabled.SetValue(checked); });
+    connect(enabled, &QAbstractButton::toggled, this, [](bool checked) {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
+        Settings::values.post_shader_enabled.SetValue(checked);
+    });
     enabled_box = enabled;
     enable_row->addWidget(enabled);
     root->addLayout(enable_row);
@@ -116,6 +120,9 @@ ConfigurePostProcessing::ConfigurePostProcessing(QWidget* parent) : Spotlight::D
 
     auto* apply_button = new PillButton(tr("Apply"), {}, PillButton::Kind::Accent, 34);
     connect(apply_button, &QAbstractButton::clicked, this, [this]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         const QString name = preset_combo->currentData().toString();
         if (name.isEmpty()) {
             return;
@@ -128,6 +135,9 @@ ConfigurePostProcessing::ConfigurePostProcessing(QWidget* parent) : Spotlight::D
     auto* reset_button = new PillButton(tr("Reset Values"), {}, PillButton::Kind::Control, 34);
     reset_button->setToolTip(tr("Return every effect to the values the preset ships with."));
     connect(reset_button, &QAbstractButton::clicked, this, [this]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         const std::string active = VideoCore::GetActiveFxPreset();
         if (active.empty()) {
             return;
@@ -149,6 +159,9 @@ ConfigurePostProcessing::ConfigurePostProcessing(QWidget* parent) : Spotlight::D
     auto* clear_button = new PillButton(tr("Clear"), {}, PillButton::Kind::Control, 34);
     clear_button->setToolTip(tr("Remove every effect in use and deselect the preset."));
     connect(clear_button, &QAbstractButton::clicked, this, [this]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         VideoCore::FxChain::Instance().Clear();
         VideoCore::SetActiveFxPreset(std::string());
         preset_combo->setCurrentIndex(0);
@@ -190,6 +203,9 @@ ConfigurePostProcessing::ConfigurePostProcessing(QWidget* parent) : Spotlight::D
         new PillButton(tr("Add Effect"), QStringLiteral("plus"), PillButton::Kind::Accent, 34);
     add_button->setEnabled(add_combo->count() > 0);
     connect(add_button, &QAbstractButton::clicked, this, [this]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         const QString key = add_combo->currentData().toString();
         const qsizetype separator = key.indexOf(QLatin1Char('|'));
         if (separator < 0) {
@@ -252,6 +268,9 @@ void ConfigurePostProcessing::ApplyStructuralChange() {
 }
 
 void ConfigurePostProcessing::SavePreset() {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     Spotlight::Dialog ask(this);
     ask.setWindowTitle(tr("Save Preset"));
     ask.setFixedWidth(400);
@@ -375,6 +394,9 @@ void ConfigurePostProcessing::BuildUniformRow(int index, const VideoCore::FxUnif
         toggle->setAccessibleName(label);
         toggle->setChecked(value[0] != 0.0f);
         connect(toggle, &QAbstractButton::toggled, this, [index, name](bool checked) {
+            if (Settings::IsSafeMode()) {
+                return;
+            }
             std::array<float, 4> next{};
             if (checked) {
                 next[0] = 1.0f;
@@ -401,6 +423,9 @@ void ConfigurePostProcessing::BuildUniformRow(int index, const VideoCore::FxUnif
             combo->setCurrentIndex(current);
         }
         connect(combo, &QComboBox::currentIndexChanged, this, [index, name](int selected) {
+            if (Settings::IsSafeMode()) {
+                return;
+            }
             std::array<float, 4> next{};
             next[0] = static_cast<float>(selected);
             VideoCore::FxChain::Instance().SetValue(static_cast<size_t>(index), name, next);
@@ -436,6 +461,9 @@ void ConfigurePostProcessing::BuildUniformRow(int index, const VideoCore::FxUnif
         const auto desc = uniform;
         connect(slider, &QSlider::valueChanged, this,
                 [index, name, desc, component, value_label](int steps) {
+                    if (Settings::IsSafeMode()) {
+                        return;
+                    }
                     auto next = CurrentValue(index, desc);
                     next[component] = desc.ui_min + static_cast<float>(steps) * desc.ui_step;
                     VideoCore::FxChain::Instance().SetValue(static_cast<size_t>(index), name, next);
@@ -485,6 +513,9 @@ void ConfigurePostProcessing::BuildSlot(int index, const VideoCore::FxChainEntry
                          {}, {}, controls);
 
     connect(up_button, &QAbstractButton::clicked, this, [this, index]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         VideoCore::FxChain::Instance().Move(static_cast<size_t>(index), -1);
         const bool moved_open = expanded.remove(index);
         if (expanded.remove(index - 1)) {
@@ -496,6 +527,9 @@ void ConfigurePostProcessing::BuildSlot(int index, const VideoCore::FxChainEntry
         ApplyStructuralChange();
     });
     connect(down_button, &QAbstractButton::clicked, this, [this, index]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         VideoCore::FxChain::Instance().Move(static_cast<size_t>(index), 1);
         const bool moved_open = expanded.remove(index);
         if (expanded.remove(index + 1)) {
@@ -507,6 +541,9 @@ void ConfigurePostProcessing::BuildSlot(int index, const VideoCore::FxChainEntry
         ApplyStructuralChange();
     });
     connect(remove_button, &QAbstractButton::clicked, this, [this, index]() {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         VideoCore::FxChain::Instance().Remove(static_cast<size_t>(index));
         QSet<int> shifted;
         for (const int open_index : expanded) {
@@ -522,6 +559,9 @@ void ConfigurePostProcessing::BuildSlot(int index, const VideoCore::FxChainEntry
     auto* combo = new QComboBox(sources);
     PopulateEffectCombo(combo, entry);
     connect(combo, &QComboBox::currentIndexChanged, this, [this, index, combo](int) {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         const QString key = combo->currentData().toString();
         const qsizetype separator = key.indexOf(QLatin1Char('|'));
         if (separator < 0) {
@@ -561,6 +601,9 @@ void ConfigurePostProcessing::BuildSlot(int index, const VideoCore::FxChainEntry
         }
         auto* reset = new PillButton(tr("Reset to defaults"), {}, PillButton::Kind::Control, 32);
         connect(reset, &QAbstractButton::clicked, this, [this, index]() {
+            if (Settings::IsSafeMode()) {
+                return;
+            }
             VideoCore::FxChain::Instance().ResetValues(static_cast<size_t>(index));
             ApplyStructuralChange();
         });
