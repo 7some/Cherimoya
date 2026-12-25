@@ -38,6 +38,10 @@ public:
     /// The library folder badge: on the artwork of large tiles, in a row below smaller ones. Empty
     /// when the game shows no folder or the badge does not fit.
     QRect FolderBadgeRect(const QRect& cell, const QModelIndex& index, bool hover) const;
+    /// The community compatibility badge in the artwork's top-left corner, or beside the name
+    /// without artwork. Empty while the opt-in display is off, the game has no matched catalog
+    /// entry, or the badge does not fit.
+    QRect CompatibilityBadgeRect(const QRect& cell, const QModelIndex& index) const;
     QString ToolTip(const QPoint& point, const QRect& cell, const QModelIndex& index) const;
     /// Whether any game shows its library folder, so tiles too small for the badge on their
     /// artwork keep a row for it.

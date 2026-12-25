@@ -8,6 +8,7 @@
 #include <QTextLayout>
 
 #include "lichii/game/artwork_image.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/game/console_badge.h"
 #include "lichii/game/folder_badge.h"
 #include "lichii/game/game_card.h"
@@ -333,6 +334,34 @@ QRect GameCard::FolderBadgeRect(const QRect& cell, const QModelIndex& index, boo
             FolderBadge::Width(name, right - left + 1), FolderBadge::Height};
 }
 
+QRect GameCard::CompatibilityBadgeRect(const QRect& cell, const QModelIndex& index) const {
+    const auto game =
+        index.data(GameListItemPath::CompatibilityRole).value<CompatibilityCatalog::Game>();
+    if (game.status.isEmpty()) {
+        return {};
+    }
+    const QRect tile = CardRect(cell, index);
+    if (icon_size == 0) {
+        const int max_width = std::max(0, tile.width() / 2 - 8);
+        const int width = CompatibilityBadge::Width(game.status, max_width, true);
+        if (width <= 0) {
+            return {};
+        }
+        return QRect(tile.right() - 8 - width + 1,
+                     tile.center().y() + 1 - CompatibilityBadge::CompactHeight / 2, width,
+                     CompatibilityBadge::CompactHeight);
+    }
+    const bool compact = icon_size < BadgeOnArt;
+    const int width =
+        CompatibilityBadge::Width(game.status, std::max(0, tile.width() - 20), compact);
+    if (width <= 0) {
+        return {};
+    }
+    const int inset = icon_size < 60 ? 4 : 10;
+    return {tile.x() + inset, tile.y() + inset, width,
+            compact ? CompatibilityBadge::CompactHeight : CompatibilityBadge::Height};
+}
+
 QString GameCard::ToolTip(const QPoint& point, const QRect& cell, const QModelIndex& index) const {
     const auto program_id = index.data(GameListItemPath::ProgramIdRole).toULongLong();
     const bool favorite = program_id != 0 && UISettings::values.favorited_ids.contains(program_id);
@@ -344,6 +373,10 @@ QString GameCard::ToolTip(const QPoint& point, const QRect& cell, const QModelIn
     }
     if (FolderBadgeRect(cell, index, true).contains(point)) {
         return FolderBadge::ToolTip(index);
+    }
+    if (CompatibilityBadgeRect(cell, index).contains(point)) {
+        return CompatibilityBadge::ToolTip(
+            index.data(GameListItemPath::CompatibilityRole).value<CompatibilityCatalog::Game>());
     }
     return {};
 }
