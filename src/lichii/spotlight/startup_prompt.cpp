@@ -300,7 +300,8 @@ void StartupPrompt::mouseReleaseEvent(QMouseEvent* event) {
 }
 
 void StartupPrompt::keyPressEvent(QKeyEvent* event) {
-    if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier) {
         auto* focused = qobject_cast<QAbstractButton*>(focusWidget());
         auto* target = focused != nullptr && !focused->isCheckable() ? focused : default_button;
         if (target != nullptr) {
