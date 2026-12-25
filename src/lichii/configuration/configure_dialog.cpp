@@ -250,9 +250,12 @@ public:
         setFocusPolicy(Qt::StrongFocus);
         setCursor(Qt::PointingHandCursor);
         setMouseTracking(true);
+        QStringList names;
         for (const auto& option : options) {
+            names.append(option.first);
             connect(option.second, &QCheckBox::toggled, this, [this] { update(); });
         }
+        setAccessibleDescription(names.join(QStringLiteral(", ")));
         setFixedWidth(SegmentRect(static_cast<int>(options.size()) - 1).right() + 4);
     }
 
@@ -309,14 +312,29 @@ protected:
     void keyPressEvent(QKeyEvent* event) override {
         switch (event->key()) {
         case Qt::Key_Left:
+        case Qt::Key_Up:
         case Qt::Key_Right:
-            focused = std::clamp(focused + (event->key() == Qt::Key_Left ? -1 : 1), 0,
-                                 static_cast<int>(options.size()) - 1);
+        case Qt::Key_Down: {
+            const int step = event->key() == Qt::Key_Left || event->key() == Qt::Key_Up ? -1 : 1;
+            focused = std::clamp(focused + step, 0, static_cast<int>(options.size()) - 1);
+            update();
+            return;
+        }
+        case Qt::Key_Home:
+            focused = 0;
+            update();
+            return;
+        case Qt::Key_End:
+            focused = static_cast<int>(options.size()) - 1;
             update();
             return;
         case Qt::Key_Space:
         case Qt::Key_Return:
         case Qt::Key_Enter:
+            if ((event->modifiers() & ~Qt::KeypadModifier) != Qt::NoModifier) {
+                event->ignore();
+                return;
+            }
             Toggle(focused);
             return;
         default:
