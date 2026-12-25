@@ -47,6 +47,8 @@ ctest --test-dir build/compatibility-report --output-on-failure
 
 The target also joins the normal Qt build when `LICHII_TESTS` is enabled. It uses the production Qt string-conversion definitions. Tests cover consent gates, catalog confirmation and pagination, stale responses, cancellation, double submission, exact allowed fields, retry identity, field errors, rate limits, malformed/oversized responses and unsafe receipt URLs. A loopback HTTP fixture checks actual Qt transport and ensures a seeded cookie is not sent. Neither fake transport nor loopback tests can send a production report.
 
+The same test directory builds `compatibility_catalog_tests`. These cover title normalization, validated search URLs and game page URLs, malformed and oversized catalog responses, strict unambiguous title matching, opt-in traffic gating, transport attributes, bounded parallel requests, session caching, clearing and disabling behavior, plus badge palette, sizing, tooltips and painting. Its fake transport cannot reach the live site.
+
 For a synthetic dialog using only fake transport:
 
 ```sh
