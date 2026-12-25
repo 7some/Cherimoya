@@ -8,7 +8,7 @@ Check the editable experience and setup tabs, then the public JSON preview. Buil
 
 Both attestations start unchecked and reset after an edit or submission attempt. The player must affirm both and press **Submit report**. No account or embedded secret is required. Names, handles, report text, hardware and settings are public. The service sees the client's IP address and uses it for rate limiting. This feature never reads or uploads logs or files.
 
-**Clear draft** resets editable content and catalog confirmation. Cancel aborts an outstanding search or stops waiting for submission. Cancellation cannot retract data already received by the server. After an uncertain response, an explicit retry of an unchanged draft reuses the same UUID and body. There are no automatic retries. Closing the dialog discards the identity, so check for an accepted report before starting another draft.
+**Clear draft** resets editable content and catalog confirmation. Cancel aborts an outstanding search or stops waiting for submission. Cancellation cannot retract data already received by the server. After an uncertain response, an explicit retry of an unchanged draft reuses the same UUID and body. There are no automatic retries. Closing the dialog discards that identity, so check for an accepted report before starting another draft.
 
 ## Compatibility badges
 
