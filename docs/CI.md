@@ -13,7 +13,8 @@ For a published manual run on `nx2`, `release-binaries` reads the version from `
 `Cherimoya 1.0.0` or `Cherimoya 1.0.1-rc1`). The release notes prepend the matching
 `## [<X.Y.Z>]` section from `CHANGELOG.md` under **Changes** before the platform download tables;
 release candidates use the section for their base version, matching `tools/ci/bump-version.sh`.
-The release tag remains `build-<run number>` for the updater.
+Published stable packages are regular GitHub releases (not pre-releases). The release tag remains
+`build-<run number>` for the updater.
 
 Before releasing, update `VERSION` and move the `Unreleased` changelog entries under a new
 `## [<X.Y.Z>] - <date>` heading (or use `tools/ci/bump-version.sh`). The prepare job fails early if

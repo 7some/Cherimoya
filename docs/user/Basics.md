@@ -18,7 +18,7 @@ If your GPU doesn't support or is just behind by a minor version on Linux/*nix, 
 
 Download releases only from Cherimoya's [GitHub Releases](https://github.com/7some/Cherimoya/releases):
 
-- **Stable releases** (`Cherimoya YYYY.MM.N`, tagged `build-N`): Recommended for most users.
+- **Stable releases** (`Cherimoya X.Y.Z`, tagged `build-N`): Recommended for most users.
 - **Nightly pre-releases** (tagged `nightly`): Automated builds from `nx2` containing the latest fixes and changes, with higher risk of regressions.
 
 ## User configuration

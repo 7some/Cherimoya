@@ -1348,11 +1348,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ci-src/tools/ci/archive-symbols.sh "build-$GITHUB_RUN_NUMBER" "$GITHUB_SHA" symbols
 
-  # Publishes every binary as a GitHub pre-release once every platform built: on pushes to
+  # Publishes every binary as a GitHub release once every platform built: on pushes to
   # nx2-experimental, and on manual runs unless "Publish the binaries as a GitHub release" is
-  # unticked. A nightly run updates today's "nightly" pre-release in place, or archives the
-  # previous UTC day under nightly-YYYY-MM-DD and publishes a new daily "nightly" pre-release, and
-  # never makes a build-N tag or release.
+  # unticked. Stable packages are regular releases (not pre-releases). A nightly run updates
+  # today's "nightly" pre-release in place, or archives the previous UTC day under
+  # nightly-YYYY-MM-DD and publishes a new daily "nightly" pre-release, and never makes a build-N
+  # tag or release.
   release:
     name: Publish release
     needs: [prepare-release, build]
@@ -1509,7 +1510,6 @@ jobs:
           gh release create "${tag}" dist/* \
             --repo "${GITHUB_REPOSITORY}" \
             --verify-tag \
-            --prerelease \
             --title "${BUILD_LABEL:-Cherimoya ${GITHUB_REF_NAME} build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})}" \
             --notes-file notes.md
 
