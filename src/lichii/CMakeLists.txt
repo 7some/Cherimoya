@@ -48,6 +48,8 @@ add_executable(lichii
     Info.plist
     about_dialog.cpp
     about_dialog.h
+    compatibility_catalog.cpp
+    compatibility_catalog.h
     compatibility_report.cpp
     compatibility_report.h
     applets/qt_amiibo_settings.cpp
