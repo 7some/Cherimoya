@@ -9616,7 +9616,7 @@ static QPalette CherimoyaPalette() {
 }
 
 void MainWindow::UpdateMenuIcons() {
-    const std::array<std::pair<QAction*, const char*>, 60> icons{{
+    const std::array<std::pair<QAction*, const char*>, 61> icons{{
         {ui->action_Install_File_NAND, "download"},
         {ui->action_Load_File, "file"},
         {ui->action_Load_Folder, "folder"},
@@ -9671,6 +9671,7 @@ void MainWindow::UpdateMenuIcons() {
         {ui->action_Launch_Controller, "gamepad"},
         {ui->action_Launch_PhotoViewer, "image"},
         {ui->action_Open_UserHandbook, "help"},
+        {ui->action_Join_Discord, "chat"},
         {ui->action_Apply_Recommended_Settings, "wand"},
         {ui->action_Restore_Previous_Settings, "restart"},
         {ui->action_Check_For_Updates, "download"},
