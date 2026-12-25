@@ -2483,7 +2483,12 @@ void ConfigureDialog::RebuildGameFolders() {
         const auto& folder = game_dirs[i];
         const bool built_in = IsBuiltInFolder(folder);
         const QString path = QString::fromStdString(folder.path);
+        const QString label = built_in ? (folder.path == "SDMC"       ? tr("SD card")
+                                          : folder.path == "UserNAND" ? tr("User NAND")
+                                                                      : tr("System NAND"))
+                                       : QDir::toNativeSeparators(path);
         auto* menu_button = new Spotlight::CircleButton(QStringLiteral("dots-three"), 32);
+        menu_button->setAccessibleName(tr("More for %1").arg(label));
         auto* menu = new QMenu(menu_button);
         const auto changed = [this] {
             game_dirs_changed = true;
@@ -2527,10 +2532,7 @@ void ConfigureDialog::RebuildGameFolders() {
                 menu_button->width() - menu->sizeHint().width(), menu_button->height() + 5)));
         });
         if (built_in) {
-            const QString title = folder.path == "SDMC"       ? tr("SD card")
-                                  : folder.path == "UserNAND" ? tr("User NAND")
-                                                              : tr("System NAND");
-            SettingsPage::AddRow(folders_layout, title, tr("Built-in location"),
+            SettingsPage::AddRow(folders_layout, label, tr("Built-in location"),
                                  QStringLiteral("hard-drives"), Tints::Blue(), menu_button);
             continue;
         }
