@@ -9615,7 +9615,6 @@ static QPalette CherimoyaPalette() {
     return palette;
 }
 
-// Assigns the themed menu icons used by the main window actions.
 void MainWindow::UpdateMenuIcons() {
     const std::array<std::pair<QAction*, const char*>, 61> icons{{
         {ui->action_Install_File_NAND, "download"},
