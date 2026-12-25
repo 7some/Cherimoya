@@ -114,6 +114,9 @@ u32 CalculateWidth(u32 height, Settings::AspectRatio ratio) {
 }
 
 void SaveWindowState() {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     const auto window_state_config_loc =
         FS::PathToUTF8String(FS::GetEdenPath(FS::EdenPath::ConfigDir) / "window_state.ini");
 

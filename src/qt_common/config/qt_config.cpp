@@ -115,7 +115,7 @@ void QtConfig::SaveShowFullscreenHint(bool show) {
 }
 
 bool QtConfig::SetAddonEnabled(u64 title_id, const std::string& name, bool enabled) {
-    if (!global) {
+    if (!global || Settings::IsSafeMode()) {
         return false;
     }
     auto& addons = Settings::values.disabled_addons;

@@ -134,10 +134,16 @@ private:
 
 void Config::SaveGameValue(const std::string& config_name, const Settings::BasicSetting& setting,
                            const std::string& value) {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     GameConfigWriter{config_name}.Save(setting, value);
 }
 
 bool Config::WriteToIni() const {
+    if (Settings::IsSafeMode()) {
+        return false;
+    }
     std::string config_type;
     switch (type) {
     case ConfigType::GlobalConfig:
