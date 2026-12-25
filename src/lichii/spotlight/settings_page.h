@@ -12,6 +12,7 @@
 #include <QSet>
 #include <QStringList>
 #include <QWidget>
+#include "lichii/activation_button.h"
 #include "common/settings_enums.h"
 
 class QComboBox;
@@ -74,7 +75,7 @@ int SuggestedPresetTier(const VkDeviceInfo::Record* device);
 QString PerformancePresetName(int index);
 
 /// A performance preset choice of Settings > General: Auto, Low-end, Mid-range or High-end.
-class PresetCard final : public QAbstractButton {
+class PresetCard final : public ActivationButton {
 public:
     PresetCard(const QString& title, QString description, QWidget* parent = nullptr);
     void SetSuggestion(QString device, QString tier);

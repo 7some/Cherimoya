@@ -41,6 +41,7 @@
 #include <QTextDocumentFragment>
 #include <QTimer>
 #include <QVBoxLayout>
+#include "lichii/activation_button.h"
 #include "common/settings.h"
 #include "lichii/configuration/configuration_shared.h"
 #include "lichii/configuration/shared_widget.h"
@@ -371,12 +372,12 @@ private:
     bool row_pressed = false;
 };
 
-class RowCopy final : public QAbstractButton {
+class RowCopy final : public ActivationButton {
 protected:
     void paintEvent(QPaintEvent*) override {}
 };
 
-class SettingsScope final : public QAbstractButton {
+class SettingsScope final : public ActivationButton {
 public:
     explicit SettingsScope(const QString& title) {
         setText(title);
@@ -458,7 +459,7 @@ private:
     }
 };
 
-class HeaderAction final : public QAbstractButton {
+class HeaderAction final : public ActivationButton {
 public:
     enum class Kind { Library, Reset, Link };
 
@@ -563,7 +564,7 @@ private:
     Kind kind;
 };
 
-class NavigationButton final : public QAbstractButton {
+class NavigationButton final : public ActivationButton {
 public:
     NavigationButton(const QString& title, QString icon_, QColor icon_color_)
         : icon{std::move(icon_)}, icon_color{icon_color_} {
@@ -657,7 +658,7 @@ private:
     bool keyboard_focus = false;
 };
 
-class ManageButton final : public QAbstractButton {
+class ManageButton final : public ActivationButton {
 public:
     explicit ManageButton(const QString& label) {
         setText(label);
@@ -1263,7 +1264,7 @@ bool IsControl(QWidget* widget) {
            qobject_cast<QAbstractSlider*>(widget);
 }
 
-class GlyphButton final : public QAbstractButton {
+class GlyphButton final : public ActivationButton {
 public:
     explicit GlyphButton(const QString& glyph) {
         setText(glyph);
@@ -1286,7 +1287,7 @@ protected:
     }
 };
 
-class SwatchButton final : public QAbstractButton {
+class SwatchButton final : public ActivationButton {
 public:
     explicit SwatchButton(QAbstractButton* source_) : source{source_} {
         setFixedSize(34, 34);
@@ -1347,7 +1348,7 @@ QWidget* RadioControl(const QList<QRadioButton*>& radios) {
     return control;
 }
 
-class Chip final : public QAbstractButton {
+class Chip final : public ActivationButton {
 public:
     explicit Chip(const QString& label) {
         setText(label);
@@ -2173,8 +2174,9 @@ QString PerformancePresetName(int index) {
 }
 
 PresetCard::PresetCard(const QString& title, QString description_, QWidget* parent)
-    : QAbstractButton(parent), description{std::move(description_)} {
+    : ActivationButton(parent), description{std::move(description_)} {
     setText(title);
+    setAccessibleDescription(description);
     setCheckable(true);
     setProperty("spotlightTransparent", true);
     setAttribute(Qt::WA_Hover);
