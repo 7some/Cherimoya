@@ -4428,6 +4428,8 @@ QWidget* SettingsPage::BindSlider(QSlider* source) {
     }
     auto* minus = new GlyphButton(QStringLiteral("\u2212"));
     auto* plus = new GlyphButton(QStringLiteral("+"));
+    minus->setAccessibleName(SettingsPage::tr("Decrease"));
+    plus->setAccessibleName(SettingsPage::tr("Increase"));
     const bool inverted = source->invertedAppearance();
     connect(minus, &QAbstractButton::clicked, proxy, [proxy, inverted] {
         proxy->triggerAction(inverted ? QAbstractSlider::SliderSingleStepAdd
