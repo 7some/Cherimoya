@@ -6,28 +6,45 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 
 ## [Unreleased]
 
-- Added compatibility filtering and sorting to the desktop library and the Big Picture menu. When
-  **Show Compatibility Badges** is enabled, the library can be filtered by Playable, Ingame, Boots,
-  Nothing or Hide untested, and sorted from best to worst compatibility status. Turning badges off
-  clears the filter and resets a compatibility sort.
+- Added compatibility filtering and sorting to the desktop library header and the Big Picture menu.
+  When **Show Compatibility Badges** is enabled, the library can be filtered by All games,
+  Playable, Ingame, Boots, Nothing or Hide untested, and sorted best-first through Perfect,
+  Playable, Runs, Loads, Unplayable, Untested and unmatched games, with titles as the tie-breaker.
+  Filtering and sorting update as lookup results arrive. Turning badges off disables these
+  controls, clears the filter and resets a compatibility sort.
+- Added **Join The Discord** to the Help menu, opening the Cherimoya community Discord invite in the
+  browser. Help links to the Mods Page, User Handbook and Discord now explain that they open in
+  the browser.
 
 ## [1.0.0] - 2026-12-25
 
-- Rebranded the app as Cherimoya with new artwork and icons, and updated metadata, links,
-  documentation and the warning about unofficial websites.
-- Added opt-in Compatibility Badges. When **Show Compatibility Badges** is enabled, library titles
-  are looked up on the Cherimoya compatibility website and matching games show status pills in the
-  library grid and list, with the median outcome, report count and best known setup in a tooltip.
-  Matched games also gain a **View compatibility page** action.
+- Rebranded Lichii as Cherimoya with new logo, wordmark and app artwork/icons across desktop,
+  macOS, Android and the bug-report site, and updated metadata, About links, documentation and the
+  warning about unofficial websites and downloads.
+- Bundled the RomConverto tool with Windows, Linux (x64 and ARM64) and macOS (x64 and ARM64)
+  desktop releases and added **Tools → RomConverto...** to launch the bundled copy. The action is
+  disabled while a game is running, and the Windows uninstaller removes the helper.
+- Fixed Linux AppImage startup so Qt loads its configuration and plugins from inside the AppImage
+  instead of looking for them on the host.
+- Added opt-in Compatibility Badges, off by default. When **Show Compatibility Badges** is enabled,
+  library titles are looked up on the Cherimoya compatibility website and uniquely matched games
+  show status pills on library tiles and list rows, with the status summary, median report outcome,
+  report count and best known setup in a tooltip. Matched games also gain a **View compatibility
+  page** action. Matching uses normalized titles, never Nintendo title IDs; lookups and results
+  are session-only, and turning the setting off aborts pending requests, clears cached results and
+  removes the badges.
 - Added **Launch in safe mode** and **Reset game settings** to game menus and recovery cards. Safe
   mode skips mods, cheats, LayeredFS, per-game overrides, custom shaders and GPU layer settings,
   disables implicit Vulkan layers and prevents configuration changes from being saved for the
-  session.
-- Added a Diagnostics overview in Settings → Diagnostics. A **This PC** section shows the GPU
+  session. Reset game settings removes a game's custom configuration after confirmation.
+- Added new overview sections to Settings → Diagnostics. A **This PC** section shows the GPU
   driver, Vulkan device and API version, firmware version and key files, plus a **Create bug
-  bundle** action. A **Shader caches** section lists saved per-game shader caches and their sizes.
+  bundle** action. A **Shader caches** section lists saved per-game shader caches with their game
+  titles and sizes.
 - Improved keyboard and screen-reader accessibility across the interface. Enter activates choice
   rows, cards, buttons and custom controls (modified Enter is ignored), segmented controls support
   arrow-key navigation, and controls, sliders, status indicators, game filters, screenshot previews
-  and recovery cards have screen-reader labels and descriptions.
+  and recovery cards have screen-reader labels and descriptions. These improvements cover the main
+  window, library, Big Picture, settings, mod store, NUP dialogs, save management, input and
+  per-game settings, profiles, startup prompts, in-game menus and Nextendo Live.
 - Refreshed translations for the new and changed strings across all supported languages.
