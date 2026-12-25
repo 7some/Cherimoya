@@ -6,6 +6,7 @@
 
 // Static Qt on macOS doesn't use Vulkan
 // Other platforms do, and thus have conflicting VulkanMemoryAllocator symbols
+#include "lichii/activation_button.h"
 #include "core/launch_params.h"
 #if defined(QT_STATICPLUGIN) && !defined(__APPLE__)
 #undef VMA_IMPLEMENTATION
@@ -3031,7 +3032,7 @@ void MainWindow::AllowOSSleep() {
 namespace {
 
 /// A choice in a picker card: an icon tile, a title over a detail line, and a caret.
-class ChoiceRow final : public QAbstractButton {
+class ChoiceRow final : public ActivationButton {
 public:
     ChoiceRow(QStringView icon_, const QColor& tint_, const QString& title, const QString& detail_)
         : icon{icon_.toString()}, tint{tint_}, detail{detail_} {
