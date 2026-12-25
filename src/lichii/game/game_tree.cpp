@@ -192,6 +192,16 @@ public:
                                view);
             return true;
         }
+        if (event->type() == QEvent::ToolTip &&
+            CompatibilityRect(option, index).contains(event->pos())) {
+            QToolTip::showText(
+                event->globalPos(),
+                CompatibilityBadge::ToolTip(
+                    index.data(GameListItemPath::CompatibilityRole)
+                        .value<CompatibilityCatalog::Game>()),
+                view);
+            return true;
+        }
         return QStyledItemDelegate::helpEvent(event, view, option, index);
     }
 
