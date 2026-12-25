@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "lichii/activation_button.h"
 #include "lichii/loading_screen.h"
 
 #include <algorithm>
@@ -35,10 +36,10 @@ QColor Secondary() {
     return Color::TextSoft();
 }
 
-class LoadingButton final : public QAbstractButton {
+class LoadingButton final : public ActivationButton {
 public:
     LoadingButton(const QString& text, QString icon, bool accent_, QWidget* parent)
-        : QAbstractButton(parent), icon_name(std::move(icon)), accent(accent_) {
+        : ActivationButton(parent), icon_name(std::move(icon)), accent(accent_) {
         setText(text);
         setFixedHeight(42);
         setCursor(Qt::PointingHandCursor);
