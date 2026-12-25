@@ -90,7 +90,7 @@ The device feature set comes from the SDK the dylib is compiled against, not fro
 MoltenVK gates `supportsMetal4` and `supportsApple10` behind `MVK_XCODE_26` (SDK 260000), and what
 that gate feeds is real — the 32 KiB maximum texture dimension, sampler mip LOD bias and depth bounds
 test all report as unsupported without it, which a Maxwell3D translator loses. So the workflow builds
-the dylib on `macos-26` (Xcode 26, macOS 26 SDK) while the tester app stays on `macos-15` for release
+the dylib on `macos-26` (Xcode 26, macOS 26 SDK) while the tester app stays on `macos-26` for release
 parity, and the run fails when the built dylib's load commands name an SDK older than 26. Build locally
 with Xcode 26 or newer, not with an older one.
 

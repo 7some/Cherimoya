@@ -42,7 +42,7 @@ jobs:
     # supportsMetal4 and supportsApple10 behind MVK_XCODE_26 (SDK 260000), and what that gate feeds
     # is real - 32 KiB max texture dimension, sampler mip LOD bias and depth bounds test all read as
     # unsupported without it. A macOS 15 SDK build cannot see any of them. The tester app below stays
-    # on macos-15, the image Cherimoya's release is built on.
+    # on macos-26, the image Cherimoya's release is built on.
     runs-on: macos-26
     timeout-minutes: 60
     outputs:
@@ -173,7 +173,7 @@ jobs:
     name: Tester macOS app
     needs: dylib
     if: inputs.tester_app || contains(github.event.head_commit.message, '[tester build]')
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 180
     env:
       RELEASE_TAG: ${{ needs.dylib.outputs.release_tag }}
