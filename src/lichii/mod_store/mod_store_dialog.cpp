@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "lichii/activation_button.h"
 #include "lichii/mod_store/mod_store_dialog.h"
 
 #include <algorithm>
@@ -432,9 +433,9 @@ private:
     QColor fill;
 };
 
-class PreviewButton final : public QAbstractButton {
+class PreviewButton final : public ActivationButton {
 public:
-    explicit PreviewButton(QWidget* parent) : QAbstractButton(parent) {
+    explicit PreviewButton(QWidget* parent) : ActivationButton(parent) {
         setFixedSize(76, 44);
         setCheckable(true);
         setFocusPolicy(Qt::TabFocus);
@@ -472,11 +473,11 @@ private:
     Picture picture{7, true};
 };
 
-class ModCard final : public QAbstractButton {
+class ModCard final : public ActivationButton {
 public:
     ModCard(const QString& title, QString subtitle_, QString source_, QString verification_,
             QWidget* parent)
-        : QAbstractButton(parent), subtitle(std::move(subtitle_)), source(std::move(source_)),
+        : ActivationButton(parent), subtitle(std::move(subtitle_)), source(std::move(source_)),
           verification(std::move(verification_)) {
         setText(title);
         setAccessibleName(title);
