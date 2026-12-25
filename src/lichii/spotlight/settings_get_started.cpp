@@ -17,6 +17,7 @@
 #include <QScrollArea>
 #include <QVBoxLayout>
 #include <QVariantAnimation>
+#include "lichii/activation_button.h"
 #include "common/fs/fs.h"
 #include "common/fs/path_util.h"
 #include "core/core.h"
@@ -92,10 +93,10 @@ protected:
 
 } // namespace
 
-class GetStarted::Step final : public QAbstractButton {
+class GetStarted::Step final : public ActivationButton {
 public:
     Step(int number_, const QString& name, QWidget* parent)
-        : QAbstractButton(parent), number{number_} {
+        : ActivationButton(parent), number{number_} {
         setText(name);
         setAccessibleName(name);
         setFocusPolicy(Qt::TabFocus);
@@ -217,10 +218,10 @@ private:
     HoverFade hover{this};
 };
 
-class GetStarted::Card final : public QAbstractButton {
+class GetStarted::Card final : public ActivationButton {
 public:
     Card(const Option& option, QWidget* parent)
-        : QAbstractButton(parent), icon{option.icon}, icon_color{option.icon_color},
+        : ActivationButton(parent), icon{option.icon}, icon_color{option.icon_color},
           done{option.done}, margin{option.done ? 22 : 21} {
         setAccessibleName(option.title);
         setAccessibleDescription(option.description);
@@ -357,12 +358,12 @@ private:
     HoverFade hover{this};
 };
 
-class GetStarted::Button final : public QAbstractButton {
+class GetStarted::Button final : public ActivationButton {
 public:
     enum class Kind { Back, Skip, Continue };
 
     Button(const QString& label, QString icon_, Kind kind_, QWidget* parent)
-        : QAbstractButton(parent), icon{std::move(icon_)}, kind{kind_} {
+        : ActivationButton(parent), icon{std::move(icon_)}, kind{kind_} {
         setText(label);
         setFont(Font(14, 600));
         setCursor(Qt::PointingHandCursor);
