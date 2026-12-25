@@ -32,3 +32,32 @@ target_include_directories(compatibility_report_tests PRIVATE ../..)
 target_link_libraries(compatibility_report_tests PRIVATE Qt6::Widgets Qt6::Network Qt6::Test)
 add_test(NAME compatibility_report COMMAND compatibility_report_tests)
 set_tests_properties(compatibility_report PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(compatibility_catalog_tests
+    compatibility_catalog_test.cpp
+    ../../lichii/compatibility_catalog.cpp
+    ../../lichii/compatibility_catalog.h
+    ../../lichii/game/compatibility_badge.cpp
+    ../../lichii/game/compatibility_badge.h
+    ../../lichii/spotlight/theme.cpp
+    ../../../dist/qt_themes/lichii/spotlight.qrc
+)
+target_compile_features(compatibility_catalog_tests PRIVATE cxx_std_20)
+target_compile_definitions(compatibility_catalog_tests PRIVATE
+    QT_USE_QSTRINGBUILDER
+    QT_NO_CAST_FROM_ASCII
+    QT_NO_CAST_TO_ASCII
+    QT_NO_NARROWING_CONVERSIONS_IN_CONNECT
+    QT_NO_PROCESS_COMBINED_ARGUMENT_START
+    QT_NO_URL_CAST_FROM_STRING
+)
+target_include_directories(compatibility_catalog_tests PRIVATE ../..)
+target_link_libraries(compatibility_catalog_tests PRIVATE
+    Qt6::Widgets
+    Qt6::Network
+    Qt6::Test
+)
+add_test(NAME compatibility_catalog COMMAND compatibility_catalog_tests)
+set_tests_properties(compatibility_catalog PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+)
