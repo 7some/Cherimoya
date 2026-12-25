@@ -12,6 +12,7 @@
 #include <QPainter>
 #include <QToolButton>
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/library_header.h"
 #include "lichii/spotlight/menu.h"
 #include "lichii/spotlight/theme.h"
@@ -21,10 +22,10 @@ namespace Spotlight {
 
 namespace {
 
-class LibraryMenuButton final : public QAbstractButton {
+class LibraryMenuButton final : public ActivationButton {
 public:
     LibraryMenuButton(QStringView icon_name, QWidget* parent)
-        : QAbstractButton(parent), glyph(icon_name) {
+        : ActivationButton(parent), glyph(icon_name) {
         SetMetrics(34, 13, 15, 14);
         setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
         setCursor(Qt::PointingHandCursor);
