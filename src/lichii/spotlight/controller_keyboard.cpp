@@ -18,6 +18,7 @@
 #include <QTextEdit>
 #include <QVBoxLayout>
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/big_picture.h"
 #include "lichii/spotlight/controller_keyboard.h"
 #include "lichii/spotlight/theme.h"
@@ -38,9 +39,9 @@ constexpr QStringView Upper = u"!@#$%^&*()_"
 constexpr int Columns = 11;
 static_assert(Lower.size() == Upper.size() && Lower.size() == 4 * Columns + 3);
 
-class Key final : public QAbstractButton {
+class Key final : public ActivationButton {
 public:
-    explicit Key(const QString& label, QWidget* parent) : QAbstractButton(parent) {
+    explicit Key(const QString& label, QWidget* parent) : ActivationButton(parent) {
         setText(label);
         setFocusPolicy(Qt::StrongFocus);
     }
