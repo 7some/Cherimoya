@@ -975,7 +975,7 @@ Spotlight::PillButton* ArchiveCardDialog::AddButtons(const QString& action,
 
 void ArchiveCardDialog::keyPressEvent(QKeyEvent* event) {
     if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
-        action_button != nullptr) {
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier && action_button != nullptr) {
         if (metrics.active) {
             if (auto* focused = qobject_cast<QAbstractButton*>(focusWidget())) {
                 focused->click();
