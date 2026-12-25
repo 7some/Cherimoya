@@ -51,6 +51,13 @@ class BuildLabelTest(unittest.TestCase):
         self.assertEqual(build_label(), ("", ""))
         api.assert_not_called()
 
+    @patch("build_label.api")
+    def test_release_branch_uses_version(self, api):
+        os.environ.update(GITHUB_REF="refs/heads/release/1.0.1", GITHUB_RUN_NUMBER="800")
+        self.write_version("1.0.1-rc1\n")
+        self.assertEqual(build_label(), ("Cherimoya 1.0.1-rc1", ""))
+        api.assert_not_called()
+
     @patch("build_label.api", return_value={"created_at": "2026-12-15T12:50:44Z"})
     def test_nightly_uses_run_creation_not_rolling_release(self, api):
         os.environ.update(NIGHTLY="true", GITHUB_RUN_NUMBER="709")

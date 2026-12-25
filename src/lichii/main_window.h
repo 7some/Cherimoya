@@ -316,7 +316,8 @@ private:
     void SetSafeModeActive(bool active);
     void BootGame(const QString& filename, Service::AM::FrontendAppletParameters params,
                   StartGameType with_config = StartGameType::Normal,
-                  BootScanWait scan_wait = BootScanWait::VisibleRows);
+                  BootScanWait scan_wait = BootScanWait::VisibleRows,
+                  bool offer_flyhigh = true);
     void BootGameFromList(const QString& filename, StartGameType with_config);
     QString ResolveGamePath(u64 program_id, const QString& title, const QString& hint) const;
     void OnSafeModeRequested(u64 program_id, const QString& title, const QString& game_path);
@@ -746,6 +747,7 @@ private:
     bool frame_gen_generating = false;
     double frame_gen_fps = 0.0;
     QElapsedTimer frame_gen_fps_timer;
+    u64 refused_guest_memory = 0;
     QAbstractSlider* volume_slider = nullptr;
     QTimer status_bar_update_timer;
 

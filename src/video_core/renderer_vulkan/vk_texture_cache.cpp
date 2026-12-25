@@ -27,6 +27,7 @@
 #include "common/alignment.h"
 #include "common/bit_util.h"
 #include "common/div_ceil.h"
+#include "common/host_memory.h"
 #include "common/literals.h"
 #include "common/memory_detect.h"
 #include "common/scope_exit.h"
@@ -3926,7 +3927,7 @@ bool TextureCacheRuntime::DepthImageReuseEnabled() const {
 
 bool TextureCacheRuntime::PrepareDepthImageRetirement(bool under_pressure) {
     using namespace Common::Literals;
-    const auto commit_room = Common::GetProcessCommitRoom();
+    const auto commit_room = Common::HostMemory::SpareCommitRoom();
     const bool clear_pool = under_pressure || (commit_room && *commit_room < 1_GiB);
     decltype(depth_image_pool->TakeEntries()) evicted;
     {
@@ -4111,7 +4112,8 @@ void TextureCacheRuntime::TickFrame() {
         const bool check_transient =
             !transient_image_reuse_checked || transient_image_pool_frames % 60 == 0;
         const u64 budget = check_transient && CanReportMemoryUsage() ? GetDeviceMemoryBudget() : 0;
-        const auto commit_room = check_transient ? Common::GetProcessCommitRoom() : std::nullopt;
+        const auto commit_room =
+            check_transient ? Common::HostMemory::SpareCommitRoom() : std::nullopt;
         std::scoped_lock lk{transient_pool_mutex};
         if (depth_enabled) {
             if (!depth_image_pool) {
@@ -4785,6 +4787,14 @@ void Image::DownloadMemory(VkBuffer buffer, size_t offset,
 void Image::DownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> offsets_span,
                             std::span<const VideoCommon::BufferImageCopy> copies,
                             std::optional<bool> stencil_low_override) {
+    if (!TryDownloadMemory(buffers_span, offsets_span, copies, stencil_low_override)) {
+        throw vk::Exception(VK_ERROR_OUT_OF_DEVICE_MEMORY);
+    }
+}
+
+bool Image::TryDownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> offsets_span,
+                              std::span<const VideoCommon::BufferImageCopy> copies,
+                              std::optional<bool> stencil_low_override) {
     boost::container::small_vector<VideoCommon::BufferImageCopy, 16> host_copies;
     if (HostMipLevels() < static_cast<u32>(info.resources.levels)) {
         VideoCommon::AppendHostMipEntries(
@@ -4793,7 +4803,7 @@ void Image::DownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> o
         copies = host_copies;
     }
     if (copies.empty()) {
-        return;
+        return true;
     }
 
     if (!original_image) {
@@ -4801,6 +4811,38 @@ void Image::DownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> o
                      gpu_addr, cpu_addr, static_cast<u32>(info.type), static_cast<u32>(info.format),
                      static_cast<u32>(flags), unswizzled_size_bytes, info.size.width, info.size.height);
     }
+    const VkFormat packed_format = PackedDepthStencilHostFormat();
+    const bool interleaved = HasInterleavedDepthStencil();
+    bool converts = packed_format != VK_FORMAT_UNDEFINED || interleaved;
+    const VkDeviceSize guest_texel_size = interleaved ? 8 : 4;
+    StagingBufferRef scratch{};
+    DepthStencilScratch layout;
+    const auto& planes = layout.planes;
+    const auto& guest_offsets = layout.guest_offsets;
+    boost::container::small_vector<VkBufferImageCopy, 16> packed_copies;
+    if (converts) {
+        packed_copies = TransformBufferImageCopies(copies, 0, VK_IMAGE_ASPECT_DEPTH_BIT);
+        const auto alignment =
+            (std::max)(runtime->device.GetStorageBufferAlignment(), VkDeviceSize{4});
+        layout = LayOutDepthStencilScratch(packed_copies, alignment, guest_texel_size);
+    }
+    if (packed_format != VK_FORMAT_UNDEFINED) {
+        // Before anything is recorded or scaled, so that a refusal changes nothing. Deferred, so
+        // that it stays taken until the commands that use it are recorded, whatever comes between.
+        const auto buffer =
+            runtime->staging_buffer_pool.TryRequest(layout.size, MemoryUsage::DeviceLocal, true);
+        if (!buffer) {
+            LOG_CRITICAL(Render_Vulkan, "No memory for a {} byte staging buffer (usage {})",
+                         layout.size, static_cast<u32>(MemoryUsage::DeviceLocal));
+            return false;
+        }
+        scratch = *buffer;
+    }
+    SCOPE_EXIT {
+        if (packed_format != VK_FORMAT_UNDEFINED) {
+            runtime->staging_buffer_pool.FreeDeferred(scratch);
+        }
+    };
     const bool is_rescaled = True(flags & ImageFlagBits::Rescaled);
     if (is_rescaled) {
         ScaleDown();
@@ -4954,33 +4996,16 @@ void Image::DownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> o
         if (is_rescaled) {
             ScaleUp(true);
         }
-        return;
+        return true;
     } else {
         boost::container::small_vector<VkBuffer, 8> buffers_vector{};
         boost::container::small_vector<boost::container::small_vector<VkBufferImageCopy, 16>, 8>
             vk_copies;
-        const VkFormat packed_format = PackedDepthStencilHostFormat();
-        const bool interleaved = HasInterleavedDepthStencil();
-        bool converts = packed_format != VK_FORMAT_UNDEFINED || interleaved;
-        const VkDeviceSize guest_texel_size = interleaved ? 8 : 4;
-        StagingBufferRef scratch{};
-        DepthStencilScratch layout;
-        const auto& planes = layout.planes;
-        const auto& guest_offsets = layout.guest_offsets;
-        boost::container::small_vector<VkBufferImageCopy, 16> packed_copies;
-        if (converts) {
-            packed_copies = TransformBufferImageCopies(copies, 0, VK_IMAGE_ASPECT_DEPTH_BIT);
-            const auto alignment =
-                (std::max)(runtime->device.GetStorageBufferAlignment(), VkDeviceSize{4});
-            layout = LayOutDepthStencilScratch(packed_copies, alignment, guest_texel_size);
-            if (interleaved) {
-                const auto available = runtime->TryInterleaveScratch(layout.size);
-                converts = available.has_value();
-                scratch = available.value_or(StagingBufferRef{});
-            } else {
-                scratch =
-                    runtime->staging_buffer_pool.Request(layout.size, MemoryUsage::DeviceLocal);
-            }
+        if (interleaved) {
+            // Without memory for it, the image is copied a column at a time.
+            const auto available = runtime->TryInterleaveScratch(layout.size);
+            converts = available.has_value();
+            scratch = available.value_or(StagingBufferRef{});
         }
         if (converts) {
             buffers_vector.push_back(scratch.buffer);
@@ -5155,6 +5180,7 @@ void Image::DownloadMemory(std::span<VkBuffer> buffers_span, std::span<size_t> o
     if (is_rescaled) {
         ScaleUp(true);
     }
+    return true;
 }
 
 void Image::DownloadMemory(const StagingBufferRef& map, std::span<const BufferImageCopy> copies) {
@@ -5165,6 +5191,17 @@ void Image::DownloadMemory(const StagingBufferRef& map, std::span<const BufferIm
         static_cast<size_t>(map.offset),
     };
     DownloadMemory(buffers, offsets, copies);
+}
+
+bool Image::TryDownloadMemory(const StagingBufferRef& map,
+                              std::span<const BufferImageCopy> copies) {
+    std::array buffers{
+        map.buffer,
+    };
+    std::array offsets{
+        static_cast<size_t>(map.offset),
+    };
+    return TryDownloadMemory(buffers, offsets, copies);
 }
 
 u32 Image::HostMipLevels() const noexcept {
@@ -5906,8 +5943,6 @@ bool Image::ScaleUp(bool ignore) {
         return false;
     }
 
-    flags |= ImageFlagBits::Rescaled;
-    has_scaled = true;
     if (!scaled_image) {
         const bool is_2d = info.type == ImageType::e2D;
         const u32 scaled_width = resolution.ScaleUp(info.size.width);
@@ -5924,10 +5959,16 @@ bool Image::ScaleUp(bool ignore) {
         }
         if (!scaled_image) {
             scaled_image = MakeImage(runtime->device, runtime->memory_allocator, scaled_info,
-                                     view_formats);
+                                     view_formats, {}, false, false, true);
+        }
+        if (!scaled_image) {
+            scale_refused = true;
+            return false;
         }
         ignore = false;
     }
+    flags |= ImageFlagBits::Rescaled;
+    has_scaled = true;
     current_image = &Image::scaled_image;
     if (ignore) {
         return true;

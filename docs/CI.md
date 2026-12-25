@@ -8,9 +8,9 @@ Linux ARM64 PGO installations with the fallback updater (starting with build 116
 
 ### Display labels and release notes
 
-For a published manual run on `nx2`, `release-binaries` reads the version from `VERSION` and uses
-`Cherimoya <VERSION>` as both the display label and the GitHub release title (for example,
-`Cherimoya 1.0.0` or `Cherimoya 1.0.1-rc1`). The release notes prepend the matching
+For a published manual run on `nx2` or a `release/*` branch, `release-binaries` reads the version
+from `VERSION` and uses `Cherimoya <VERSION>` as both the display label and the GitHub release title
+(for example, `Cherimoya 1.0.0` or `Cherimoya 1.0.1-rc1`). The release notes prepend the matching
 `## [<X.Y.Z>]` section from `CHANGELOG.md` under **Changes** before the platform download tables;
 release candidates use the section for their base version, matching `tools/ci/bump-version.sh`.
 Published stable packages are regular GitHub releases (not pre-releases). The release tag remains
@@ -19,8 +19,9 @@ Published stable packages are regular GitHub releases (not pre-releases). The re
 Before releasing, update `VERSION` and move the `Unreleased` changelog entries under a new
 `## [<X.Y.Z>] - <date>` heading (or use `tools/ci/bump-version.sh`). The prepare job fails early if
 `VERSION` is malformed or the matching changelog section is missing or empty. Then run
-`release-binaries` on `nx2` with **Publish the binaries as a GitHub release** selected. Select
-**Include What's New notes** only when `dist/whats-new/next.json` is staged for that build.
+`release-binaries` on `nx2` or a `release/*` branch with **Publish the binaries as a GitHub release**
+selected. Select **Include What's New notes** only when `dist/whats-new/next.json` is staged for that
+build.
 
 A published nightly shows the run time, for example `Nightly · 15 Dec 2026 · 12:50 UTC`. A manual
 run with publishing off shows `Test build N`. These labels don't change the updater's `build-N` or

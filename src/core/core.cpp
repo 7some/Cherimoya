@@ -1,11 +1,13 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <algorithm>
 #include <optional>
 #include <array>
 #include <cstdlib>
 #include <chrono>
 #include <atomic>
+#include <exception>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -459,6 +461,16 @@ struct System::Impl {
     SystemResultStatus InitializeKernel(System& system) {
         LOG_DEBUG(Core, "initialized OK");
 
+        if (kernel_stayed_up) {
+            if (!kernel.FinishShutdown()) {
+                LOG_CRITICAL(Core, "The last game's kernel is still in use");
+                return SystemResultStatus::ErrorKernelBusy;
+            }
+            kernel_stayed_up = false;
+            device_memory.reset();
+            guest_memory_released = true;
+        }
+
         // ShutdownMainProcess releases it after a Switch 2 game; create it before the check below
         // so an empty slot alone does not rerun the full Initialize.
         if (guest_memory_released) {
@@ -540,6 +552,15 @@ struct System::Impl {
         VideoCore::CreateGPU(gpu_core, emu_window, system, application_program_id);
         if (!gpu_core)
             return SystemResultStatus::ErrorVideoCore;
+
+        // The kernel allocates the game's main thread stack later, on another thread, where a
+        // refusal would leave the game loading forever. The rest is for the services' own start.
+        // Pages an earlier game committed need no more room.
+        constexpr size_t StartRoom = size_t{256} << 20;
+        const auto& buffer = device_memory->buffer;
+        if (!buffer.HasCommitRoom((std::min<size_t>)(StartRoom, buffer.BackingSize() - buffer.CommittedBytes()))) {
+            return SystemResultStatus::ErrorMemoryAllocation;
+        }
 
         audio_core.emplace(system);
 
@@ -632,6 +653,19 @@ struct System::Impl {
         if (kernel_result != SystemResultStatus::Success) {
             return kernel_result;
         }
+        // Left running by an exception, the kernel crashes when the System is destroyed. The
+        // process below is freed first, as everywhere else.
+        const int exceptions = std::uncaught_exceptions();
+        auto shut_down_on_throw = SCOPE_GUARD {
+            if (std::uncaught_exceptions() > exceptions) {
+                // A second exception leaving here would end the program before the first is shown.
+                try {
+                    ShutdownMainProcess();
+                } catch (...) {
+                    LOG_CRITICAL(Core, "Shutting down after the failed load failed too");
+                }
+            }
+        };
 
         if (params.applet_type == Service::AM::AppletType::Application) {
             current_application_filepath = filepath;
@@ -666,6 +700,7 @@ struct System::Impl {
             LOG_WARNING(Core, "Hypervisor vCPU setup failed; reloading the guest with Dynarmic");
             process.reset();
             ShutdownMainProcess();
+            shut_down_on_throw.Cancel();
             SetShuttingDown(false);
             allow_hypervisor_for_load = false;
             SCOPE_EXIT {
@@ -847,7 +882,7 @@ struct System::Impl {
             general_channel_event.reset();
             general_channel_context.reset();
         }
-        kernel.Shutdown();
+        kernel_stayed_up = !kernel.Shutdown();
         stop_event = {};
         Network::RestartSocketOperations();
 
@@ -862,7 +897,7 @@ struct System::Impl {
         // The guest RAM section keeps every page the game touched until it is destroyed (up to
         // 12 GiB), and the next Load reuses it. Switch 2 only: Switch 1 keeps its behaviour.
         // InitializeKernel creates it again, sized for the next game.
-        if (Settings::CurrentProgramIsSwitch2()) {
+        if (Settings::CurrentProgramIsSwitch2() && !kernel_stayed_up) {
             device_memory.reset();
             guest_memory_released = true;
         }
@@ -926,6 +961,7 @@ struct System::Impl {
     std::optional<Tegra::Host1x::Host1x> host1x_core;
     std::optional<Core::DeviceMemory> device_memory;
     bool guest_memory_released{};
+    bool kernel_stayed_up{};
 #ifdef HAS_HYPERVISOR
     bool allow_hypervisor_for_load{true};
 #endif
@@ -983,7 +1019,12 @@ System::System() : System{Service::Account::ProfileStorage::Shared} {}
 System::System(Service::Account::ProfileStorage profile_storage)
     : impl{std::make_unique<Impl>(*this, profile_storage)} {}
 
-System::~System() = default;
+System::~System() {
+    if (!impl->kernel.FinishShutdown()) {
+        // Leaked on purpose: a thread that never finished still uses it, and joining it hangs.
+        static_cast<void>(impl.release());
+    }
+}
 
 CpuManager& System::GetCpuManager() {
     return impl->cpu_manager;

@@ -41,7 +41,9 @@ def build_label():
         return "", ""
     if os.environ["PUBLISH_RELEASE"] == "false":
         return f"Test build {number}", ""
-    if os.environ["PUBLISH_RELEASE"] != "true" or os.environ["GITHUB_REF"] != "refs/heads/nx2":
+    ref = os.environ["GITHUB_REF"]
+    if os.environ["PUBLISH_RELEASE"] != "true" or not (
+            ref == "refs/heads/nx2" or ref.startswith("refs/heads/release/")):
         return "", ""
 
     if os.environ["NIGHTLY"] == "true":
