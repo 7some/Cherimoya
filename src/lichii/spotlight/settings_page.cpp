@@ -2338,6 +2338,7 @@ SettingsPage::SettingsPage(QWidget* parent, bool per_game_) : QWidget(parent), p
     parent_row->setContentsMargins(0, 0, 0, 6);
     parent_row->setSpacing(8);
     auto* up = new CircleButton(QStringLiteral("caret-left"), 28);
+    up->setAccessibleName(tr("Back"));
     parent_name = Text({}, 13, 500, true);
     parent_row->addWidget(up);
     parent_row->addWidget(parent_name);
