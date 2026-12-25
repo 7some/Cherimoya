@@ -600,6 +600,18 @@ ToggleSwitch::ToggleSwitch(QWidget* parent) : QAbstractButton(parent) {
     connect(&knob, &QVariantAnimation::valueChanged, this, qOverload<>(&QWidget::update));
 }
 
+void ToggleSwitch::keyPressEvent(QKeyEvent* event) {
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier) {
+        if (!event->isAutoRepeat() && isEnabled()) {
+            click();
+        }
+        event->accept();
+        return;
+    }
+    QAbstractButton::keyPressEvent(event);
+}
+
 void ToggleSwitch::nextCheckState() {
     knob.stop();
     knob.setStartValue(isChecked() ? 1.0 : 0.0);

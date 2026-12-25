@@ -164,6 +164,7 @@ public:
 
 protected:
     void paintEvent(QPaintEvent*) override;
+    void keyPressEvent(QKeyEvent*) override;
     void nextCheckState() override;
 
 private:
