@@ -655,6 +655,7 @@ Launcher::Launcher(QMainWindow* window, GameList* games_, GameListPlaceholder* p
     bp_search_input->setStyleSheet(QStringLiteral("QLineEdit { background: transparent; border: none; }"));
     search_row->addWidget(bp_search_input, 1);
     auto* clear_search = new CircleButton(QStringLiteral("x"), 30, bp_search_pill);
+    clear_search->setAccessibleName(tr("Clear search"));
     clear_search->setFocusPolicy(Qt::NoFocus);
     connect(clear_search, &QAbstractButton::clicked, this, [this] { CloseBigPictureSearch(true); });
     search_row->addWidget(clear_search);
