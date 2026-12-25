@@ -174,9 +174,9 @@ private:
 };
 
 /// "Emulation ▾": a pill with a caret, accent-ringed while its menu is open.
-class TitleMenuButton final : public QAbstractButton {
+class TitleMenuButton final : public ActivationButton {
 public:
-    TitleMenuButton(const QString& name, QWidget* parent) : QAbstractButton(parent) {
+    TitleMenuButton(const QString& name, QWidget* parent) : ActivationButton(parent) {
         setText(name);
         setAccessibleName(name);
         setCheckable(true);
