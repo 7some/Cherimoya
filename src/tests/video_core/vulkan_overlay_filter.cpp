@@ -47,3 +47,27 @@ TEST_CASE("Overwolf manifest paths and malformed fields are handled", "[video_co
     REQUIRE(names.size() == 2);
     REQUIRE(environment.size() == 1);
 }
+
+TEST_CASE("Implicit Vulkan layers can be disabled without losing other exclusions",
+          "[video_core]") {
+    using namespace Vulkan::Detail;
+    const std::string_view token = ImplicitLayerDisableToken;
+
+    CHECK(AddVulkanLayerDisableToken("", token) == "~implicit~");
+    CHECK(AddVulkanLayerDisableToken("VK_LAYER_OW_OBS_HOOK", token) ==
+          "VK_LAYER_OW_OBS_HOOK,~implicit~");
+    CHECK(AddVulkanLayerDisableToken("VK_LAYER_OW_OBS_HOOK,~implicit~", token) ==
+          "VK_LAYER_OW_OBS_HOOK,~implicit~");
+    CHECK(AddVulkanLayerDisableToken("~implicit~x", token) == "~implicit~x,~implicit~");
+
+    CHECK(RemoveVulkanLayerDisableToken("", token).empty());
+    CHECK(RemoveVulkanLayerDisableToken("VK_LAYER_OW_OBS_HOOK", token) ==
+          "VK_LAYER_OW_OBS_HOOK");
+    CHECK(RemoveVulkanLayerDisableToken("~implicit~", token).empty());
+    CHECK(RemoveVulkanLayerDisableToken("~implicit~,VK_LAYER_OW_OBS_HOOK", token) ==
+          "VK_LAYER_OW_OBS_HOOK");
+    CHECK(RemoveVulkanLayerDisableToken("VK_LAYER_OW_OBS_HOOK,~implicit~,VK_LAYER_OTHER",
+                                        token) == "VK_LAYER_OW_OBS_HOOK,VK_LAYER_OTHER");
+    CHECK(HasVulkanLayerDisableToken("VK_LAYER_OW_OBS_HOOK,~implicit~", token));
+    CHECK_FALSE(HasVulkanLayerDisableToken("~implicit~x", token));
+}

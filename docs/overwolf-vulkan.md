@@ -22,3 +22,13 @@ The integrated startup implementation still needs a direct-launch check with
 Overwolf installed.
 
 Loader controls follow the [Khronos layer manifest specification](https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderLayerInterface.md).
+
+## Safe mode
+
+Launching a game in safe mode also disables implicit Vulkan layers for this
+process only. `Vulkan::SetImplicitLayersDisabled` adds the loader's
+`~implicit~` token to `VK_LOADER_LAYERS_DISABLE`, keeping existing tokens and
+Overwolf exclusions in place. The token is removed again when emulation stops,
+the launch fails or Cherimoya exits; a token that was already set by the user
+is left alone. The token helpers in `vulkan_overlay_filter.h` are covered by
+the focused Vulkan filter tests.

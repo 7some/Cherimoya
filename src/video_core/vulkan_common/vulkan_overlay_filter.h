@@ -8,10 +8,68 @@
 #include <map>
 #include <set>
 #include <string>
+#include <string_view>
 
 #include <nlohmann/json.hpp>
 
 namespace Vulkan::Detail {
+
+inline constexpr std::string_view ImplicitLayerDisableToken = "~implicit~";
+
+inline bool HasVulkanLayerDisableToken(std::string_view disabled, std::string_view token) {
+    if (token.empty()) {
+        return false;
+    }
+    size_t start = 0;
+    while (start <= disabled.size()) {
+        const size_t end = disabled.find(',', start);
+        const size_t finish = end == std::string_view::npos ? disabled.size() : end;
+        if (disabled.substr(start, finish - start) == token) {
+            return true;
+        }
+        if (end == std::string_view::npos) {
+            break;
+        }
+        start = end + 1;
+    }
+    return false;
+}
+
+inline std::string AddVulkanLayerDisableToken(std::string_view disabled, std::string_view token) {
+    if (token.empty() || HasVulkanLayerDisableToken(disabled, token)) {
+        return std::string(disabled);
+    }
+    std::string out(disabled);
+    if (!out.empty() && out.back() != ',') {
+        out += ',';
+    }
+    out += token;
+    return out;
+}
+
+inline std::string RemoveVulkanLayerDisableToken(std::string_view disabled, std::string_view token) {
+    if (!HasVulkanLayerDisableToken(disabled, token)) {
+        return std::string(disabled);
+    }
+    std::string out;
+    size_t start = 0;
+    while (start <= disabled.size()) {
+        const size_t end = disabled.find(',', start);
+        const size_t finish = end == std::string_view::npos ? disabled.size() : end;
+        const std::string_view part = disabled.substr(start, finish - start);
+        if (part != token) {
+            if (!out.empty()) {
+                out += ',';
+            }
+            out.append(part);
+        }
+        if (end == std::string_view::npos) {
+            break;
+        }
+        start = end + 1;
+    }
+    return out;
+}
 
 inline bool IsOverwolfLayer(std::string text) {
     std::transform(text.begin(), text.end(), text.begin(),

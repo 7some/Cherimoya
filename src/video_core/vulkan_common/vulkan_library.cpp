@@ -3,28 +3,77 @@
 
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include <cstdlib>
+#include <mutex>
 #include <string>
+#include <string_view>
 
 #ifdef _WIN32
 #include <windows.h>
 
-#include <cstdlib>
 #include <filesystem>
 #include <fstream>
-#include <mutex>
-
-#include "video_core/vulkan_common/vulkan_overlay_filter.h"
 #endif
 
 #include "common/dynamic_library.h"
 #include "common/fs/path_util.h"
 #include "common/logging.h"
+#include "common/settings.h"
 #ifdef _WIN32
 #include "common/scope_exit.h"
 #endif
 #include "video_core/vulkan_common/vulkan_library.h"
+#include "video_core/vulkan_common/vulkan_overlay_filter.h"
 
 namespace Vulkan {
+
+namespace {
+
+std::mutex implicit_layers_mutex;
+bool implicit_layers_added{};
+
+bool SetLayerDisableEnvironment(std::string_view value) {
+    constexpr const char* Name = "VK_LOADER_LAYERS_DISABLE";
+#ifdef _WIN32
+    return _putenv_s(Name, std::string(value).c_str()) == 0;
+#else
+    if (value.empty()) {
+        return unsetenv(Name) == 0;
+    }
+    return setenv(Name, std::string(value).c_str(), 1) == 0;
+#endif
+}
+
+} // namespace
+
+void SetImplicitLayersDisabled(bool disabled) {
+    std::scoped_lock lock{implicit_layers_mutex};
+    const auto* const current = std::getenv("VK_LOADER_LAYERS_DISABLE");
+    const std::string value = current != nullptr ? current : "";
+    if (disabled) {
+        const std::string next = Detail::AddVulkanLayerDisableToken(
+            value, Detail::ImplicitLayerDisableToken);
+        if (next == value) {
+            return;
+        }
+        if (!SetLayerDisableEnvironment(next)) {
+            LOG_WARNING(Render_Vulkan, "Could not disable implicit Vulkan layers in safe mode");
+            return;
+        }
+        implicit_layers_added = true;
+        return;
+    }
+    if (!implicit_layers_added) {
+        return;
+    }
+    const std::string next =
+        Detail::RemoveVulkanLayerDisableToken(value, Detail::ImplicitLayerDisableToken);
+    if (!SetLayerDisableEnvironment(next)) {
+        LOG_WARNING(Render_Vulkan, "Could not restore implicit Vulkan layers out of safe mode");
+        return;
+    }
+    implicit_layers_added = false;
+}
 
 #ifdef _WIN32
 namespace {
@@ -120,6 +169,7 @@ std::shared_ptr<Common::DynamicLibrary> OpenLibrary(
 #ifdef _WIN32
     DisableOverwolfLayers();
 #endif
+    SetImplicitLayersDisabled(Settings::IsSafeMode());
     LOG_DEBUG(Render_Vulkan, "Looking for a Vulkan library");
 #if defined(__ANDROID__) && defined(ARCHITECTURE_arm64)
     // Android manages its Vulkan driver from the frontend.
