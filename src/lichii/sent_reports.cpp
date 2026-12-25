@@ -22,6 +22,7 @@
 #include <QTimer>
 #include <QtConcurrentRun>
 
+#include "lichii/activation_button.h"
 #include "lichii/automatic_reports_dialog.h"
 #include "lichii/sent_reports.h"
 #include "lichii/spotlight/big_picture.h"
@@ -211,7 +212,7 @@ bool IsGone(Kind kind) {
 }
 
 /// A report in the list. The whole row opens it.
-class ReportRow final : public QAbstractButton {
+class ReportRow final : public ActivationButton {
 public:
     ReportRow(const SentReport& report, const ReportNews& news, bool fresh_, bool first_)
         : game{ReportText::Game(report)}, what{ReportText::What(report)},
