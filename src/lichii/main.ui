@@ -459,9 +459,6 @@
    <property name="text">
     <string>&amp;User Handbook</string>
    </property>
-   <property name="toolTip">
-    <string>Read the Cherimoya user handbook in your browser</string>
-   </property>
   </action>
   <action name="action_Join_Discord">
    <property name="text">
