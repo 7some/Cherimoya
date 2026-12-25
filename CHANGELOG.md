@@ -46,4 +46,8 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 - Added **Join The Discord** to the Help menu, opening the Cherimoya community Discord invite in the
   browser. Help links to the Mods Page, User Handbook and Discord now explain that they open in
   the browser.
+- Release builds now use the version from `VERSION` as their title (for example `Cherimoya 1.0.0`),
+  are published as regular GitHub releases, and automatically include the matching `CHANGELOG.md`
+  section under **Changes** in their release notes. The `build-N` tag remains unchanged for the
+  updater, and nightly builds remain pre-releases.
 - Refreshed translations for the new and changed strings across all supported languages.
