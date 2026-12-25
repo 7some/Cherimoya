@@ -11,6 +11,7 @@
 
 #include <QAbstractItemView>
 #include <QApplication>
+#include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
 #include <QFutureWatcher>
@@ -1384,6 +1385,15 @@ void GameList::AddGamePopup(Spotlight::Menu& context_menu, const QModelIndex& ga
         auto* report = add(*more, tr("Submit compatibility report…"), u"bug");
         connect(report, &QAction::triggered, this,
                 [this, program_id] { emit ReportCompatibilityRequested(program_id); });
+    }
+    const QUrl compatibility_url = CompatibilityCatalog::GamePageUrl(
+        game.data(GameListItemPath::CompatibilityRole)
+            .value<CompatibilityCatalog::Game>()
+            .slug);
+    if (compatibility_url.isValid()) {
+        auto* compatibility = add(*more, tr("View compatibility page"), u"link");
+        connect(compatibility, &QAction::triggered, this,
+                [compatibility_url] { QDesktopServices::openUrl(compatibility_url); });
     }
 
     QAction* clear_favorites = add(*more, tr("Clear favourites"), u"star");
