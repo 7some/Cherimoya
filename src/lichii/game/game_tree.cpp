@@ -10,6 +10,7 @@
 #include <QToolTip>
 
 #include "lichii/game/artwork_image.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/game/console_badge.h"
 #include "lichii/game/folder_badge.h"
 #include "lichii/game/game_tree.h"
@@ -120,6 +121,15 @@ public:
             ConsoleBadge::Paint(*painter, console, Cherimoya::PlatformOf(index));
             rect.setRight(console.left() - 10);
         }
+        const QRect compatibility = CompatibilityRect(option, index);
+        if (!compatibility.isEmpty()) {
+            CompatibilityBadge::Paint(
+                *painter, compatibility,
+                index.data(GameListItemPath::CompatibilityRole)
+                    .value<CompatibilityCatalog::Game>()
+                    .status);
+            rect.setRight(compatibility.left() - 10);
+        }
 
         const u64 id = index.data(GameListItemPath::ProgramIdRole).toULongLong();
         const bool favorite =
@@ -229,6 +239,10 @@ private:
         if (const QRect console = ConsoleRect(option, index); !console.isEmpty()) {
             rect.setRight(console.left() - 10);
         }
+        if (const QRect compatibility = CompatibilityRect(option, index);
+            !compatibility.isEmpty()) {
+            rect.setRight(compatibility.left() - 10);
+        }
         if (icon_size > 0) {
             rect.setLeft(rect.x() + icon_size + (bp ? layout.Pixels(16, 10, 12) : 13));
         }
@@ -246,6 +260,33 @@ private:
         const int width = FolderBadge::Width(name, right - title_end - 10);
         return {right + 1 - width, rect.center().y() - FolderBadge::Height / 2, width,
                 FolderBadge::Height};
+    }
+
+    /// The community compatibility pill at the right of the name cell, before the console
+    /// badge. Empty while the opt-in display is off or the game has no uniquely matched entry.
+    QRect CompatibilityRect(const QStyleOptionViewItem& option,
+                            const QModelIndex& index) const {
+        if (index.column() != GameListModel::COLUMN_NAME) {
+            return {};
+        }
+        const auto game =
+            index.data(GameListItemPath::CompatibilityRole).value<CompatibilityCatalog::Game>();
+        if (game.status.isEmpty()) {
+            return {};
+        }
+        int right = option.rect.right() - 7;
+        if (const QRect console = ConsoleRect(option, index); !console.isEmpty()) {
+            right = console.left() - 8;
+        }
+        const bool compact = layout.compact;
+        const int max_width = std::max(0, right - option.rect.left() - 56);
+        const int width = CompatibilityBadge::Width(game.status, max_width, compact);
+        if (width <= 0) {
+            return {};
+        }
+        const int height =
+            compact ? CompatibilityBadge::CompactHeight : CompatibilityBadge::Height;
+        return QRect(right + 1 - width, option.rect.center().y() + 1 - height / 2, width, height);
     }
 
     int icon_size = 0;
