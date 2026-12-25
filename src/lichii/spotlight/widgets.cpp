@@ -578,17 +578,35 @@ void SegmentedControl::leaveEvent(QEvent*) {
 }
 
 void SegmentedControl::keyPressEvent(QKeyEvent* event) {
-    const int step = event->key() == Qt::Key_Left ? -1 : event->key() == Qt::Key_Right ? 1 : 0;
-    if (step == 0) {
-        QWidget::keyPressEvent(event);
+    const int key = event->key();
+    const int step = key == Qt::Key_Left || key == Qt::Key_Up
+                         ? -1
+                         : key == Qt::Key_Right || key == Qt::Key_Down ? 1 : 0;
+    if (step != 0) {
+        const int start = current < 0 ? (step > 0 ? 0 : int(options.size()) - 1) : current + step;
+        for (int i = start; i >= 0 && i < options.size(); i += step) {
+            if (enabled[i]) {
+                SetCurrentIndex(i);
+                break;
+            }
+        }
+        event->accept();
         return;
     }
-    for (int i = current + step; i >= 0 && i < options.size(); i += step) {
-        if (enabled[i]) {
-            SetCurrentIndex(i);
-            break;
+    if (key == Qt::Key_Home || key == Qt::Key_End) {
+        const int count = int(options.size());
+        const int start = key == Qt::Key_Home ? 0 : count - 1;
+        const int direction = key == Qt::Key_Home ? 1 : -1;
+        for (int i = start; i >= 0 && i < count; i += direction) {
+            if (enabled[i]) {
+                SetCurrentIndex(i);
+                break;
+            }
         }
+        event->accept();
+        return;
     }
+    QWidget::keyPressEvent(event);
 }
 
 ToggleSwitch::ToggleSwitch(QWidget* parent) : QAbstractButton(parent) {
