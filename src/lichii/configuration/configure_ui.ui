@@ -119,6 +119,16 @@
          </widget>
         </item>
         <item>
+         <widget class="QCheckBox" name="show_compatibility_badges">
+          <property name="toolTip">
+           <string>Looks up game titles on lichii.zortos.me and shows community compatibility badges on library tiles. Game titles are sent to that site while this is on.</string>
+          </property>
+          <property name="text">
+           <string>Show Compatibility Badges</string>
+          </property>
+         </widget>
+        </item>
+        <item>
          <layout class="QHBoxLayout" name="folder_icon_size_qhbox_layout_2">
           <item>
            <widget class="QLabel" name="folder_icon_size_label">
