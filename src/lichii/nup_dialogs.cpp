@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "lichii/activation_button.h"
 #include "lichii/nup_dialogs.h"
 
 #include <QBuffer>
@@ -235,18 +236,18 @@ private:
 
 // A button without a border: an optional icon and text, filled or bare, optionally with a caret
 // after the text that marks a menu.
-class FlatButton final : public QAbstractButton {
+class FlatButton final : public ActivationButton {
 public:
     FlatButton(const QString& text, QString icon_, bool filled_, int height,
                QWidget* parent = nullptr)
-        : QAbstractButton(parent), icon{std::move(icon_)}, filled{filled_}, button_height{height} {
+        : ActivationButton(parent), icon{std::move(icon_)}, filled{filled_}, button_height{height} {
         setText(text);
         setCursor(Qt::PointingHandCursor);
+        setFocusPolicy(Qt::StrongFocus);
         const Spotlight::GameDialogLayout metrics(this);
         if (metrics.active) {
             button_height = metrics.Px(54, metrics.phone ? 40 : 36);
             setFixedHeight(button_height);
-            setFocusPolicy(Qt::StrongFocus);
             setFont(Spotlight::Font(metrics.ButtonText(), 600));
         } else {
             setFont(Spotlight::Font(height >= 34 ? 13 : 12, 600));
@@ -329,11 +330,11 @@ private:
 };
 
 // One of the two archive formats: an icon tile, the name, a line about it and a radio mark.
-class FormatCard final : public QAbstractButton {
+class FormatCard final : public ActivationButton {
 public:
     FormatCard(QString icon_, const QString& name, QString about_, bool selected_,
                QWidget* parent)
-        : QAbstractButton(parent), icon{std::move(icon_)}, about{std::move(about_)},
+        : ActivationButton(parent), icon{std::move(icon_)}, about{std::move(about_)},
           selected{selected_} {
         setText(name);
         setCursor(selected ? Qt::ArrowCursor : Qt::PointingHandCursor);
@@ -422,21 +423,20 @@ private:
 };
 
 // A row that opens and closes a panel under it: an icon, a title, a line and a caret.
-class DisclosureRow final : public QAbstractButton {
+class DisclosureRow final : public ActivationButton {
 public:
     DisclosureRow(QString icon_, const QString& title, QWidget* parent)
-        : QAbstractButton(parent), icon{std::move(icon_)} {
+        : ActivationButton(parent), icon{std::move(icon_)} {
         setText(title);
         setCheckable(true);
         setCursor(Qt::PointingHandCursor);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-        if (Spotlight::IsBigPictureActive()) {
-            setFocusPolicy(Qt::StrongFocus);
-        }
+        setFocusPolicy(Qt::StrongFocus);
     }
 
     void SetDetail(const QString& detail_) {
         detail = detail_;
+        setAccessibleDescription(detail);
         update();
     }
 
