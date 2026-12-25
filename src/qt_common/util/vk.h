@@ -57,13 +57,21 @@ namespace VkDeviceInfo {
 class Record {
 public:
     explicit Record(std::string_view name, const std::vector<VkPresentModeKHR>& vsync_modes,
-                    bool has_broken_compute, bool fsr4_capable);
+                    bool has_broken_compute, bool fsr4_capable, std::string device_name = {},
+                    std::string driver_name = {}, std::string driver_info = {},
+                    std::string driver_version = {}, std::string api_version = {});
     ~Record();
 
     const std::string name;
     const std::vector<VkPresentModeKHR> vsync_support;
     const bool has_broken_compute;
     const bool fsr4_capable; ///< VideoCommon::IsFsr4CapableGpu, IsFsr4PortGpu on Linux
+    /// The device's own name, the driver's name and details, and the Vulkan API version.
+    const std::string device_name;
+    const std::string driver_name;
+    const std::string driver_info;
+    const std::string driver_version;
+    const std::string api_version;
 };
 
 // TODO(crueter): Port some configure_graphics.cpp stuff

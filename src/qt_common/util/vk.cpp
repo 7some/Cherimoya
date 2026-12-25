@@ -22,10 +22,32 @@
 class QWindow;
 
 namespace VkDeviceInfo {
+namespace {
+std::string ReadableVersion(u32 version) {
+    return fmt::format("{}.{}.{}", VK_VERSION_MAJOR(version), VK_VERSION_MINOR(version),
+                       VK_VERSION_PATCH(version));
+}
+
+std::string DriverVersionString(VkDriverId driver_id, u32 version) {
+    if (driver_id == VK_DRIVER_ID_NVIDIA_PROPRIETARY) {
+        return fmt::format("{}.{}.{}.{}", (version >> 22) & 0x3ff, (version >> 14) & 0xff,
+                           (version >> 6) & 0xff, version & 0x3f);
+    }
+    if (driver_id == VK_DRIVER_ID_INTEL_PROPRIETARY_WINDOWS) {
+        return fmt::format("{}.{}", version >> 14, version & 0x3fff);
+    }
+    return ReadableVersion(version);
+}
+} // namespace
+
 Record::Record(std::string_view name_, const std::vector<VkPresentModeKHR>& vsync_modes_,
-               bool has_broken_compute_, bool fsr4_capable_)
+               bool has_broken_compute_, bool fsr4_capable_, std::string device_name_,
+               std::string driver_name_, std::string driver_info_, std::string driver_version_,
+               std::string api_version_)
     : name{name_}, vsync_support{vsync_modes_}, has_broken_compute{has_broken_compute_},
-      fsr4_capable{fsr4_capable_} {}
+      fsr4_capable{fsr4_capable_}, device_name{std::move(device_name_)},
+      driver_name{std::move(driver_name_)}, driver_info{std::move(driver_info_)},
+      driver_version{std::move(driver_version_)}, api_version{std::move(api_version_)} {}
 
 Record::~Record() = default;
 
@@ -48,7 +70,8 @@ void PopulateRecords(std::vector<Record>& records, QWindow* window) try {
     records.reserve(physical_devices.size());
     for (const VkPhysicalDevice device : physical_devices) {
         const auto physical_device = vk::PhysicalDevice(device, dld);
-        std::string name = physical_device.GetProperties().deviceName;
+        const std::string device_name = physical_device.GetProperties().deviceName;
+        std::string name = device_name;
 
         const std::vector<VkPresentModeKHR> present_modes =
             physical_device.GetSurfacePresentModesKHR(*surface);
@@ -90,10 +113,20 @@ void PopulateRecords(std::vector<Record>& records, QWindow* window) try {
         if (driver_string.empty())
             driver_string = "Unknown";
 
+        std::string driver_name = driver_properties.driverName;
+        if (driver_name.empty()) {
+            driver_name = driver_string;
+        }
+        const std::string driver_info = driver_properties.driverInfo;
+        const std::string driver_version =
+            DriverVersionString(driverID, properties.properties.driverVersion);
+        const std::string api_version = ReadableVersion(properties.properties.apiVersion);
+
         name = fmt::format("{} ({})", name, driver_string);
 
-        records.push_back(
-            VkDeviceInfo::Record(name, present_modes, has_broken_compute, fsr4_capable));
+        records.push_back(VkDeviceInfo::Record(name, present_modes, has_broken_compute,
+                                               fsr4_capable, device_name, driver_name,
+                                               driver_info, driver_version, api_version));
     }
 } catch (const Vulkan::vk::Exception& exception) {
     LOG_ERROR(Frontend, "Failed to enumerate devices with error: {}", exception.what());
