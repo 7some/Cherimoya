@@ -13,7 +13,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 - Added optional Compatibility Badges. When **Show Compatibility Badges** is enabled, library titles
   are looked up on the Cherimoya compatibility website and matching games show status pills in the
   library grid and list, with the median outcome, report count and best known setup in a tooltip.
-  Matched games also gain a **View compatibility page** action.
+  Matching games also get a **View compatibility page** action.
 - Added **Launch in safe mode** and **Reset game settings** to game menus and recovery cards. Safe
   mode skips mods, cheats, LayeredFS, per-game overrides, custom shaders and GPU layer settings,
   disables implicit Vulkan layers and prevents configuration changes from being saved for the
