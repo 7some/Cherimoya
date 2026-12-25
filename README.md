@@ -46,7 +46,7 @@ Browse [community compatibility reports](https://lichii.zortos.me/reports) for r
 
 Desktop reporting requires you to play and stop a Switch 2 game, then right-click that game and choose **Submit compatibility report**. Only the latest session in the current Cherimoya process is eligible.
 
-Confirm the matching website catalog entry and review the editable machine, game, setup, and enabled add-on details prefilled where available. Check the public preview and give explicit consent before submitting. Nothing uploads automatically, and the native v1 reporter never reads or uploads logs or files.
+Confirm the matching website catalog entry and review the editable machine, game, setup, and enabled add-on details prefilled where available. Check the public preview and give explicit consent before submitting. Nothing uploads automatically, and the native v1 reporter does not read or upload logs or files.
 
 When [reporting an issue](https://github.com/7some/Cherimoya/issues), include:
 
