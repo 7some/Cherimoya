@@ -2,7 +2,7 @@
 
 After stopping a Switch 2 game, right-click that game and choose **More > Submit compatibility report…**. The action is available only for the latest session in the current Cherimoya process. Starting another game clears the session, and closing Cherimoya discards it. This feature does not keep a play history.
 
-Search the website catalog, select the exact game, and press **Confirm game**. Search is explicit and supports catalog pages. A Nintendo title ID is never treated as a catalog ID. The search box uses control metadata or the loader's known title, including NUP package names. Missing title metadata leaves the search blank rather than using a filename.
+Search the website catalog, select the exact game, and press **Confirm game**. Search is explicit and supports catalog pages. A Nintendo title ID is never treated as a catalog ID. The search box uses control metadata or the loader's known title, including NUP package titles. Missing title metadata leaves the search blank rather than using a filename.
 
 Review the editable experience and setup tabs, then the public JSON preview. Build, CPU, OS, RAM, title version, active renderer identity and launch settings are prefilled when available. Vulkan supplies the selected physical device model and its driver name/version using the existing vendor-specific version formatter. OpenGL supplies the active context's renderer and complete implementation/version string, not a guessed standalone driver version. Missing values remain Unknown. Prefills are not performance measurements. Compatibility and progress require the player's judgment. Settings changed during gameplay must be corrected by the player.
 
