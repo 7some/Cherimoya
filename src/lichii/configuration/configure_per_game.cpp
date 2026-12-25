@@ -58,6 +58,7 @@
 #include <QVBoxLayout>
 #include <QtConcurrent/QtConcurrentRun>
 
+#include "lichii/activation_button.h"
 #include "common/fs/fs_util.h"
 #include "common/fs/path_util.h"
 #include "common/nextendo.h"
@@ -417,7 +418,7 @@ RoundedBox* NoteStrip(QLabel* text, NoteKind kind) {
 
 /// A pill with an optional leading icon (Paper: secondary action, 36 px, 13/600 text, 18 side
 /// padding; 30 px rows use 12 px text).
-class ActionPill final : public QAbstractButton {
+class ActionPill final : public ActivationButton {
 public:
     ActionPill(const QString& text, QString icon_, QColor fill_, QColor ink_, QColor stroke_ = {},
                int height_ = 36)
