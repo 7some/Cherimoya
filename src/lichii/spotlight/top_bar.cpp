@@ -28,6 +28,7 @@
 #endif
 #endif
 
+#include "lichii/activation_button.h"
 #include "lichii/game/search_field.h"
 #include "lichii/spotlight/dialog.h"
 #include "lichii/spotlight/theme.h"
@@ -79,13 +80,13 @@ void Minimize(QWidget* window) {
 
 } // namespace
 
-class WindowButton final : public QAbstractButton {
+class WindowButton final : public ActivationButton {
     Q_OBJECT
 
 public:
     enum class Kind { Minimize, Maximize, Close };
 
-    WindowButton(Kind kind_, QWidget* parent) : QAbstractButton(parent), kind(kind_) {
+    WindowButton(Kind kind_, QWidget* parent) : ActivationButton(parent), kind(kind_) {
         setFixedSize(28, 28);
         setFocusPolicy(Qt::TabFocus);
         setMouseTracking(true);
