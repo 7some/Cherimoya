@@ -21,6 +21,7 @@ add_executable(tests
     video_core/buffer_cache_ports.cpp
     video_core/astc_decompress.cpp
     video_core/bcn_compress.cpp
+    video_core/decode_etc.cpp
     video_core/unswizzle_workers.cpp
     video_core/block_linear_swizzle.cpp
     video_core/download_landing_sources.cpp
@@ -252,6 +253,7 @@ add_executable(tests
     video_core/oot_network.cpp
     video_core/page_filter.cpp
     video_core/query_flush_race.cpp
+    video_core/quad_index_table.cpp
     video_core/query_prefix_scan.cpp
     video_core/query_stream.cpp
     video_core/pipeline_optimization.cpp
@@ -279,6 +281,7 @@ add_executable(tests
     video_core/command_snapshot_suspensions.cpp
     video_core/nx2_list_slot_reads.cpp
     video_core/render_follower_sessions.cpp
+    video_core/buffer_write_waits.cpp
     video_core/safe_command_reads.cpp
     video_core/pending_maps.cpp
     video_core/maxwell_fast_method.cpp
