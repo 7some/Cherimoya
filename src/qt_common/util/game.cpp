@@ -3,6 +3,10 @@
 
 #include "qt_common/util/game.h"
 
+#include <algorithm>
+#include <cctype>
+#include <optional>
+#include <string_view>
 #include <fmt/format.h>
 
 #include "common/fs/fs.h"
@@ -344,6 +348,83 @@ void RemoveAllTransferableShaderCaches(u64 program_id) {
             tr("Error Removing Transferable Shader Caches"),
             tr("Failed to remove the transferable shader cache directory."));
     }
+}
+
+namespace {
+u64 DirectoryBytes(const std::filesystem::path& path) {
+    std::error_code ec;
+    if (!std::filesystem::is_directory(path, ec)) {
+        return 0;
+    }
+    u64 total = 0;
+    for (std::filesystem::recursive_directory_iterator it(
+             path, std::filesystem::directory_options::skip_permission_denied, ec),
+         end;
+         !ec && it != end; it.increment(ec)) {
+        std::error_code entry_ec;
+        if (!it->is_regular_file(entry_ec) || entry_ec) {
+            continue;
+        }
+        const u64 size = it->file_size(entry_ec);
+        if (!entry_ec) {
+            total += size;
+        }
+    }
+    return total;
+}
+
+std::optional<u64> ParseCacheProgramId(std::string_view name) {
+    if (name.size() != 16 ||
+        !std::all_of(name.begin(), name.end(), [](unsigned char c) {
+            return std::isxdigit(c) != 0;
+        })) {
+        return std::nullopt;
+    }
+    u64 id = 0;
+    for (const char c : name) {
+        id <<= 4;
+        if (c >= '0' && c <= '9') {
+            id |= static_cast<u64>(c - '0');
+        } else if (c >= 'a' && c <= 'f') {
+            id |= static_cast<u64>(c - 'a' + 10);
+        } else {
+            id |= static_cast<u64>(c - 'A' + 10);
+        }
+    }
+    return id;
+}
+} // namespace
+
+u64 ShaderCacheBytes(u64 program_id) {
+    return DirectoryBytes(Common::FS::GetEdenPath(Common::FS::EdenPath::ShaderDir) /
+                          fmt::format("{:016x}", program_id));
+}
+
+std::vector<ShaderCacheSize> ShaderCacheSizes() {
+    std::vector<ShaderCacheSize> sizes;
+    const auto shader_cache_dir = Common::FS::GetEdenPath(Common::FS::EdenPath::ShaderDir);
+    std::error_code ec;
+    for (std::filesystem::directory_iterator it(
+             shader_cache_dir, std::filesystem::directory_options::skip_permission_denied, ec),
+         end;
+         !ec && it != end; it.increment(ec)) {
+        std::error_code entry_ec;
+        if (!it->is_directory(entry_ec) || entry_ec) {
+            continue;
+        }
+        const auto program_id = ParseCacheProgramId(it->path().filename().string());
+        if (!program_id) {
+            continue;
+        }
+        const u64 bytes = DirectoryBytes(it->path());
+        if (bytes != 0) {
+            sizes.push_back({*program_id, bytes});
+        }
+    }
+    std::sort(sizes.begin(), sizes.end(), [](const ShaderCacheSize& a, const ShaderCacheSize& b) {
+        return a.bytes != b.bytes ? a.bytes > b.bytes : a.program_id < b.program_id;
+    });
+    return sizes;
 }
 
 void RemoveCustomConfiguration(u64 program_id, const std::string& game_path) {

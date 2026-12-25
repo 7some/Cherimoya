@@ -55,6 +55,17 @@ void RemoveAddOnContent(u64 program_id, InstalledEntryType type);
 void RemoveTransferableShaderCache(u64 program_id, GameListRemoveTarget target);
 void RemoveVulkanDriverPipelineCache(u64 program_id);
 void RemoveAllTransferableShaderCaches(u64 program_id);
+
+/// Bytes on disk of one game's shader cache.
+[[nodiscard]] u64 ShaderCacheBytes(u64 program_id);
+
+struct ShaderCacheSize {
+    u64 program_id{};
+    u64 bytes{};
+};
+
+/// Every game's shader cache with files in it, largest first.
+[[nodiscard]] std::vector<ShaderCacheSize> ShaderCacheSizes();
 void RemoveCustomConfiguration(u64 program_id, const std::string& game_path);
 void RemoveCacheStorage(u64 program_id);
 
