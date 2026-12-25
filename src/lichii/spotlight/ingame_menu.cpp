@@ -1591,7 +1591,8 @@ void InGameMenu::keyPressEvent(QKeyEvent* event) {
         CloseChoices();
         return;
     }
-    if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier) {
         if (auto* button = qobject_cast<QAbstractButton*>(focusWidget())) {
             event->accept();
             button->click();
