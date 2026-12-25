@@ -7249,7 +7249,6 @@ void MainWindow::OnWhatsNew() {
     }
 }
 
-// Opens the About Cherimoya dialog.
 void MainWindow::OnAbout() {
     AboutDialog aboutDialog(this);
     aboutDialog.exec();
