@@ -21,6 +21,7 @@
 #include <QWindow>
 #include <QtConcurrentRun>
 
+#include "lichii/activation_button.h"
 #include "common/nextendo_switch2.h"
 #include "common/settings.h"
 #include "core/core.h"
@@ -100,9 +101,9 @@ const QFont& BadgeFont() {
 }
 
 // The launcher's status pill (Nextendo · Status pill).
-class NetworkChip final : public QAbstractButton {
+class NetworkChip final : public ActivationButton {
 public:
-    explicit NetworkChip(QWidget* parent) : QAbstractButton(parent) {
+    explicit NetworkChip(QWidget* parent) : ActivationButton(parent) {
         setFixedHeight(34);
         setCursor(Qt::PointingHandCursor);
         setFocusPolicy(Qt::TabFocus);
@@ -243,10 +244,10 @@ struct OnlineLayout {
     }
 };
 
-class OnlineGameButton final : public QAbstractButton {
+class OnlineGameButton final : public ActivationButton {
 public:
     OnlineGameButton(const PopoverRow& game, OnlineLayout layout, QWidget* parent)
-        : QAbstractButton(parent), metrics(layout), art(game.icon), players(Count(game.players)) {
+        : ActivationButton(parent), metrics(layout), art(game.icon), players(Count(game.players)) {
         setFixedHeight(metrics.Pixels(76, 52, 56));
         setText(game.name);
         setEnabled(game.program_id != 0);
@@ -629,14 +630,16 @@ private:
     bool details;
     std::function<void(u64)> pick;
     int hovered = -1;
+    int focused = -1;
 };
 
-class StatusPageButton final : public QAbstractButton {
+class StatusPageButton final : public ActivationButton {
 public:
-    explicit StatusPageButton(QWidget* parent) : QAbstractButton(parent) {
+    explicit StatusPageButton(QWidget* parent) : ActivationButton(parent) {
         setText(NextendoLive::tr("Open status page"));
         setFixedHeight(28);
         setCursor(Qt::PointingHandCursor);
+        setFocusPolicy(Qt::StrongFocus);
     }
 
     QSize sizeHint() const override {
