@@ -82,7 +82,8 @@ public:
                              InputCommon::InputSubsystem* input_subsystem_,
                              std::vector<VkDeviceInfo::Record>& vk_device_records,
                              Core::System& system_, QtConfig& config_,
-                             bool enable_web_config = true, ReportNews* news = nullptr);
+                             bool enable_web_config = true, ReportNews* news = nullptr,
+                             std::function<QString(u64)> game_title_ = {});
     ~ConfigureDialog() override;
 
     void ApplyConfiguration();
@@ -177,6 +178,7 @@ private:
     int general_category = -1;
     int diagnostics_category = -1;
     ReportNews* const news;
+    std::function<QString(u64)> game_title;
     /// Keeps the dot on Diagnostics right until its list is built.
     QMetaObject::Connection news_dot;
     QList<Spotlight::PresetCard*> get_started_presets;

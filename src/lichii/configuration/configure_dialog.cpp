@@ -45,10 +45,14 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include "lichii/activation_button.h"
+#include "common/fs/fs.h"
+#include "common/fs/path_util.h"
 #include "common/settings.h"
 #include "common/settings_enums.h"
 #include "core/core.h"
 #include "frontend_common/bug_report_upload.h"
+#include "frontend_common/content_manager.h"
+#include "frontend_common/firmware_manager.h"
 #include "lichii/bug_report_privacy_dialog.h"
 #include "lichii/configuration/configuration_shared.h"
 #include "lichii/configuration/configure_applets.h"
@@ -87,11 +91,26 @@
 #include "qt_common/abstract/file_picker.h"
 #include "qt_common/config/qt_config.h"
 #include "qt_common/config/uisettings.h"
+#include "qt_common/qt_common.h"
+#include "qt_common/util/game.h"
 #include "qt_common/util/vk.h"
 #include "ui_configure.h"
 
 namespace {
 using Spotlight::PresetCard;
+
+QString InstalledFirmwareVersion(Core::System& system) {
+    if (!FirmwareManager::CheckFirmwarePresence(system)) {
+        return {};
+    }
+    const auto [firmware, result] = FirmwareManager::GetFirmwareVersion(system);
+    return result.IsError() ? QString{} : QString::fromStdString(firmware.DisplayVersion());
+}
+
+bool TitleKeysPresent() {
+    return Common::FS::Exists(Common::FS::GetEdenPath(Common::FS::EdenPath::KeysDir) /
+                              "title.keys");
+}
 
 class ColourSwatch final : public ActivationButton {
 public:
@@ -382,10 +401,11 @@ ConfigureDialog::ConfigureDialog(QWidget* parent, HotkeyRegistry& registry_,
                                  InputCommon::InputSubsystem* input_subsystem_,
                                  std::vector<VkDeviceInfo::Record>& vk_device_records,
                                  Core::System& system_, QtConfig& config_, bool enable_web_config,
-                                 ReportNews* news_)
+                                 ReportNews* news_, std::function<QString(u64)> game_title_)
     : QDialog(parent), ui{std::make_unique<Ui::ConfigureDialog>()}, registry(registry_),
       config{config_}, auto_preset{config.IsAutoGraphicsPreset()}, system{system_},
       devices{vk_device_records}, input_subsystem{input_subsystem_}, news{news_},
+      game_title{std::move(game_title_)},
       builder{std::make_unique<ConfigurationShared::Builder>(this, !system_.IsPoweredOn())},
       applets_tab{
           [this] { return std::make_unique<ConfigureApplets>(system, nullptr, *builder, this); }},
@@ -1956,9 +1976,31 @@ void ConfigureDialog::BuildDiagnostics(int diagnostics) {
     removed.append(QStringLiteral("toggle_console"));
 #endif
     const QString bug_reports = tr("Bug reports");
+    const auto shader_caches = QtCommon::Game::ShaderCacheSizes();
+    QStringList shader_cache_slots;
+    if (shader_caches.empty()) {
+        shader_cache_slots.append(QStringLiteral("diagnostics_shader_cache_empty"));
+    } else {
+        for (const auto& cache : shader_caches) {
+            shader_cache_slots.append(
+                QStringLiteral("diagnostics_shader_cache_%1")
+                    .arg(cache.program_id, 16, 16, QLatin1Char('0')));
+        }
+    }
     settings_page->SetAdvancedSections(
         diagnostics,
         {
+            AdvancedSection{
+                tr("This PC"),
+                {},
+                {QStringLiteral("diagnostics_gpu_driver"),
+                 QStringLiteral("diagnostics_vulkan_device"),
+                 QStringLiteral("diagnostics_firmware"),
+                 QStringLiteral("diagnostics_keys"),
+                 QStringLiteral("diagnostics_create_bundle")},
+                tr("Overview")},
+            AdvancedSection{tr("Shader caches"), tr("Saved compiled shaders, per game"),
+                            shader_cache_slots, tr("Overview")},
             AdvancedSection{
                 {},
                 {},
@@ -2022,6 +2064,94 @@ void ConfigureDialog::BuildDiagnostics(int diagnostics) {
                 tr("Advanced")},
         },
         removed);
+    const auto* gpu = SelectedGpu(FindPresetSources());
+    QString vulkan_device = tr("No Vulkan device detected");
+    QString gpu_driver = tr("Not available");
+    if (gpu != nullptr) {
+        vulkan_device = QString::fromStdString(gpu->device_name.empty() ? gpu->name
+                                                                         : gpu->device_name);
+        QStringList driver_parts;
+        const std::string& driver_name =
+            !gpu->driver_name.empty() ? gpu->driver_name : gpu->name;
+        if (!driver_name.empty()) {
+            driver_parts.append(QString::fromStdString(driver_name));
+        }
+        if (!gpu->driver_version.empty()) {
+            driver_parts.append(QString::fromStdString(gpu->driver_version));
+        }
+        QString driver = driver_parts.join(QLatin1Char(' '));
+        if (!gpu->driver_info.empty()) {
+            driver += QStringLiteral(" (%1)").arg(QString::fromStdString(gpu->driver_info));
+        }
+        if (!gpu->api_version.empty()) {
+            if (!driver.isEmpty()) {
+                driver += QStringLiteral(" · ");
+            }
+            driver += tr("Vulkan %1").arg(QString::fromStdString(gpu->api_version));
+        }
+        if (!driver.isEmpty()) {
+            gpu_driver = std::move(driver);
+        }
+    }
+    settings_page->AddAdvancedRow(diagnostics, QStringLiteral("diagnostics_gpu_driver"),
+                                  tr("GPU driver"), gpu_driver, nullptr);
+    settings_page->AddAdvancedRow(diagnostics, QStringLiteral("diagnostics_vulkan_device"),
+                                  tr("Vulkan device"), vulkan_device, nullptr);
+    const QString firmware_version = InstalledFirmwareVersion(system);
+    const bool firmware_installed = !firmware_version.isEmpty();
+    const auto status_badge = [](const QString& text, bool good) {
+        return SettingsPage::Badge(text,
+                                   good ? Spotlight::SettingsColor::Green() : Color::Warning(),
+                                   Color::OnAccent());
+    };
+    settings_page->AddAdvancedRow(
+        diagnostics, QStringLiteral("diagnostics_firmware"), tr("Firmware"),
+        firmware_installed ? tr("Version %1").arg(firmware_version)
+                           : tr("No firmware files found"),
+        status_badge(firmware_installed ? tr("Installed") : tr("Missing"), firmware_installed));
+    const bool prod_keys = ContentManager::AreKeysPresent();
+    const bool title_keys = TitleKeysPresent();
+    const QString keys_detail =
+        !prod_keys    ? tr("prod.keys not found")
+        : title_keys  ? tr("prod.keys and title.keys found")
+                      : tr("prod.keys found · title.keys missing (optional)");
+    settings_page->AddAdvancedRow(diagnostics, QStringLiteral("diagnostics_keys"), tr("Keys"),
+                                  keys_detail,
+                                  status_badge(prod_keys ? tr("Installed") : tr("Missing"),
+                                               prod_keys));
+    auto* create_bundle = new Spotlight::PillButton(tr("Create bug bundle"), {},
+                                                    Spotlight::PillButton::Kind::Accent, 36);
+    connect(create_bundle, &QAbstractButton::clicked, this, [this] {
+        follow_up = FollowUp::ReportBug;
+        accept();
+    });
+    settings_page->AddAdvancedRow(diagnostics, QStringLiteral("diagnostics_create_bundle"),
+                                  tr("Bug bundle"),
+                                  tr("Logs, settings and PC details in one ZIP to share"),
+                                  create_bundle);
+    if (shader_caches.empty()) {
+        settings_page->AddAdvancedRow(diagnostics,
+                                      QStringLiteral("diagnostics_shader_cache_empty"),
+                                      tr("No saved shaders yet"),
+                                      tr("A game saves its shaders here as it plays"), nullptr);
+    } else {
+        for (const auto& cache : shader_caches) {
+            const QString cache_id =
+                QStringLiteral("%1").arg(cache.program_id, 16, 16, QLatin1Char('0'));
+            const QString display_id = cache_id.toUpper();
+            QString title = game_title ? game_title(cache.program_id) : QString{};
+            if (title.isEmpty()) {
+                title = display_id;
+            }
+            const QString detail =
+                title == display_id ? tr("Saved shaders") : tr("Program %1").arg(display_id);
+            auto* size = SettingsPage::Text(QtCommon::ReadableByteSize(cache.bytes), 13, 600);
+            size->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+            settings_page->AddAdvancedRow(
+                diagnostics, QStringLiteral("diagnostics_shader_cache_%1").arg(cache_id), title,
+                detail, size);
+        }
+    }
     if (auto* open =
             debug_tab_tab->findChild<QAbstractButton*>(QStringLiteral("open_log_button"))) {
         settings_page->AddAdvancedRow(diagnostics, QStringLiteral("open_log_button"),

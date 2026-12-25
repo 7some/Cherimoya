@@ -6307,7 +6307,8 @@ void MainWindow::OpenGlobalConfiguration(bool profiles, bool get_started, bool b
     int themed_tone = Spotlight::BackgroundTone();
     ConfigureDialog configure_dialog(
         this, hotkey_registry, input_subsystem.get(), vk_device_records, *QtCommon::system, *config,
-        !multiplayer_state->IsHostingPublicRoom(), bug_reporter->News());
+        !multiplayer_state->IsHostingPublicRoom(), bug_reporter->News(),
+        [this](u64 program_id) { return game_list->GameTitle(program_id); });
     if (profiles) {
         configure_dialog.ShowProfiles();
     }
