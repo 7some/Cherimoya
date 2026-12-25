@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QVBoxLayout>
+#include "lichii/activation_button.h"
 #include "common/settings.h"
 #include "lichii/configuration/shared_widget.h"
 #include "lichii/spotlight/dialog.h"
@@ -26,7 +27,7 @@
 namespace Spotlight {
 namespace {
 
-class Choice final : public QAbstractButton {
+class Choice final : public ActivationButton {
 public:
     enum class Kind { Preset, More, Speed };
 
