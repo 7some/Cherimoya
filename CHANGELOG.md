@@ -20,7 +20,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   session.
 - Added a Diagnostics overview in Settings → Diagnostics. The **This PC** section shows the GPU
   driver, Vulkan device and API version, firmware version and key files, plus a **Create bug
-  bundle** action. A **Shader caches** section lists saved per-game shader caches and their sizes.
+  bundle** action. The **Shader caches** section lists saved per-game shader caches and their sizes.
 - Improved keyboard and screen-reader accessibility across the interface. Enter activates choice
   rows, cards, buttons and custom controls (modified Enter is ignored), segmented controls support
   arrow-key navigation, and controls, sliders, status indicators, game filters, screenshot previews
