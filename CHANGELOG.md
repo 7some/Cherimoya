@@ -18,7 +18,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   mode skips mods, cheats, LayeredFS, per-game overrides, custom shaders, and GPU layer settings,
   disables implicit Vulkan layers and prevents configuration changes from being saved for the
   session.
-- Added a Diagnostics overview in Settings → Diagnostics. The **This PC** section shows the GPU
+- Added a Diagnostics overview in Settings → Diagnostics. A **This PC** section shows the GPU
   driver, Vulkan device and API version, firmware version and key files, plus a **Create bug
   bundle** action. A **Shader caches** section lists saved per-game shader caches and their sizes.
 - Improved keyboard and screen-reader accessibility across the interface. Enter activates choice
