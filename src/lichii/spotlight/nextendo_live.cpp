@@ -363,6 +363,7 @@ public:
             new SegmentedControl({NextendoLive::tr("All"), NextendoLive::tr("My library")},
                                  SegmentedControl::Kind::Light, metrics.Pixels(54, 36, 34), this);
         filter->setFont(Font(metrics.Pixels(20, 14, 13), 500));
+        filter->setAccessibleName(NextendoLive::tr("Filter games"));
         filter->setAttribute(Qt::WA_StyledBackground);
         filter->setStyleSheet(QStringLiteral("background: rgba(255,255,255,20); "
                                              "border: 1px solid rgba(255,255,255,46); "
@@ -709,6 +710,7 @@ public:
             new SegmentedControl({NextendoLive::tr("All"), NextendoLive::tr("My library")},
                                  SegmentedControl::Kind::Light, 38, this);
         filter->setFont(Font(13));
+        filter->setAccessibleName(NextendoLive::tr("Filter games"));
         header->addWidget(filter, 0, Qt::AlignVCenter);
         column->addLayout(header);
 
