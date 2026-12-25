@@ -411,6 +411,7 @@ void SegmentedControl::SetOptions(QStringList options_) {
     options = std::move(options_);
     enabled = QList<bool>(options.size(), true);
     current = current < 0 ? -1 : qBound(0, current, qMax(0, int(options.size()) - 1));
+    setAccessibleDescription(options.join(QStringLiteral(", ")));
     setFont(Font(height >= 54 ? qRound(height * 0.33) : height >= 40 ? 14 : 13, 500));
     updateGeometry();
     update();
