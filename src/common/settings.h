@@ -1240,6 +1240,10 @@ u16 GdbStubPort();
 void SetCurrentProgramID(u64 program_id);
 u64 GetCurrentProgramID();
 
+/// Temporarily launches without mods, per-game overrides, custom shaders or GPU layer settings.
+void SetSafeMode(bool enabled);
+bool IsSafeMode();
+
 // Whether the program being loaded is a Switch 2 one (set by the core before the GPU starts).
 void SetCurrentProgramIsSwitch2(bool is_switch2);
 bool CurrentProgramIsSwitch2();

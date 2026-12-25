@@ -326,7 +326,8 @@ void FixedPipelineState::BlendingAttachment::Refresh(const Maxwell& regs, size_t
     if (!regs.blend_per_target_enabled) {
         // Temporary workaround for games that use iterated blending
         // even when dynamic blending is off so overrides work with EDS = 0 as well
-        if (regs.iterated_blend.enable && Settings::values.use_squashed_iterated_blend) {
+        if (regs.iterated_blend.enable && Settings::values.use_squashed_iterated_blend &&
+            !Settings::IsSafeMode()) {
             equation_rgb.Assign(PackBlendEquation(Maxwell::Blend::Equation::Add_GL));
             equation_a.Assign(PackBlendEquation(Maxwell::Blend::Equation::Add_GL));
             factor_source_rgb.Assign(PackBlendFactor(Maxwell::Blend::Factor::One_GL));

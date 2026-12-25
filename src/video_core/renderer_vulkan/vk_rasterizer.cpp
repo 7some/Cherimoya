@@ -5391,7 +5391,7 @@ void RasterizerVulkan::InvalidateCachedWrites(
         }
     }
     if (allow_skip && Settings::values.skip_cpu_inner_invalidation.GetValue() &&
-        !Settings::values.keep_cpu_inner_invalidation) {
+        !Settings::values.keep_cpu_inner_invalidation && !Settings::IsSafeMode()) {
         return;
     }
     // Constant buffer data only streamed uniform buffers read needs no buffer cache work: those
@@ -8101,7 +8101,8 @@ void RasterizerVulkan::UpdateBlending(Tegra::Engines::Maxwell3D::Regs& regs,
         // Single blend equation for all targets
         if (!regs.blend_per_target_enabled) {
             // Temporary workaround for games that use iterated blending
-            if (regs.iterated_blend.enable && Settings::values.use_squashed_iterated_blend) {
+            if (regs.iterated_blend.enable && Settings::values.use_squashed_iterated_blend &&
+                !Settings::IsSafeMode()) {
                 setup_blends[0].srcColorBlendFactor = VK_BLEND_FACTOR_ONE;
                 setup_blends[0].dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
                 setup_blends[0].colorBlendOp = VK_BLEND_OP_ADD;

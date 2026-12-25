@@ -276,6 +276,16 @@ u64 GetCurrentProgramID() {
     return current_program_id;
 }
 
+static std::atomic<bool> safe_mode = false;
+
+void SetSafeMode(bool enabled) {
+    safe_mode.store(enabled, std::memory_order_relaxed);
+}
+
+bool IsSafeMode() {
+    return safe_mode.load(std::memory_order_relaxed);
+}
+
 static bool current_program_is_switch2 = false;
 
 void SetCurrentProgramIsSwitch2(bool is_switch2) {
@@ -283,10 +293,16 @@ void SetCurrentProgramIsSwitch2(bool is_switch2) {
 }
 
 bool ReactiveFlushing() {
+    if (IsSafeMode()) {
+        return values.use_reactive_flushing.GetValue();
+    }
     return values.use_reactive_flushing.GetValue() || values.force_reactive_flushing;
 }
 
 bool SkipCpuInnerInvalidation() {
+    if (IsSafeMode()) {
+        return values.skip_cpu_inner_invalidation.GetValue();
+    }
     return values.skip_cpu_inner_invalidation.GetValue() && !values.keep_cpu_inner_invalidation;
 }
 

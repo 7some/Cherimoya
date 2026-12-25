@@ -124,6 +124,12 @@ void LoadOverrides(std::uint64_t program_id, const VideoCore::RendererBase& rend
 
     Settings::values.force_reactive_flushing = false;
     Settings::values.keep_cpu_inner_invalidation = false;
+    Settings::values.use_squashed_iterated_blend = false;
+    if (Settings::IsSafeMode()) {
+        LOG_INFO(Core, "Skipping game settings overrides for title ID {:016X} in safe mode",
+                 program_id);
+        return;
+    }
     switch (static_cast<TitleID>(program_id)) {
         case TitleID::NinjaGaidenRagebound:
             Settings::values.use_squashed_iterated_blend = true;
