@@ -5695,6 +5695,10 @@ void MainWindow::OnOpenUserHandbook() {
     OpenURL(QUrl(QStringLiteral("https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/README.md")));
 }
 
+void MainWindow::OnJoinDiscord() {
+    OpenURL(QUrl(QStringLiteral("https://discord.gg/WFZXSN67cS")));
+}
+
 void MainWindow::ToggleFullscreen() {
     if (!emulation_running) {
         return;
