@@ -1621,6 +1621,9 @@ void ConfigureDialog::BuildGeneral(int general, int controls) {
                  QStringLiteral("show_console_badges|%1|%2")
                      .arg(tr("Show console badges"),
                           tr("Marks Switch 1 and Switch 2 games in the All library")),
+                 QStringLiteral("show_compatibility_badges|%1|%2")
+                     .arg(tr("Show compatibility badges"),
+                          tr("Community status from lichii.zortos.me; sends game titles while on")),
                  QStringLiteral("steamgriddb_auto_art|%1|%2")
                      .arg(tr("Download artwork automatically"),
                           tr("Banners and missing icons from SteamGridDB")),
