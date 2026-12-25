@@ -91,7 +91,7 @@ placeholder
 placeholder
 ```
 
-Send each coin on its matching network. Coins sent on the wrong network *cannot* be recovered.
+Send each coin on its matching network. Coins sent on the wrong network *can not* be recovered.
 
 > [!NOTE]
 > Donations are voluntary gifts and are non-refundable. A donation does not buy any product, service, perk, early access, exclusive build, priority support or say in the project. Every release stays free and public for everyone.
