@@ -119,6 +119,10 @@ public:
     /// The library folder's short name, set only when the same game is also in another folder.
     static constexpr int LibraryFolderNameRole = SortRole + 8;
     static constexpr int VersionRole = SortRole + 9;
+    /// The matching lichii.zortos.me compatibility catalog entry. Set only while the opt-in
+    /// setting is on and a lookup matched the game's title unambiguously; holds
+    /// CompatibilityCatalog::Game when present.
+    static constexpr int CompatibilityRole = SortRole + 10;
 
     GameListItemPath() = default;
     GameListItemPath(const QString& game_path, const std::vector<u8>& picture_data,
