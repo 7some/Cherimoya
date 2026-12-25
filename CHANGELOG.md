@@ -10,7 +10,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 
 - Rebranded the app as Cherimoya with new artwork and icons, and updated metadata, links,
   documentation and the warning about unofficial websites.
-- Added optional Compatibility Badges. When **Show Compatibility Badges** is enabled, library titles
+- Added opt-in Compatibility Badges. When **Show Compatibility Badges** is enabled, library titles
   are looked up on the Cherimoya compatibility website and matching games show status pills in the
   library grid and list, with the median outcome, report count and best known setup in a tooltip.
   Matched games also gain a **View compatibility page** action.
