@@ -5391,7 +5391,7 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
         <translation>只有当游戏不在运行时，某些设置项才可用。</translation>
     </message>
     <message>
-        <location filename="../../src/lichii/configuration/configure_dialog.cpp" line="+706"/>
+        <location filename="../../src/lichii/configuration/configure_dialog.cpp" line="+730"/>
         <location line="+347"/>
         <source>Applets</source>
         <translation>小程序</translation>
@@ -6012,40 +6012,40 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+20"/>
-        <location line="+1413"/>
+        <location line="+1523"/>
         <source>Player %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1404"/>
-        <location line="+1317"/>
+        <location line="-1514"/>
+        <location line="+1427"/>
         <source>Vibration</source>
         <translation type="unfinished">震动</translation>
     </message>
     <message>
-        <location line="-1312"/>
+        <location line="-1422"/>
         <location line="+190"/>
-        <location line="+1161"/>
+        <location line="+1271"/>
         <source>Console mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1350"/>
-        <location line="+1353"/>
+        <location line="-1460"/>
+        <location line="+1463"/>
         <source>Motion</source>
         <translation type="unfinished">体感</translation>
     </message>
     <message>
-        <location line="-1351"/>
-        <location line="+1023"/>
-        <location line="+351"/>
+        <location line="-1461"/>
+        <location line="+1045"/>
+        <location line="+439"/>
         <location line="+32"/>
         <location line="+9"/>
         <source>Advanced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1410"/>
+        <location line="-1520"/>
         <source>Joy-Con colours</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6148,12 +6148,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="-6"/>
-        <location line="+1252"/>
+        <location line="+1362"/>
         <source>JoyCon2Link Direct</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1250"/>
+        <location line="-1360"/>
         <source>Direct Pro Controller driver</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6359,12 +6359,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+1"/>
-        <location line="+1358"/>
+        <location line="+1468"/>
         <source>SD card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1357"/>
+        <location line="-1467"/>
         <source>Save data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6745,12 +6745,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+0"/>
-        <location line="+348"/>
+        <location line="+370"/>
         <source>Windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-347"/>
+        <location line="-369"/>
         <source>Height</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6881,24 +6881,24 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+35"/>
-        <location line="+786"/>
+        <location line="+896"/>
         <source>More for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-784"/>
-        <location line="+793"/>
+        <location line="-894"/>
+        <location line="+903"/>
         <source>Open location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-790"/>
-        <location line="+814"/>
+        <location line="-900"/>
+        <location line="+924"/>
         <source>Remove folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-803"/>
+        <location line="-913"/>
         <source>Updates and DLC here apply without installing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6924,12 +6924,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+9"/>
-        <location line="+380"/>
+        <location line="+490"/>
         <source>Auto</source>
         <translation type="unfinished">自动</translation>
     </message>
     <message>
-        <location line="-380"/>
+        <location line="-490"/>
         <source>Picks for your GPU</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6960,12 +6960,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+13"/>
-        <location line="+250"/>
+        <location line="+360"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-247"/>
+        <location line="-357"/>
         <source>Get Started</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7041,12 +7041,12 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
     </message>
     <message>
         <location line="+9"/>
-        <location line="+221"/>
+        <location line="+331"/>
         <source>Change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-329"/>
         <source>Folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7086,7 +7086,28 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+54"/>
+        <source>This PC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+2"/>
+        <source>Overview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Shader caches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Saved compiled shaders, per game</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Log filter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7234,7 +7255,114 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="+7"/>
+        <source>No Vulkan device detected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Not available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Vulkan %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>GPU driver</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Vulkan device</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+9"/>
+        <source>Firmware</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No firmware files found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+9"/>
+        <source>Installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <location line="+9"/>
+        <source>Missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source>prod.keys not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>prod.keys and title.keys found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>prod.keys found · title.keys missing (optional)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Create bug bundle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Bug bundle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Logs, settings and PC details in one ZIP to share</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>No saved shaders yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A game saves its shaders here as it plays</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Saved shaders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Program %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Log folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7636,7 +7764,7 @@ Off (accurate): the game waits for every shader, so nothing is ever missing, but
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1920"/>
+        <location line="-2030"/>
         <location line="+55"/>
         <location line="+403"/>
         <location line="+454"/>
@@ -15106,7 +15234,7 @@ Debug Message: </source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../../src/lichii/main_window.cpp" line="+5771"/>
+        <location filename="../../src/lichii/main_window.cpp" line="+5772"/>
         <source>&amp;Start</source>
         <translation>开始 (&amp;S)</translation>
     </message>
@@ -15233,7 +15361,7 @@ Debug Message: </source>
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../../src/lichii/main_window.cpp" line="-8131"/>
+        <location filename="../../src/lichii/main_window.cpp" line="-8132"/>
         <location filename="../../src/qt_common/config/shared_translation.h" line="+49"/>
         <source>None</source>
         <translation>无</translation>
@@ -15318,18 +15446,18 @@ Debug Message: </source>
 (这可以在调试设置中重新启用。)</translation>
     </message>
     <message>
-        <location line="+7743"/>
+        <location line="+7744"/>
         <source>Unmute</source>
         <translation>取消静音</translation>
     </message>
     <message>
-        <location line="-7197"/>
-        <location line="+7197"/>
+        <location line="-7198"/>
+        <location line="+7198"/>
         <source>Mute</source>
         <translation>静音</translation>
     </message>
     <message>
-        <location line="-6945"/>
+        <location line="-6946"/>
         <source>&amp;Clear Recent Files</source>
         <translation>清除最近的文件(&amp;C)</translation>
     </message>
@@ -15378,25 +15506,25 @@ Debug Message: </source>
     </message>
     <message>
         <location line="+604"/>
-        <location line="+4695"/>
+        <location line="+4696"/>
         <source>(64-bit)</source>
         <translation>(64 位)</translation>
     </message>
     <message>
-        <location line="-4695"/>
-        <location line="+4695"/>
+        <location line="-4696"/>
+        <location line="+4696"/>
         <source>(32-bit)</source>
         <translation>(32 位)</translation>
     </message>
     <message>
-        <location line="-4694"/>
-        <location line="+4696"/>
+        <location line="-4695"/>
+        <location line="+4697"/>
         <source>%1 %2</source>
         <comment>%1 is the title name. %2 indicates if the title is 64-bit or 32-bit</comment>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location line="-4136"/>
+        <location line="-4137"/>
         <source>Save Data</source>
         <translation>存档数据</translation>
     </message>
@@ -15643,12 +15771,12 @@ Debug Message: </source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+7430"/>
+        <location line="+7431"/>
         <source>Firmware not installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-7428"/>
+        <location line="-7429"/>
         <location line="+15"/>
         <source>Multiplayer</source>
         <translation type="unfinished"></translation>
@@ -15944,7 +16072,7 @@ Debug Message: </source>
         <translation>您选择的目录不包含 &apos;main&apos; 文件。</translation>
     </message>
     <message>
-        <location line="+4271"/>
+        <location line="+4272"/>
         <source>Close Cherimoya?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15989,7 +16117,7 @@ Debug Message: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4356"/>
+        <location line="-4357"/>
         <source>Install Files</source>
         <translation>安装文件</translation>
     </message>
@@ -16096,7 +16224,7 @@ Please, only use this feature to install updates and DLC.</source>
         <translation>无法打开 URL &quot;%1&quot;。</translation>
     </message>
     <message>
-        <location line="+895"/>
+        <location line="+896"/>
         <source>TAS Recording</source>
         <translation>TAS 录像</translation>
     </message>
@@ -16571,14 +16699,14 @@ The NUP was not changed.</source>
         <translation>需要重新启动</translation>
     </message>
     <message>
-        <location line="-7436"/>
-        <location line="+7498"/>
+        <location line="-7437"/>
+        <location line="+7499"/>
         <source>Slow</source>
         <translation>慢速</translation>
     </message>
     <message>
-        <location line="-7505"/>
-        <location line="+7508"/>
+        <location line="-7506"/>
+        <location line="+7509"/>
         <source>Turbo</source>
         <translation>加速</translation>
     </message>
@@ -16717,7 +16845,7 @@ The NUP was not changed.</source>
         <translation>报告问题(&amp;R)…</translation>
     </message>
     <message>
-        <location filename="../../src/lichii/main_window.cpp" line="-8362"/>
+        <location filename="../../src/lichii/main_window.cpp" line="-8363"/>
         <source>Medium (44x44)</source>
         <translation>中（44x44）</translation>
     </message>
@@ -16811,14 +16939,14 @@ This setup isn&apos;t supported, so please don&apos;t open issues or ask for hel
     </message>
     <message>
         <location line="+128"/>
-        <location line="+4048"/>
+        <location line="+4049"/>
         <location line="+29"/>
         <location line="+656"/>
         <source>NX Archive</source>
         <translation>NX 归档</translation>
     </message>
     <message>
-        <location line="-4732"/>
+        <location line="-4733"/>
         <source>Wait for the NX metadata edit to finish before starting a game.</source>
         <translation>请等 NX 元数据编辑完成后再启动游戏。</translation>
     </message>
@@ -16980,7 +17108,7 @@ Install them anyway?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+518"/>
+        <location line="+519"/>
         <source>Running game</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17487,7 +17615,7 @@ The original %1 profile is unchanged. Keep it until you have checked your saves.
 <context>
     <name>ModStore::Dialog</name>
     <message>
-        <location filename="../../src/lichii/mod_store/mod_store_dialog.cpp" line="+658"/>
+        <location filename="../../src/lichii/mod_store/mod_store_dialog.cpp" line="+660"/>
         <location line="+66"/>
         <location line="+359"/>
         <source>Mod Store</source>
@@ -20546,7 +20674,7 @@ Previous save data was kept at:%1</source>
 <context>
     <name>QtCommon::Game</name>
     <message>
-        <location filename="../../src/qt_common/util/game.cpp" line="+206"/>
+        <location filename="../../src/qt_common/util/game.cpp" line="+210"/>
         <source>Error Removing Contents</source>
         <translation>删除内容时出错</translation>
     </message>
@@ -20566,12 +20694,12 @@ Previous save data was kept at:%1</source>
         <location line="+16"/>
         <location line="+45"/>
         <location line="+44"/>
-        <location line="+25"/>
+        <location line="+102"/>
         <source>Successfully Removed</source>
         <translation>删除成功</translation>
     </message>
     <message>
-        <location line="-142"/>
+        <location line="-219"/>
         <source>Successfully removed the installed base game.</source>
         <translation>已成功删除安装的基础游戏。</translation>
     </message>
@@ -20655,7 +20783,7 @@ Previous save data was kept at:%1</source>
         <translation>删除可传输着色器缓存失败。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+90"/>
         <location line="+9"/>
         <source>Error Removing Custom Configuration</source>
         <translation>删除自定义配置错误</translation>
@@ -23588,7 +23716,7 @@ Your settings did not change.</source>
 <context>
     <name>Spotlight::NextendoBar</name>
     <message>
-        <location filename="../../src/lichii/spotlight/nextendo_live.cpp" line="+1242"/>
+        <location filename="../../src/lichii/spotlight/nextendo_live.cpp" line="+1243"/>
         <source>%1 online</source>
         <translation type="unfinished"></translation>
     </message>
@@ -23652,7 +23780,7 @@ Your settings did not change.</source>
 <context>
     <name>Spotlight::NextendoLive</name>
     <message>
-        <location line="-1029"/>
+        <location line="-1030"/>
         <source>1 lobby</source>
         <translation type="unfinished"></translation>
     </message>
@@ -23698,77 +23826,77 @@ Your settings did not change.</source>
     <message>
         <location line="-323"/>
         <location line="+349"/>
-        <location line="+450"/>
+        <location line="+451"/>
         <source>Friends playing: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-722"/>
+        <location line="-723"/>
         <location line="+144"/>
-        <location line="+273"/>
+        <location line="+274"/>
         <source>Games online now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-413"/>
-        <location line="+418"/>
+        <location line="-414"/>
+        <location line="+419"/>
         <source>%1 players · %2 games with servers · sorted by players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-408"/>
+        <location line="-409"/>
         <source>Close</source>
         <translation type="unfinished">关闭</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+411"/>
+        <location line="+412"/>
         <source>All</source>
         <translation type="unfinished">全部</translation>
     </message>
     <message>
-        <location line="-411"/>
-        <location line="+411"/>
+        <location line="-412"/>
+        <location line="+412"/>
         <source>My library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-408"/>
-        <location line="+411"/>
+        <location line="-409"/>
+        <location line="+412"/>
         <source>Filter games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-376"/>
+        <location line="-377"/>
         <location line="+117"/>
         <source>None of your games has Nextendo servers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-108"/>
-        <location line="+395"/>
+        <location line="+396"/>
         <source>Updated just now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-394"/>
-        <location line="+395"/>
+        <location line="-395"/>
+        <location line="+396"/>
         <source>Updated %1 s ago</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-387"/>
-        <location line="+286"/>
+        <location line="-388"/>
+        <location line="+287"/>
         <source>Open status page</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-110"/>
+        <location line="-111"/>
         <source>not in your library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+462"/>
+        <location line="+463"/>
         <source>Nobody is playing on Nextendo now</source>
         <translation type="unfinished"></translation>
     </message>
