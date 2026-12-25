@@ -16,6 +16,7 @@
 #include <QUrl>
 #include <QVBoxLayout>
 #include <fmt/ranges.h>
+#include "lichii/activation_button.h"
 #include "common/scm_rev.h"
 #include "lichii/about_dialog.h"
 #include "lichii/spotlight/theme.h"
@@ -34,10 +35,10 @@ QLabel* AboutLabel(QWidget* parent, const QString& name, const QFont& font, cons
 }
 
 // A row of the links card: an external-link glyph and the link's name.
-class LinkRow final : public QAbstractButton {
+class LinkRow final : public ActivationButton {
 public:
     LinkRow(const QString& text, const QString& url, QStringView icon, QWidget* parent)
-        : QAbstractButton(parent), glyph(icon) {
+        : ActivationButton(parent), glyph(icon) {
         setText(text);
         setToolTip(url);
         setAccessibleName(text);
