@@ -59,6 +59,7 @@
 #include "qt_common/config/qt_config.h"
 #include "qt_common/config/uisettings.h"
 #include "qt_common/game_list/game_list_p.h"
+#include "qt_common/util/game.h"
 #include "tests/qt_text_contrast.h"
 #include "lichii/spotlight/theme.h"
 #include "lichii/updater/update_dialog.h"
@@ -1130,6 +1131,39 @@ private slots:
         QCoreApplication::processEvents();
         QVERIFY(long_title_label->isVisible());
         QVERIFY(!short_detail_label->isVisible());
+    }
+
+    void ShaderCacheSizes() {
+        using namespace Common::FS;
+        QTemporaryDir temp;
+        QVERIFY(temp.isValid());
+        const std::filesystem::path root{temp.path().toStdU16String()};
+        const auto previous = GetEdenPath(EdenPath::ShaderDir);
+        SetEdenPath(EdenPath::ShaderDir, root);
+        SCOPE_EXIT {
+            SetEdenPath(EdenPath::ShaderDir, previous);
+        };
+        const auto write = [&](const std::string& folder, const std::string& name, int bytes) {
+            const auto dir = root / folder;
+            std::filesystem::create_directories(dir / "sub");
+            QFile file(QString::fromStdString((dir / name).string()));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write(QByteArray(bytes, 'x')), static_cast<qint64>(bytes));
+        };
+        write("0000000000000010", "cache.bin", 64);
+        write("0000000000000002", "cache.bin", 128);
+        write("0000000000000002", "sub/extra.bin", 32);
+        write("not-a-program", "ignored.bin", 999);
+        std::filesystem::create_directories(root / "0000000000000030");
+
+        QCOMPARE(QtCommon::Game::ShaderCacheBytes(0x10), u64{64});
+        QCOMPARE(QtCommon::Game::ShaderCacheBytes(0x30), u64{0});
+        const auto sizes = QtCommon::Game::ShaderCacheSizes();
+        QCOMPARE(sizes.size(), size_t{2});
+        QCOMPARE(sizes[0].program_id, u64{0x0000000000000002});
+        QCOMPARE(sizes[0].bytes, u64{160});
+        QCOMPARE(sizes[1].program_id, u64{0x0000000000000010});
+        QCOMPARE(sizes[1].bytes, u64{64});
     }
 };
 
