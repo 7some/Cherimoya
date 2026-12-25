@@ -7255,7 +7255,6 @@ void MainWindow::OnAbout() {
     aboutDialog.exec();
 }
 
-// Opens the Cherimoya Dependencies dialog.
 void MainWindow::OnEdenDependencies() {
     DepsDialog depsDialog(this);
     depsDialog.exec();
