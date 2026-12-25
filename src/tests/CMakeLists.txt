@@ -100,6 +100,7 @@ add_executable(tests
     audio_core/nx2_sysmix.cpp
     audio_core/nx2_input_service.cpp
     audio_core/audio_in.cpp
+    audio_core/mix_buffer_index.cpp
     audio_core/sysmix_sink.cpp
     audio_core/renderer_stalled_stream.cpp
     audio_core/sysmix_test_context.h
@@ -118,6 +119,7 @@ add_executable(tests
     audio_core/resample.cpp
     audio_core/microphone.cpp
     audio_core/hardware_audio_codec.cpp
+    audio_core/sink_input_count.cpp
     core/gpu_dirty_memory.cpp
     core/nso_loader.cpp
     core/nro_layout.cpp
@@ -331,6 +333,7 @@ add_executable(tests
     video_core/inline_upload_state.cpp
     video_core/gpu_command_safety.cpp
     video_core/syncpoint_actions.cpp
+    video_core/syncpoint_invalid_ids.cpp
     video_core/due_composites.cpp
     video_core/nx2_video_av1.cpp
     video_core/nx2_video_render.cpp
@@ -543,6 +546,13 @@ add_executable(texture_conversion_oom_tests
 target_link_libraries(texture_conversion_oom_tests PRIVATE common stb Catch2::Catch2WithMain
     ${PLATFORM_LIBRARIES} Threads::Threads)
 add_test(NAME texture_conversion_oom_tests COMMAND texture_conversion_oom_tests)
+
+add_executable(web_service_tests web_service/room_list_parse.cpp
+    ../web_service/announce_room_json.cpp ../web_service/web_backend.cpp
+    ../web_service/verify_login.cpp)
+target_link_libraries(web_service_tests PRIVATE common OpenSSL::SSL nlohmann_json::nlohmann_json
+    httplib::httplib Catch2::Catch2WithMain ${PLATFORM_LIBRARIES} Threads::Threads)
+add_test(NAME web_service_tests COMMAND web_service_tests)
 
 if (TARGET dynarmic::dynarmic)
     target_sources(tests PRIVATE core/jit_rsqrt_estimate.cpp)
