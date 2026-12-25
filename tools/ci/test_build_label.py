@@ -2,14 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from build_label import build_label, stable_label
-
-
-def release(number, name, draft=False):
-    return {"tag_name": f"build-{number}", "name": name, "draft": draft, "prerelease": True}
+from build_label import build_label, read_version, version_label
 
 
 class BuildLabelTest(unittest.TestCase):
@@ -19,30 +17,39 @@ class BuildLabelTest(unittest.TestCase):
                          PUBLISH_RELEASE="true", NIGHTLY="false")
         env.start()
         self.addCleanup(env.stop)
-        self.old = release(650, "Cherimoya nx2 build 650 (4c0e80c)")
-        self.first = release(710, "Cherimoya 2026.12.1")
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.version_file = Path(self.dir.name) / "VERSION"
+        file_patch = patch("build_label.VERSION_FILE", self.version_file)
+        file_patch.start()
+        self.addCleanup(file_patch.stop)
+        self.write_version("1.0.0")
+
+    def write_version(self, value):
+        self.version_file.write_text(value, encoding="utf-8")
 
     @patch("build_label.api")
-    def test_month_counts_only_labelled_releases_including_prereleases(self, api):
-        other = [{"tag_name": "nightly"}, {"tag_name": "lichii-tester"},
-                 release(711, "Cherimoya 2026.12.2", draft=True)]
-        api.side_effect = [{"created_at": "2026-12-15T12:50:44Z"}, [other, [self.old]],
-                           {"created_at": "2026-12-31T23:59:59Z"}, [other, [self.first]],
-                           {"created_at": "2027-01-01T00:00:00Z"}, [[self.first]]]
-        self.assertEqual(build_label(), ("Cherimoya 2026.12.1", ""))
-        os.environ["GITHUB_RUN_NUMBER"] = "800"
-        self.assertEqual(build_label(), ("Cherimoya 2026.12.2", ""))
-        self.assertEqual(build_label(), ("Cherimoya 2027.01.1", ""))
+    def test_stable_title_uses_version(self, api):
+        self.assertEqual(build_label(), ("Cherimoya 1.0.0", ""))
+        self.write_version("1.0.1-rc2\n")
+        self.assertEqual(build_label(), ("Cherimoya 1.0.1-rc2", ""))
+        api.assert_not_called()
 
-    def test_repeat_and_ambiguous_history(self):
-        second = release(725, "Cherimoya 2026.12.2")
-        self.assertEqual(stable_label("710", "2027.01", [second, self.first]), self.first["name"])
-        for releases in ([second], [self.first, release(711, self.first["name"])],
-                         [release(710, "Cherimoya 2026.12.0")], [release(710, None)],
-                         [release(710, "Edited title")]):
-            self.assertEqual(stable_label("800", "2026.12", releases), "")
-        self.assertEqual(stable_label("650", "2026.12", [self.old]), "")
-        self.assertEqual(stable_label("709", "2026.12", [self.first]), "")
+    def test_version_must_be_valid(self):
+        for value in ("", "1.0", "01.0.0", "1.0.0-rc0", "1.0.0-rc", "v1.0.0", "1.0.0 night"):
+            self.write_version(value)
+            self.assertEqual(read_version(), "")
+            self.assertEqual(version_label(value), "")
+        self.assertEqual(version_label("0.1.0"), "Cherimoya 0.1.0")
+
+    @patch("build_label.api")
+    def test_invalid_or_missing_version_keeps_original_identity(self, api):
+        for value in ("", "not-a-version"):
+            self.write_version(value)
+            self.assertEqual(build_label(), ("", ""))
+        self.version_file.unlink()
+        self.assertEqual(build_label(), ("", ""))
+        api.assert_not_called()
 
     @patch("build_label.api", return_value={"created_at": "2026-12-15T12:50:44Z"})
     def test_nightly_uses_run_creation_not_rolling_release(self, api):

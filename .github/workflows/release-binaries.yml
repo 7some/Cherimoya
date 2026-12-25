@@ -99,6 +99,7 @@ jobs:
       build: ${{ steps.nightly.outputs.build || 'true' }}
       label: ${{ steps.version.outputs.label }}
       built: ${{ steps.version.outputs.built }}
+      changelog: ${{ steps.release_metadata.outputs.changelog }}
     steps:
       - name: Skip a nightly run for a commit nx2 already built
         id: nightly
@@ -134,6 +135,30 @@ jobs:
         with:
           sparse-checkout: tools/ci
           persist-credentials: false
+
+      - name: Validate version and read changelog section
+        id: release_metadata
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_release && !inputs.nightly && github.ref == 'refs/heads/nx2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(tr -d '[:space:]' < VERSION)
+          version_re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc([1-9][0-9]*))?$'
+          if [[ ! "$version" =~ $version_re ]]; then
+            echo "VERSION must be X.Y.Z or X.Y.Z-rcN (without leading zeroes): $version" >&2
+            exit 1
+          fi
+          core="${version%%-rc*}"
+          section=$(bash tools/ci/changelog-section.sh "$core")
+          if [[ -z "$(tr -d '[:space:]' <<< "$section")" ]]; then
+            echo "CHANGELOG.md has no non-empty [$core] section" >&2
+            exit 1
+          fi
+          {
+            echo 'changelog<<CHANGELOG_SECTION_EOF'
+            printf '%s\n' "$section"
+            echo 'CHANGELOG_SECTION_EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Choose one display label for every package
         id: version
@@ -1338,6 +1363,7 @@ jobs:
     env:
       BUILD_LABEL: ${{ needs.prepare-release.outputs.label }}
       BUILT: ${{ needs.prepare-release.outputs.built }}
+      CHANGELOG_SECTION: ${{ needs.prepare-release.outputs.changelog }}
     steps:
       - name: Check out the nightly publish script
         if: inputs.nightly
@@ -1442,9 +1468,12 @@ jobs:
             pgo_note="The PGO builds are the same programs compiled with profile-guided optimization. Linux uses clang with Eglantine's profile; Windows uses clang-cl and ThinLTO with a profile trained in Cherimoya on Ocarina of Time, so other games gain less. Prefer them when your CPU supports it."
           fi
 
-          cat > notes.md <<EOF
-          ${intro}
-
+          {
+            printf '%s\n\n' "$intro"
+            if [[ -n "${CHANGELOG_SECTION:-}" ]]; then
+              printf '## Changes\n\n%s\n\n' "$CHANGELOG_SECTION"
+            fi
+            cat <<EOF
           ## Linux
 
           Linux packages come as an AppImage and a tar.gz. Both are self-contained and need glibc 2.39 or newer (Ubuntu 24.04, Fedora 40, Debian 13, Arch). The tar.gz holds the same files unpacked, for systems without FUSE: extract it and run \`lichii/lichii\`.
@@ -1470,6 +1499,7 @@ jobs:
 
           ${pgo_note}
           EOF
+          } > notes.md
 
           if [ "$NIGHTLY" = true ]; then
             ci-src/tools/ci/publish-nightly.sh "$GITHUB_SHA" \

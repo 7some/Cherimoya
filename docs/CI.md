@@ -6,11 +6,24 @@ Run `release-binaries` on the desired branch. Set `publish_release`, `include_wh
 
 Linux ARM64 PGO installations with the fallback updater (starting with build 116) select the standard ARM64 package on their next update to a release without PGO: AppImage for AppImage installations, `.tar.gz` for unpacked installations. A writable AppImage can be replaced in place, and so can a writable unpacked tarball (the update is unpacked with the system `tar` and installed over the folder, which keeps the previous version in `.update-backup` for **Help › Restore Previous Version**). Builds 75 and 83 match only PGO assets and can first update through an existing PGO release such as [build 386](https://github.com/7some/Cherimoya/releases/tag/build-386) while the updater still lists it. If no update appears, or if you use build 70, which shipped without an updater, download the standard ARM64 package from [GitHub Releases](https://github.com/7some/Cherimoya/releases).
 
-### Display labels
+### Display labels and release notes
 
-`release-binaries` uses the run's original UTC `created_at` for every platform and every retry. On `nx2`, the first new stable release in a month is `Cherimoya YYYY.MM.1`, the second is `.2`, and so on. Keep that GitHub title when editing the notes or promoting a pre-release. The next build reads those titles across all pages of `build-N` releases, including pre-releases but excluding drafts. Old titles such as `Cherimoya nx2 build 650 (4c0e80c)` don't count. Missing or ambiguous metadata falls back to the original build identity.
+For a published manual run on `nx2`, `release-binaries` reads the version from `VERSION` and uses
+`Cherimoya <VERSION>` as both the display label and the GitHub release title (for example,
+`Cherimoya 1.0.0` or `Cherimoya 1.0.1-rc1`). The release notes prepend the matching
+`## [<X.Y.Z>]` section from `CHANGELOG.md` under **Changes** before the platform download tables;
+release candidates use the section for their base version, matching `tools/ci/bump-version.sh`.
+The release tag remains `build-<run number>` for the updater.
 
-A published nightly shows the run time, for example `Nightly · 15 Dec 2026 · 12:50 UTC`. A manual run with publishing off shows `Test build N`. These labels don't change the updater's `build-N` or `nightly` tag. Use **Help → About** for the tag and commit.
+Before releasing, update `VERSION` and move the `Unreleased` changelog entries under a new
+`## [<X.Y.Z>] - <date>` heading (or use `tools/ci/bump-version.sh`). The prepare job fails early if
+`VERSION` is malformed or the matching changelog section is missing or empty. Then run
+`release-binaries` on `nx2` with **Publish the binaries as a GitHub release** selected. Select
+**Include What's New notes** only when `dist/whats-new/next.json` is staged for that build.
+
+A published nightly shows the run time, for example `Nightly · 15 Dec 2026 · 12:50 UTC`. A manual
+run with publishing off shows `Test build N`. These labels don't change the updater's `build-N` or
+`nightly` tag. Use **Help → About** for the tag and commit.
 
 ### Symbols
 

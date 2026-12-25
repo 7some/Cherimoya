@@ -6,16 +6,6 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 
 ## [Unreleased]
 
-- Added compatibility filtering and sorting to the desktop library header and the Big Picture menu.
-  When **Show Compatibility Badges** is enabled, the library can be filtered by All games,
-  Playable, Ingame, Boots, Nothing or Hide untested, and sorted best-first through Perfect,
-  Playable, Runs, Loads, Unplayable, Untested and unmatched games, with titles as the tie-breaker.
-  Filtering and sorting update as lookup results arrive. Turning badges off disables these
-  controls, clears the filter and resets a compatibility sort.
-- Added **Join The Discord** to the Help menu, opening the Cherimoya community Discord invite in the
-  browser. Help links to the Mods Page, User Handbook and Discord now explain that they open in
-  the browser.
-
 ## [1.0.0] - 2026-12-25
 
 - Rebranded Lichii as Cherimoya with new logo, wordmark and app artwork/icons across desktop,
@@ -33,6 +23,12 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   page** action. Matching uses normalized titles, never Nintendo title IDs; lookups and results
   are session-only, and turning the setting off aborts pending requests, clears cached results and
   removes the badges.
+- Added compatibility filtering and sorting to the desktop library header and the Big Picture menu.
+  When **Show Compatibility Badges** is enabled, the library can be filtered by All games, Playable,
+  Ingame, Boots, Nothing or Hide untested, and sorted best-first through Perfect, Playable, Runs,
+  Loads, Unplayable, Untested and unmatched games, with titles as the tie-breaker. Filtering and
+  sorting update as lookup results arrive. Turning badges off disables these controls, clears the
+  filter and resets a compatibility sort.
 - Added **Launch in safe mode** and **Reset game settings** to game menus and recovery cards. Safe
   mode skips mods, cheats, LayeredFS, per-game overrides, custom shaders and GPU layer settings,
   disables implicit Vulkan layers and prevents configuration changes from being saved for the
@@ -47,4 +43,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   and recovery cards have screen-reader labels and descriptions. These improvements cover the main
   window, library, Big Picture, settings, mod store, NUP dialogs, save management, input and
   per-game settings, profiles, startup prompts, in-game menus and Nextendo Live.
+- Added **Join The Discord** to the Help menu, opening the Cherimoya community Discord invite in the
+  browser. Help links to the Mods Page, User Handbook and Discord now explain that they open in
+  the browser.
 - Refreshed translations for the new and changed strings across all supported languages.
