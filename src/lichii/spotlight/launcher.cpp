@@ -200,6 +200,7 @@ public:
         platform_control = new SegmentedControl(
             {tr("All"), tr("Switch 2"), tr("Switch 1")}, SegmentedControl::Kind::Accent, 36, body);
         platform_control->setObjectName(QStringLiteral("spotlightBigPicturePlatform"));
+        platform_control->setAccessibleName(tr("Console"));
         connect(platform_control, &SegmentedControl::CurrentChanged, this, [this](int idx) {
             if (syncing) {
                 return;
@@ -215,6 +216,7 @@ public:
             {tr("Recent"), tr("Name"), tr("Play Time"), tr("Size")}, SegmentedControl::Kind::Accent,
             36, body);
         sort_control->setObjectName(QStringLiteral("spotlightBigPictureSort"));
+        sort_control->setAccessibleName(tr("Sort By"));
         connect(sort_control, &SegmentedControl::CurrentChanged, this, [this](int idx) {
             if (syncing) {
                 return;
