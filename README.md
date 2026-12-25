@@ -44,7 +44,7 @@ Compatibility and performance vary by game, hardware and driver. Rendering error
 
 Browse [community compatibility reports](https://lichii.zortos.me/reports) for results with each player's build and setup.
 
-Desktop reporting requires a build containing [PR #303](https://github.com/7some/Cherimoya/pull/303) and is not available in build 88. In builds that include it, play and stop a Switch 2 game, then right-click that game and choose **Submit compatibility report**. Only the latest session in the current Cherimoya process is eligible.
+Desktop reporting requires you to play and stop a Switch 2 game, then right-click that game and choose **Submit compatibility report**. Only the latest session in the current Cherimoya process is eligible.
 
 Confirm the matching website catalog entry and review the editable machine, game, setup, and enabled add-on details prefilled where available. Check the public preview and give explicit consent before submitting. Nothing uploads automatically, and the native v1 reporter does not read or upload logs or files.
 
