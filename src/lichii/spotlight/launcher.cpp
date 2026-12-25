@@ -29,6 +29,7 @@
 #include <QtConcurrent/QtConcurrentRun>
 #include <QtMath>
 
+#include "lichii/activation_button.h"
 #include "lichii/game/artwork_image.h"
 #include "lichii/game/game_grid.h"
 #include "lichii/game/game_list.h"
@@ -51,10 +52,10 @@ namespace Spotlight {
 
 namespace {
 
-class OverlayActionRow final : public QAbstractButton {
+class OverlayActionRow final : public ActivationButton {
 public:
     OverlayActionRow(const QString& label, QString icon_name_, bool primary_, QWidget* parent)
-        : QAbstractButton(parent), icon_name(std::move(icon_name_)), primary(primary_) {
+        : ActivationButton(parent), icon_name(std::move(icon_name_)), primary(primary_) {
         setText(label);
         setCursor(Qt::PointingHandCursor);
         setFocusPolicy(Qt::StrongFocus);
