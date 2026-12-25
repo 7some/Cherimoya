@@ -22,7 +22,7 @@ Cherimoya is an experimental open-source Nintendo Switch and Switch 2 emulator w
 
 This is an independent fork, not an official release of those upstream projects. Cherimoya is not affiliated with Nintendo Co., Ltd.
 
-Visit the [Cherimoya game compatibility website](https://placeholder.net) to find games and compare community compatibility reports.
+Browse the [Cherimoya game compatibility website](https://placeholder.net) to find games and compare community compatibility reports.
 
 ## Downloads and setup
 
