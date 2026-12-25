@@ -44,6 +44,7 @@
 #include <QTabWidget>
 #include <QTimer>
 #include <QVBoxLayout>
+#include "lichii/activation_button.h"
 #include "common/settings.h"
 #include "common/settings_enums.h"
 #include "core/core.h"
@@ -92,7 +93,7 @@
 namespace {
 using Spotlight::PresetCard;
 
-class ColourSwatch final : public QAbstractButton {
+class ColourSwatch final : public ActivationButton {
 public:
     ColourSwatch(QPushButton* source_, const QString& name) : source{source_} {
         setFixedSize(28, 28);
@@ -141,7 +142,7 @@ using Spotlight::SettingsPage;
 namespace Color = Spotlight::Color;
 namespace Tints = Spotlight::SettingsColor;
 
-class BindingButton final : public QAbstractButton {
+class BindingButton final : public ActivationButton {
 public:
     BindingButton(QString icon_, int width_) : icon{std::move(icon_)}, base_width{width_} {
         setProperty("bindingButton", true);
