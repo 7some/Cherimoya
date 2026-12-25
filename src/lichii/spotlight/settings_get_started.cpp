@@ -1009,7 +1009,8 @@ void GetStarted::changeEvent(QEvent* event) {
 }
 
 void GetStarted::keyPressEvent(QKeyEvent* event) {
-    if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier) {
         auto* button = qobject_cast<QAbstractButton*>(focusWidget());
         (button != nullptr ? button : continue_button)->click();
         return;
