@@ -537,6 +537,9 @@ void GameCard::paint(QPainter* painter, const QStyleOptionViewItem& option,
         if (icon_size == 0 && !console.isEmpty()) {
             name.setLeft(console.right() + 5);
         }
+        if (icon_size == 0 && !compatibility.isEmpty()) {
+            name.setRight(compatibility.left() - 5);
+        }
         painter->setPen(Color::TextSecondary());
         painter->drawText(name, Qt::AlignCenter,
                           painter->fontMetrics().elidedText(title, Qt::ElideRight, name.width()));
@@ -547,7 +550,9 @@ void GameCard::paint(QPainter* painter, const QStyleOptionViewItem& option,
         const int max_width =
             (online.isEmpty() ? tile.right() - 9 : online.left() - 6) - tile.x() - 30;
         const QString label = painter->fontMetrics().elidedText(title, Qt::ElideRight, max_width);
-        const QRect title_pill(tile.x() + 10, tile.y() + 10,
+        const int title_top =
+            compatibility.isEmpty() ? tile.y() + 10 : compatibility.bottom() + 8;
+        const QRect title_pill(tile.x() + 10, title_top,
                                painter->fontMetrics().horizontalAdvance(label) + 20, 26);
         painter->setPen(Qt::NoPen);
         painter->setBrush(light);
