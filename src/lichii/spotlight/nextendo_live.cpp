@@ -1176,6 +1176,7 @@ void NextendoGameChip::Refresh() {
     }
     text = game->players == 0 ? tr("Nobody else online in this game")
                               : tr("%1 online in this game").arg(Count(game->players));
+    setAccessibleName(text);
     playing = game->players > 0;
     setToolTip(OnlineBadgeToolTip(program_id));
     updateGeometry();
