@@ -12,6 +12,7 @@
 #include <QVBoxLayout>
 #include <QWindow>
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/big_picture.h"
 #include "lichii/spotlight/dialog.h"
 #include "lichii/spotlight/startup_prompt.h"
@@ -34,10 +35,10 @@ QColor CardColor() {
     return Color::DialogSolid();
 }
 
-class Pill final : public QAbstractButton {
+class Pill final : public ActivationButton {
 public:
     Pill(const QString& label, bool accent_, QWidget* parent)
-        : QAbstractButton(parent), accent{accent_} {
+        : ActivationButton(parent), accent{accent_} {
         setText(label);
         setFont(Font(14, 600));
         setCursor(Qt::PointingHandCursor);
@@ -75,9 +76,9 @@ private:
     HoverFade hover{this};
 };
 
-class Check final : public QAbstractButton {
+class Check final : public ActivationButton {
 public:
-    Check(const QString& label, QWidget* parent) : QAbstractButton(parent) {
+    Check(const QString& label, QWidget* parent) : ActivationButton(parent) {
         setText(label);
         setCheckable(true);
         setFont(Font(14, 500));
