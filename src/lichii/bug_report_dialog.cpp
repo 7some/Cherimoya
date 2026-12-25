@@ -87,10 +87,14 @@ class BugReportDialog::Preview final : public QWidget {
 public:
     Preview() {
         setFixedHeight(201);
+        setAccessibleName(BugReportDialog::tr("Screenshot"));
+        setAccessibleDescription(BugReportDialog::tr("Taking a screenshot…"));
     }
 
     void SetImage(const QImage& next) {
         image = next;
+        setAccessibleDescription(image.isNull() ? BugReportDialog::tr("Taking a screenshot…")
+                                                : BugReportDialog::tr("Screenshot of the game"));
         update();
     }
 
