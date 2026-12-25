@@ -5697,8 +5697,7 @@ void MainWindow::OnOpenUserHandbook() {
 }
 
 void MainWindow::OnJoinDiscord() {
-    static const QUrl invite_url(QStringLiteral("https://discord.gg/WFZXSN67cS"));
-    OpenURL(invite_url);
+    OpenURL(QUrl(QStringLiteral("https://discord.gg/WFZXSN67cS")));
 }
 
 void MainWindow::ToggleFullscreen() {
