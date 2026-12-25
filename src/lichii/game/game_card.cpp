@@ -496,6 +496,14 @@ void GameCard::paint(QPainter* painter, const QStyleOptionViewItem& option,
     ConsoleBadge::Paint(*painter, console, Cherimoya::PlatformOf(index));
     FolderBadge::Paint(*painter, FolderBadgeRect(option.rect, index, hover),
                        FolderBadge::Name(index));
+    const QRect compatibility = CompatibilityBadgeRect(option.rect, index);
+    if (!compatibility.isEmpty()) {
+        CompatibilityBadge::Paint(
+            *painter, compatibility,
+            index.data(GameListItemPath::CompatibilityRole)
+                .value<CompatibilityCatalog::Game>()
+                .status);
+    }
     painter->setFont(Font(12));
     if (show_caption && grid && icon_size > 0) {
         const bool tv = form_factor == BigPictureFormFactor::TV;
