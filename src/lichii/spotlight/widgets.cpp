@@ -211,6 +211,18 @@ void CircleButton::paintEvent(QPaintEvent*) {
     painter.drawPixmap((width() - icon) / 2, (height() - icon) / 2, pixmap);
 }
 
+void CircleButton::keyPressEvent(QKeyEvent* event) {
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) &&
+        (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier) {
+        if (!event->isAutoRepeat() && isEnabled()) {
+            click();
+        }
+        event->accept();
+        return;
+    }
+    QAbstractButton::keyPressEvent(event);
+}
+
 void CircleButton::enterEvent(QEnterEvent*) {
     hover.SetHovered(true);
 }
