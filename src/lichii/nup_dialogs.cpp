@@ -1292,6 +1292,7 @@ NupConvertDialog::NupConvertDialog(NupConvertSummary summary_, QWidget* parent)
     connect(icon_preview, &IconDropZone::FileDropped, this, &NupConvertDialog::SetIconFromFile);
     recrop = new Spotlight::CircleButton(QStringLiteral("crop"), 34, icon_preview);
     recrop->setToolTip(tr("Crop again"));
+    recrop->setAccessibleName(tr("Crop again"));
     recrop->move(edge - 42, edge - 42);
     connect(recrop, &QAbstractButton::clicked, this, &NupConvertDialog::Recrop);
     icon_caption = Caption(card);
@@ -1514,6 +1515,7 @@ ArchiveEditDialog::ArchiveEditDialog(Format format_, const std::filesystem::path
     connect(icon_preview, &IconDropZone::FileDropped, this, &ArchiveEditDialog::SetIconFromFile);
     recrop = new Spotlight::CircleButton(QStringLiteral("crop"), 34, icon_preview);
     recrop->setToolTip(tr("Crop again"));
+    recrop->setAccessibleName(tr("Crop again"));
     recrop->move(edge - 42, edge - 42);
     connect(recrop, &QAbstractButton::clicked, this, &ArchiveEditDialog::Recrop);
     icon_hint = Caption(card);
