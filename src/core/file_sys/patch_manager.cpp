@@ -1091,6 +1091,9 @@ static_assert([] {
 }());
 
 bool IsBuiltinEnabled(const BuiltinPatch& patch, std::span<const std::string> disabled) {
+    if (Settings::IsSafeMode()) {
+        return false;
+    }
     if (patch.off_by_default) {
         return std::ranges::find(disabled, EnabledAddonKey(patch.name)) != disabled.end();
     }
@@ -1312,6 +1315,9 @@ VirtualDir PatchManager::GetModificationLoadRoot(bool sdmc) const {
 }
 
 std::vector<std::string> PatchManager::GetDisabledAddons() const {
+    if (Settings::IsSafeMode()) {
+        return {};
+    }
     auto disabled = Settings::values.disabled_addons[title_id];
     if (parent_title_id) {
         const auto& shared = Settings::values.disabled_addons[*parent_title_id];
@@ -1425,40 +1431,43 @@ VirtualDir PatchManager::PatchExeFS(VirtualDir exefs, bool apply_update) const {
         }
     }
 
-    // LayeredExeFS
-    const auto load_dir = GetModificationLoadRoot();
-    const auto sdmc_load_dir = GetModificationLoadRoot(true);
+    if (!Settings::IsSafeMode()) {
+        // LayeredExeFS
+        const auto load_dir = GetModificationLoadRoot();
+        const auto sdmc_load_dir = GetModificationLoadRoot(true);
 
-    std::vector<VirtualDir> patch_dirs;
-    if (sdmc_load_dir != nullptr) {
-        patch_dirs.push_back(sdmc_load_dir);
-    }
-    if (load_dir != nullptr) {
-        const auto load_patch_dirs = load_dir->GetSubdirectories();
-        patch_dirs.insert(patch_dirs.end(), load_patch_dirs.begin(), load_patch_dirs.end());
-    }
-
-    std::sort(patch_dirs.begin(), patch_dirs.end(),
-              [](const VirtualDir& l, const VirtualDir& r) { return l->GetName() < r->GetName(); });
-
-    std::vector<VirtualDir> layers;
-    layers.reserve(patch_dirs.size() + 1);
-    for (const auto& subdir : patch_dirs) {
-        if (std::find(disabled.begin(), disabled.end(), subdir->GetName()) != disabled.end())
-            continue;
-
-        auto exefs_dir = FindSubdirectoryCaseless(subdir, "exefs");
-        if (exefs_dir != nullptr) {
-            LOG_INFO(Loader, "    ExeFS: LayeredExeFS mod {} (exefs)", subdir->GetName());
-            layers.push_back(std::move(exefs_dir));
+        std::vector<VirtualDir> patch_dirs;
+        if (sdmc_load_dir != nullptr) {
+            patch_dirs.push_back(sdmc_load_dir);
         }
-    }
-    layers.push_back(exefs);
+        if (load_dir != nullptr) {
+            const auto load_patch_dirs = load_dir->GetSubdirectories();
+            patch_dirs.insert(patch_dirs.end(), load_patch_dirs.begin(), load_patch_dirs.end());
+        }
 
-    auto layered = LayeredVfsDirectory::MakeLayeredDirectory(std::move(layers));
-    if (layered != nullptr) {
-        LOG_INFO(Loader, "    ExeFS: LayeredExeFS patches applied successfully");
-        exefs = std::move(layered);
+        std::sort(patch_dirs.begin(), patch_dirs.end(), [](const VirtualDir& l, const VirtualDir& r) {
+            return l->GetName() < r->GetName();
+        });
+
+        std::vector<VirtualDir> layers;
+        layers.reserve(patch_dirs.size() + 1);
+        for (const auto& subdir : patch_dirs) {
+            if (std::find(disabled.begin(), disabled.end(), subdir->GetName()) != disabled.end())
+                continue;
+
+            auto exefs_dir = FindSubdirectoryCaseless(subdir, "exefs");
+            if (exefs_dir != nullptr) {
+                LOG_INFO(Loader, "    ExeFS: LayeredExeFS mod {} (exefs)", subdir->GetName());
+                layers.push_back(std::move(exefs_dir));
+            }
+        }
+        layers.push_back(exefs);
+
+        auto layered = LayeredVfsDirectory::MakeLayeredDirectory(std::move(layers));
+        if (layered != nullptr) {
+            LOG_INFO(Loader, "    ExeFS: LayeredExeFS patches applied successfully");
+            exefs = std::move(layered);
+        }
     }
 
     if (Settings::values.dump_exefs) {
@@ -1474,6 +1483,9 @@ VirtualDir PatchManager::PatchExeFS(VirtualDir exefs, bool apply_update) const {
 }
 
 std::vector<VirtualFile> PatchManager::CollectPatches(const std::vector<VirtualDir>& patch_dirs, const std::string& build_id) const {
+    if (Settings::IsSafeMode()) {
+        return {};
+    }
     const auto disabled = GetDisabledAddons();
     const auto nso_build_id = fmt::format("{:0<64}", build_id);
 
@@ -1513,6 +1525,9 @@ std::vector<u8> PatchManager::PatchNSO(const std::vector<u8>& nso, const std::st
                                        bool* frame_rate_unlocked) const {
     if (name == "main") {
         Settings::SetAppliedOcarinaRenderScale(std::nullopt);
+    }
+    if (Settings::IsSafeMode()) {
+        return nso;
     }
     if (nso.size() < sizeof(Loader::NSOHeader)) {
         return nso;
@@ -1820,6 +1835,9 @@ std::vector<u8> PatchManager::PatchNSO(const std::vector<u8>& nso, const std::st
 }
 
 bool PatchManager::HasNSOPatch(const BuildID& build_id_, std::string_view name) const {
+    if (Settings::IsSafeMode()) {
+        return false;
+    }
     const auto build_id_raw = Common::HexToString(build_id_);
     const auto build_id = build_id_raw.substr(0, build_id_raw.find_last_not_of('0') + 1);
 
@@ -1848,6 +1866,9 @@ bool PatchManager::HasNSOPatch(const BuildID& build_id_, std::string_view name) 
 }
 
 std::vector<Core::Memory::CheatEntry> PatchManager::CreateCheatList(const BuildID& build_id_) const {
+    if (Settings::IsSafeMode()) {
+        return {};
+    }
     const auto load_dir = GetModificationLoadRoot();
     if (load_dir == nullptr) {
         LOG_ERROR(Loader, "Cannot load mods for invalid title_id={:016X}", title_id);
@@ -1889,6 +1910,9 @@ std::vector<Core::Memory::CheatEntry> PatchManager::CreateCheatList(const BuildI
 }
 
 void PatchManager::ApplyLayeredFS(VirtualFile& romfs, ContentRecordType type) const {
+    if (Settings::IsSafeMode()) {
+        return;
+    }
     const auto load_dir = GetModificationLoadRoot();
     const auto sdmc_load_dir = GetModificationLoadRoot(true);
     if ((type != ContentRecordType::Program && type != ContentRecordType::Data &&
@@ -2011,7 +2035,9 @@ std::vector<Patch> PatchManager::GetPatches(VirtualFile update_raw) const {
     }
 
     std::vector<Patch> out;
-    const auto& disabled = Settings::values.disabled_addons[title_id];
+    const std::vector<std::string> safe_disabled;
+    const auto& disabled = Settings::IsSafeMode() ? safe_disabled
+                                                  : Settings::values.disabled_addons[title_id];
 
     // Game Updates
     const auto update_tid = GetUpdateTitleID(title_id);
@@ -2399,6 +2425,14 @@ std::vector<Patch> PatchManager::GetPatches(VirtualFile update_raw) const {
                        .program_id = title_id,
                        .title_id = dlc_match.back().title_id,
                        .source = dlc_source});
+    }
+
+    if (Settings::IsSafeMode()) {
+        for (auto& patch : out) {
+            if (patch.type == PatchType::Mod) {
+                patch.enabled = false;
+            }
+        }
     }
 
     return out;
