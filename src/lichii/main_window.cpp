@@ -5698,7 +5698,6 @@ void MainWindow::OnOpenUserHandbook() {
     OpenURL(QUrl(QStringLiteral("https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/README.md")));
 }
 
-// Opens the community Discord invite in the default browser.
 void MainWindow::OnJoinDiscord() {
     OpenURL(QUrl(QStringLiteral("https://discord.gg/WFZXSN67cS")));
 }
