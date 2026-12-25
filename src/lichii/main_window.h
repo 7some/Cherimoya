@@ -38,6 +38,7 @@
 #include "lichii/close_confirmation.h"
 #include "lichii/compatibility_report.h"
 #include "lichii/game/common.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/hotkeys.h"
 #include "lichii/user_data_migration.h"
 
@@ -673,6 +674,8 @@ private:
         bool maximized = false;
         bool fullscreen = false;
         Cherimoya::LibraryPlatform platform = Cherimoya::LibraryPlatform::All;
+        CompatibilityBadge::Filter compatibility_filter = CompatibilityBadge::Filter::All;
+        Cherimoya::LibrarySort sort = Cherimoya::LibrarySort::Recent;
         QString search_text;
         bool valid = false;
     } desktop_before_big_picture;

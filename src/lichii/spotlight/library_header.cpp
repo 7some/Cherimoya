@@ -177,8 +177,10 @@ protected:
 LibraryHeader::LibraryHeader(QAction* grid, QAction* list, QMenu* artwork_size, QWidget* parent)
     : QWidget(parent), heading(new QLabel(tr("Library"), this)), count(new QLabel(this)),
       sort(new LibraryMenuButton(u"sort-ascending", this)),
+      compatibility_filter(new LibraryMenuButton(u"funnel-simple", this)),
       size_button(new LibraryMenuButton(u"image", this)),
-      view_buttons(new ViewButtons(grid, list, this)), sort_choices(new QActionGroup(this)) {
+      view_buttons(new ViewButtons(grid, list, this)), sort_choices(new QActionGroup(this)),
+      filter_choices(new QActionGroup(this)) {
     setObjectName(QStringLiteral("spotlightLibraryHeader"));
     auto* row = new QHBoxLayout(this);
     setFixedHeight(48);
@@ -192,6 +194,7 @@ LibraryHeader::LibraryHeader(QAction* grid, QAction* list, QMenu* artwork_size, 
     row->addStretch();
     SetCount(0);
 
+    sort->setObjectName(QStringLiteral("spotlightLibrarySort"));
     sort->setToolTip(tr("Sort library"));
     sort->setText(tr("Recently played"));
     row->addWidget(sort);
@@ -208,16 +211,49 @@ LibraryHeader::LibraryHeader(QAction* grid, QAction* list, QMenu* artwork_size, 
         std::tuple{Name, tr("Name"), tr("Name (A–Z)")},
         std::tuple{PlayTime, tr("Play time"), tr("Play time (most first)")},
         std::tuple{Size, tr("Size"), tr("Size (largest first)")},
+        std::tuple{Compatibility, Cherimoya::CompatibilitySortName(),
+                   tr("Compatibility (best first)")},
     };
     for (const auto& [key, sort_label, text] : options) {
         auto* choice = menu->addAction(text);
-        choice->setData(sort_label);
+        choice->setData(static_cast<int>(key));
         choice->setCheckable(true);
         choice->setChecked(key == Recent);
         sort_choices->addAction(choice);
+        if (key == Compatibility) {
+            compatibility_sort_action = choice;
+            compatibility_sort_action->setEnabled(compatibility_available);
+        }
         connect(choice, &QAction::triggered, this, [this, key] { emit SortChanged(key); });
     }
     AttachMenu(static_cast<LibraryMenuButton*>(sort), menu);
+
+    compatibility_filter->setObjectName(QStringLiteral("spotlightLibraryCompatibilityFilter"));
+    compatibility_filter->setToolTip(tr("Filter by compatibility"));
+    auto* filter_menu = new Menu(this);
+    filter_menu->setTitle(compatibility_filter->toolTip());
+    connect(filter_menu, &QMenu::aboutToShow, this, [this, filter_menu] {
+        filter_menu->setProperty("spotlightSubtitle", compatibility_filter->text());
+    });
+    filter_menu->setMinimumWidth(240);
+    filter_menu->AddHeading(tr("Compatibility"), Menu::Heading::Label);
+    using enum CompatibilityBadge::Filter;
+    for (const auto filter : {All, Playable, Ingame, Boots, Nothing, HideUntested}) {
+        auto* choice = filter_menu->addAction(CompatibilityBadge::FilterLabel(filter));
+        choice->setData(static_cast<int>(filter));
+        choice->setCheckable(true);
+        choice->setChecked(filter == All);
+        filter_choices->addAction(choice);
+        connect(choice, &QAction::triggered, this,
+                [this, filter] { emit CompatibilityFilterChanged(filter); });
+    }
+    AttachMenu(static_cast<LibraryMenuButton*>(compatibility_filter), filter_menu);
+    compatibility_filter->setText(CompatibilityBadge::FilterLabel(All));
+    compatibility_filter->setAccessibleName(
+        tr("Compatibility filter: %1").arg(compatibility_filter->text()));
+    compatibility_filter->setVisible(false);
+    row->addWidget(compatibility_filter);
+
     size_button->setObjectName(QStringLiteral("spotlightArtworkSize"));
     size_button->setText(tr("Artwork size"));
     size_button->setAccessibleName(tr("Artwork size"));
@@ -248,6 +284,7 @@ void LibraryHeader::SetFormFactor(BigPictureFormFactor factor, qreal next_scale)
     count->setFont(Font(tv ? qRound(20.0 * tv_scale) : 13, tv ? 500 : 400));
 
     auto* sort_btn = static_cast<LibraryMenuButton*>(sort);
+    auto* filter_btn = static_cast<LibraryMenuButton*>(compatibility_filter);
     auto* size_btn = static_cast<LibraryMenuButton*>(size_button);
     auto* views = static_cast<ViewButtons*>(view_buttons);
     if (tv) {
@@ -256,22 +293,27 @@ void LibraryHeader::SetFormFactor(BigPictureFormFactor factor, qreal next_scale)
         const int ip = qRound(20.0 * tv_scale);
         const int cp = qRound(16.0 * tv_scale);
         sort_btn->SetMetrics(bh, fp, ip, cp);
+        filter_btn->SetMetrics(bh, fp, ip, cp);
         size_btn->SetMetrics(bh, fp, ip, cp);
         views->SetMetrics(qRound(50.0 * tv_scale), qRound(48.0 * tv_scale),
                           qRound(42.0 * tv_scale), ip);
     } else if (bp) {
         sort_btn->SetMetrics(32, 13, 13, 11);
+        filter_btn->SetMetrics(32, 13, 13, 11);
         size_btn->SetMetrics(32, 13, 13, 11);
         views->SetMetrics(36, 32, 28, 15);
     } else {
         sort_btn->SetMetrics(34, 13, 15, 14);
+        filter_btn->SetMetrics(34, 13, 15, 14);
         size_btn->SetMetrics(34, 13, 15, 14);
         views->SetMetrics(34, 32, 28, 15);
     }
 
     sort->setVisible(true);
+    compatibility_filter->setVisible(compatibility_available);
     size_button->setVisible(true);
     size_button->setMaximumWidth(phone ? 58 : QWIDGETSIZE_MAX);
+    compatibility_filter->setMaximumWidth(phone ? 58 : QWIDGETSIZE_MAX);
     if (!phone && view_buttons->parentWidget() != this) {
         row->addWidget(view_buttons);
     }
@@ -282,11 +324,48 @@ void LibraryHeader::SetCount(int games) {
     count->setText(games == 1 ? tr("1 game") : tr("%1 games").arg(games));
 }
 
-void LibraryHeader::SetSortLabel(const QString& column_name) {
-    const auto label = column_name.isEmpty() ? tr("Recently played") : column_name;
+void LibraryHeader::SetSort(Cherimoya::LibrarySort mode) {
+    QString label;
+    switch (mode) {
+    case Cherimoya::LibrarySort::Recent:
+        label = tr("Recently played");
+        break;
+    case Cherimoya::LibrarySort::Name:
+        label = tr("Name");
+        break;
+    case Cherimoya::LibrarySort::PlayTime:
+        label = tr("Play time");
+        break;
+    case Cherimoya::LibrarySort::Size:
+        label = tr("Size");
+        break;
+    case Cherimoya::LibrarySort::Compatibility:
+        label = Cherimoya::CompatibilitySortName();
+        break;
+    }
     sort->setText(label);
     for (auto* choice : sort_choices->actions()) {
-        choice->setChecked(choice->data().toString() == label);
+        choice->setChecked(choice->data().toInt() == static_cast<int>(mode));
+    }
+}
+
+void LibraryHeader::SetCompatibilityFilter(CompatibilityBadge::Filter filter) {
+    const QString label = CompatibilityBadge::FilterLabel(filter);
+    compatibility_filter->setText(label);
+    compatibility_filter->setAccessibleName(tr("Compatibility filter: %1").arg(label));
+    for (auto* choice : filter_choices->actions()) {
+        choice->setChecked(choice->data().toInt() == static_cast<int>(filter));
+    }
+}
+
+void LibraryHeader::SetCompatibilityAvailable(bool available) {
+    compatibility_available = available;
+    compatibility_filter->setVisible(available);
+    if (compatibility_sort_action != nullptr) {
+        compatibility_sort_action->setEnabled(available);
+    }
+    if (!available) {
+        SetCompatibilityFilter(CompatibilityBadge::Filter::All);
     }
 }
 

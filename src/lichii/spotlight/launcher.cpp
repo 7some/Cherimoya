@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <array>
+#include <utility>
 
-#include <QApplication>
-#include <QFileInfo>
 #include <QAbstractButton>
+#include <QApplication>
+#include <QComboBox>
+#include <QFileInfo>
 #include <QFrame>
 #include <QFutureWatcher>
 #include <QGridLayout>
@@ -23,6 +26,7 @@
 #include <QResizeEvent>
 #include <QScrollArea>
 #include <QStackedLayout>
+#include <QStandardItemModel>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QWindow>
@@ -31,6 +35,7 @@
 
 #include "lichii/activation_button.h"
 #include "lichii/game/artwork_image.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/game/game_grid.h"
 #include "lichii/game/game_list.h"
 #include "lichii/game/search_field.h"
@@ -132,6 +137,63 @@ protected:
     }
 };
 
+class OverlayCombo final : public QComboBox {
+public:
+    explicit OverlayCombo(QWidget* parent = nullptr) : QComboBox(parent) {
+        setCursor(Qt::PointingHandCursor);
+        setFocusPolicy(Qt::StrongFocus);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        SetControlHeight(36);
+    }
+
+    void SetControlHeight(int next_height) {
+        if (control_height == next_height) {
+            return;
+        }
+        control_height = next_height;
+        setFixedHeight(control_height);
+        setFont(Font(control_height >= 54 ? qRound(control_height * 0.33) : 13, 600));
+        updateGeometry();
+        update();
+    }
+
+    QSize sizeHint() const override {
+        return {fontMetrics().horizontalAdvance(currentText()) + 56, control_height};
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        const QColor ink = isEnabled() ? Color::Text() : Color::TextFaint();
+        painter.setPen(hasFocus() ? QPen(Color::Accent(), 2) : QPen(Color::Stroke(), 1));
+        painter.setBrush(underMouse() && isEnabled() ? Color::ControlHover() : Color::Control());
+        painter.drawRoundedRect(QRectF(rect()).adjusted(1, 1, -1, -1), control_height / 2.0,
+                                control_height / 2.0);
+        const int pad = qRound(control_height * 0.38);
+        const int arrow = qRound(control_height * 0.26);
+        const QRect text_rect = rect().adjusted(pad, 0, -pad - arrow - 6, 0);
+        painter.setFont(font());
+        painter.setPen(ink);
+        painter.drawText(
+            text_rect, Qt::AlignVCenter | Qt::AlignLeft,
+            fontMetrics().elidedText(currentText(), Qt::ElideRight, text_rect.width()));
+        painter.drawPixmap(QRect(width() - pad - arrow, (control_height - arrow) / 2, arrow, arrow),
+                           IconPixmap(u"caret-down", arrow, ink, devicePixelRatioF()));
+    }
+
+    void enterEvent(QEnterEvent*) override {
+        update();
+    }
+
+    void leaveEvent(QEvent*) override {
+        update();
+    }
+
+private:
+    int control_height = 0;
+};
+
 } // namespace
 
 class BigPictureMenuOverlay final : public QWidget {
@@ -139,6 +201,7 @@ public:
     struct Callbacks {
         std::function<void(Cherimoya::LibraryPlatform)> set_platform;
         std::function<void(Cherimoya::LibrarySort)> set_sort;
+        std::function<void(CompatibilityBadge::Filter)> set_compatibility_filter;
         std::function<void()> open_search;
         std::function<void()> add_folder;
         std::function<void()> rescan;
@@ -194,6 +257,7 @@ public:
             SetTextColor(label, Color::TextMuted());
             body_layout->addWidget(label);
             section_labels.append(label);
+            return label;
         };
 
         add_section_label(tr("Console"));
@@ -212,24 +276,49 @@ public:
         body_layout->addWidget(platform_control);
 
         add_section_label(tr("Sort By"));
-        sort_control = new SegmentedControl(
-            {tr("Recent"), tr("Name"), tr("Play Time"), tr("Size")}, SegmentedControl::Kind::Accent,
-            36, body);
+        sort_control = new OverlayCombo(body);
         sort_control->setObjectName(QStringLiteral("spotlightBigPictureSort"));
         sort_control->setAccessibleName(tr("Sort By"));
-        connect(sort_control, &SegmentedControl::CurrentChanged, this, [this](int idx) {
-            if (syncing) {
+        using enum Cherimoya::LibrarySort;
+        const std::array sort_options{
+            std::pair{Recent, tr("Recent")},
+            std::pair{Name, tr("Name")},
+            std::pair{PlayTime, tr("Play Time")},
+            std::pair{Size, tr("Size")},
+            std::pair{Compatibility, Cherimoya::CompatibilitySortName()},
+        };
+        for (const auto& [sort, label] : sort_options) {
+            sort_control->addItem(label, static_cast<int>(sort));
+        }
+        connect(sort_control, &QComboBox::currentIndexChanged, this, [this] {
+            if (syncing || !callbacks.set_sort) {
                 return;
             }
-            if (callbacks.set_sort) {
-                const auto sort = idx == 0   ? Cherimoya::LibrarySort::Recent
-                                  : idx == 1 ? Cherimoya::LibrarySort::Name
-                                  : idx == 2 ? Cherimoya::LibrarySort::PlayTime
-                                             : Cherimoya::LibrarySort::Size;
-                callbacks.set_sort(sort);
-            }
+            callbacks.set_sort(
+                static_cast<Cherimoya::LibrarySort>(sort_control->currentData().toInt()));
         });
         body_layout->addWidget(sort_control);
+
+        compatibility_section = add_section_label(tr("Compatibility"));
+        compatibility_filter_control = new OverlayCombo(body);
+        compatibility_filter_control->setObjectName(
+            QStringLiteral("spotlightBigPictureCompatibilityFilter"));
+        compatibility_filter_control->setAccessibleName(tr("Compatibility filter"));
+        using enum CompatibilityBadge::Filter;
+        for (const auto filter : {All, Playable, Ingame, Boots, Nothing, HideUntested}) {
+            compatibility_filter_control->addItem(CompatibilityBadge::FilterLabel(filter),
+                                                  static_cast<int>(filter));
+        }
+        connect(compatibility_filter_control, &QComboBox::currentIndexChanged, this, [this] {
+            if (syncing || !callbacks.set_compatibility_filter) {
+                return;
+            }
+            callbacks.set_compatibility_filter(static_cast<CompatibilityBadge::Filter>(
+                compatibility_filter_control->currentData().toInt()));
+        });
+        body_layout->addWidget(compatibility_filter_control);
+        compatibility_section->setVisible(false);
+        compatibility_filter_control->setVisible(false);
 
         add_section_label(tr("Library"));
         const auto add_row = [body, this](const QString& label, const QString& icon,
@@ -355,17 +444,36 @@ public:
     }
 
     void Open(Cherimoya::LibraryPlatform current_platform, Cherimoya::LibrarySort current_sort,
+              CompatibilityBadge::Filter current_filter, bool compatibility_available,
               BigPictureFormFactor factor) {
         syncing = true;
         if (platform_control != nullptr) {
             platform_control->SetCurrentIndex(static_cast<int>(current_platform));
         }
         if (sort_control != nullptr) {
-            const int sort_idx = current_sort == Cherimoya::LibrarySort::Recent     ? 0
-                                 : current_sort == Cherimoya::LibrarySort::Name     ? 1
-                                 : current_sort == Cherimoya::LibrarySort::PlayTime ? 2
-                                                                                 : 3;
-            sort_control->SetCurrentIndex(sort_idx);
+            if (auto* model = qobject_cast<QStandardItemModel*>(sort_control->model())) {
+                const int compat_idx =
+                    sort_control->findData(static_cast<int>(Cherimoya::LibrarySort::Compatibility));
+                if (auto* item = model->item(compat_idx)) {
+                    item->setEnabled(compatibility_available);
+                }
+            }
+            if (!compatibility_available && current_sort == Cherimoya::LibrarySort::Compatibility) {
+                current_sort = Cherimoya::LibrarySort::Recent;
+            }
+            const int sort_idx = sort_control->findData(static_cast<int>(current_sort));
+            sort_control->setCurrentIndex(sort_idx >= 0 ? sort_idx : 0);
+        }
+        if (compatibility_section != nullptr) {
+            compatibility_section->setVisible(compatibility_available);
+        }
+        if (compatibility_filter_control != nullptr) {
+            compatibility_filter_control->setVisible(compatibility_available);
+            if (compatibility_available) {
+                const int filter_idx =
+                    compatibility_filter_control->findData(static_cast<int>(current_filter));
+                compatibility_filter_control->setCurrentIndex(filter_idx >= 0 ? filter_idx : 0);
+            }
         }
         syncing = false;
         if (cue_bar != nullptr) {
@@ -474,8 +582,11 @@ private:
         for (auto* label : section_labels) {
             label->setFont(Font(Px(11), 600));
         }
-        for (auto* control : {platform_control, sort_control}) {
+        for (auto* control : {platform_control}) {
             control->SetControlHeight(Px(36));
+        }
+        for (auto* combo : {sort_control, compatibility_filter_control}) {
+            combo->SetControlHeight(Px(36));
         }
         for (auto* row : rows) {
             row->SetScale(scale);
@@ -498,7 +609,9 @@ private:
     QList<OverlayActionRow*> rows;
     QScrollArea* scroll = nullptr;
     SegmentedControl* platform_control = nullptr;
-    SegmentedControl* sort_control = nullptr;
+    OverlayCombo* sort_control = nullptr;
+    QLabel* compatibility_section = nullptr;
+    OverlayCombo* compatibility_filter_control = nullptr;
     QWidget* first_focus_widget = nullptr;
     BigPictureCueBar* cue_bar = nullptr;
     bool syncing = false;
@@ -672,14 +785,10 @@ Launcher::Launcher(QMainWindow* window, GameList* games_, GameListPlaceholder* p
 
     bp_menu = new BigPictureMenuOverlay(
         actions,
-        {.set_platform =
-             [this](Cherimoya::LibraryPlatform platform) {
-                 SetPlatform(platform);
-             },
-         .set_sort =
-             [this](Cherimoya::LibrarySort sort) {
-                 games->SetLibrarySort(sort);
-             },
+        {.set_platform = [this](Cherimoya::LibraryPlatform platform) { SetPlatform(platform); },
+         .set_sort = [this](Cherimoya::LibrarySort sort) { games->SetLibrarySort(sort); },
+         .set_compatibility_filter =
+             [this](CompatibilityBadge::Filter filter) { games->SetCompatibilityFilter(filter); },
          .open_search = [this] { OpenBigPictureSearch(); },
          .add_folder = [this] { games->AddDirectory(); },
          .rescan = [this] { emit RescanRequested(); },
@@ -694,8 +803,17 @@ Launcher::Launcher(QMainWindow* window, GameList* games_, GameListPlaceholder* p
     connect(hero, &Hero::HeightDragged, this, &Launcher::SetBannerHeight);
     connect(hero, &Hero::HeightReset, this, [this] { SetBannerHeight(0); });
     connect(library, &LibraryHeader::SortChanged, games, &GameList::SetLibrarySort);
+    connect(library, &LibraryHeader::CompatibilityFilterChanged, games,
+            &GameList::SetCompatibilityFilter);
     connect(games, &GameList::LibraryChanged, this, &Launcher::UpdateSelection);
-    connect(games, &GameList::LibrarySortChanged, library, &LibraryHeader::SetSortLabel);
+    connect(games, &GameList::LibrarySortChanged, library, &LibraryHeader::SetSort);
+    connect(games, &GameList::CompatibilityFilterChanged, library,
+            &LibraryHeader::SetCompatibilityFilter);
+    connect(games, &GameList::CompatibilityAvailableChanged, library,
+            &LibraryHeader::SetCompatibilityAvailable);
+    library->SetCompatibilityAvailable(games->IsCompatibilityAvailable());
+    library->SetCompatibilityFilter(games->CurrentCompatibilityFilter());
+    library->SetSort(games->CurrentSort());
     connect(games, &GameList::LibraryEnabledChanged, hero, &QWidget::setEnabled);
     connect(games, &GameList::LibraryEnabledChanged, library, &QWidget::setEnabled);
     connect(games, &GameList::LibraryEnabledChanged, search, &QWidget::setEnabled);
@@ -995,7 +1113,9 @@ void Launcher::ShowBigPictureMenu(bool show) {
     }
     if (show) {
         CloseBigPictureSearch(false);
-        bp_menu->Open(games->CurrentPlatform(), games->CurrentSort(), form_factor);
+        bp_menu->Open(games->CurrentPlatform(), games->CurrentSort(),
+                      games->CurrentCompatibilityFilter(), games->IsCompatibilityAvailable(),
+                      form_factor);
     } else {
         bp_menu->Close();
     }

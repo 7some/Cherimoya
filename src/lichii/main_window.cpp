@@ -5856,6 +5856,8 @@ void MainWindow::RestoreDesktopFromBigPicture() {
             search->setText(saved.search_text);
         }
         game_list->SetFilterText(saved.search_text);
+        game_list->SetCompatibilityFilter(saved.compatibility_filter);
+        game_list->SetLibrarySort(saved.sort);
     }
 }
 
@@ -5913,8 +5915,10 @@ void MainWindow::SetBigPictureMode(bool enabled, bool play_boot) {
                 .maximized = !in_game_fullscreen && isMaximized(),
                 .fullscreen = !in_game_fullscreen && isFullScreen(),
                 .platform = game_list->CurrentPlatform(),
-                .search_text = game_list->SearchField() ? game_list->SearchField()->text()
-                                                        : QString{},
+                .compatibility_filter = game_list->CurrentCompatibilityFilter(),
+                .sort = game_list->CurrentSort(),
+                .search_text =
+                    game_list->SearchField() ? game_list->SearchField()->text() : QString{},
                 .valid = true,
             };
         }
@@ -5999,6 +6003,8 @@ void MainWindow::SetBigPictureMode(bool enabled, bool play_boot) {
                     search->setText(desktop_before_big_picture.search_text);
                 }
                 game_list->SetFilterText(desktop_before_big_picture.search_text);
+                game_list->SetCompatibilityFilter(desktop_before_big_picture.compatibility_filter);
+                game_list->SetLibrarySort(desktop_before_big_picture.sort);
             }
             OnToggleStatusBar();
         }

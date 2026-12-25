@@ -118,6 +118,7 @@ private slots:
     void disableClearsCacheAndAborts();
     void oversizedResponseAbortsAndCachesUnmatched();
     void badgePaletteGeometryAndToolTip();
+    void compatibilityFilterAndSortHelpers();
 
 private:
     static QJsonObject Entry(const QString& title = QStringLiteral("Synthetic Game"),
@@ -704,6 +705,60 @@ void ClientTest::badgePaletteGeometryAndToolTip() {
     QVERIFY(image.pixelColor(5, 12).alpha() > 0);
     QCOMPARE(image.pixelColor(5, 12).rgb(),
              CompatibilityBadge::Color(QStringLiteral("Perfect")).rgb());
+}
+
+void ClientTest::compatibilityFilterAndSortHelpers() {
+    using CompatibilityBadge::Filter;
+    const QStringList statuses{QStringLiteral("Perfect"),
+                               QStringLiteral("Playable"),
+                               QStringLiteral("Runs"),
+                               QStringLiteral("Loads"),
+                               QStringLiteral("Unplayable"),
+                               QStringLiteral("Untested"),
+                               QString{},
+                               QStringLiteral("Unknown")};
+
+    for (const auto filter : {Filter::All, Filter::Playable, Filter::Ingame, Filter::Boots,
+                              Filter::Nothing, Filter::HideUntested}) {
+        QVERIFY(!CompatibilityBadge::FilterLabel(filter).isEmpty());
+    }
+    QCOMPARE(CompatibilityBadge::FilterLabel(Filter::All), QStringLiteral("All games"));
+    QCOMPARE(CompatibilityBadge::FilterLabel(Filter::HideUntested),
+             QStringLiteral("Hide untested"));
+
+    for (const auto& status : statuses) {
+        QVERIFY(CompatibilityBadge::MatchesFilter(status, Filter::All));
+    }
+    const auto accepts = [](Filter filter, const QString& status) {
+        return CompatibilityBadge::MatchesFilter(status, filter);
+    };
+    QVERIFY(accepts(Filter::Playable, QStringLiteral("Perfect")));
+    QVERIFY(accepts(Filter::Playable, QStringLiteral("Playable")));
+    for (const auto& status : statuses) {
+        if (status != QStringLiteral("Perfect") && status != QStringLiteral("Playable")) {
+            QVERIFY(!accepts(Filter::Playable, status));
+        }
+    }
+    QVERIFY(accepts(Filter::Ingame, QStringLiteral("Runs")));
+    QVERIFY(!accepts(Filter::Ingame, QStringLiteral("Playable")));
+    QVERIFY(!accepts(Filter::Ingame, QStringLiteral("Loads")));
+    QVERIFY(accepts(Filter::Boots, QStringLiteral("Loads")));
+    QVERIFY(!accepts(Filter::Boots, QStringLiteral("Runs")));
+    QVERIFY(accepts(Filter::Nothing, QStringLiteral("Unplayable")));
+    QVERIFY(!accepts(Filter::Nothing, QStringLiteral("Untested")));
+    for (const auto& status : statuses) {
+        const bool expected = status != QStringLiteral("Untested") && !status.isEmpty();
+        QCOMPARE(accepts(Filter::HideUntested, status), expected);
+    }
+
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Perfect")), 0);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Playable")), 1);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Runs")), 2);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Loads")), 3);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Unplayable")), 4);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Untested")), 5);
+    QCOMPARE(CompatibilityBadge::SortRank(QString{}), 6);
+    QCOMPARE(CompatibilityBadge::SortRank(QStringLiteral("Unknown")), 6);
 }
 
 } // namespace CompatibilityCatalog

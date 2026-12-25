@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QColor>
+#include <QMetaType>
 #include <QRect>
 #include <QSize>
 #include <QString>
@@ -17,8 +18,32 @@ class QPainter;
 /// matched one local title uniquely.
 namespace CompatibilityBadge {
 
+/// How the library is filtered by community compatibility status.
+enum class Filter {
+    All,
+    /// Perfect and Playable statuses.
+    Playable,
+    /// The catalog's Runs status.
+    Ingame,
+    /// The catalog's Loads status.
+    Boots,
+    /// The catalog's Unplayable status.
+    Nothing,
+    /// Hides games with an Untested status or no matched catalog entry.
+    HideUntested,
+};
+
 inline constexpr int Height = 22;
 inline constexpr int CompactHeight = 18;
+
+/// The translated name of a filter.
+QString FilterLabel(Filter filter);
+
+/// True when a game with `status` passes `filter`; an empty status means no badge matched.
+bool MatchesFilter(const QString& status, Filter filter);
+
+/// Sort rank: Perfect first, then Playable, Runs, Loads, Unplayable and Untested; unmatched last.
+int SortRank(const QString& status);
 
 /// The status the badge displays: the catalog entry's overall status.
 QString Status(const CompatibilityCatalog::Game& game);
@@ -43,3 +68,5 @@ QString ToolTip(const CompatibilityCatalog::Game& game);
 QString AccessibleName(const CompatibilityCatalog::Game& game);
 
 } // namespace CompatibilityBadge
+
+Q_DECLARE_METATYPE(CompatibilityBadge::Filter)

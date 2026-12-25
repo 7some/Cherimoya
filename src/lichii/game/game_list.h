@@ -28,6 +28,7 @@
 #include "core/core.h"
 #include "frontend_common/play_time_manager.h"
 #include "lichii/game/common.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/spotlight/big_picture.h"
 #include "qt_common/config/uisettings.h"
 #include "qt_common/game_list/model.h"
@@ -95,6 +96,7 @@ public:
     void SetFilterText(const QString& text);
     void SetPlatform(Cherimoya::LibraryPlatform platform);
     void SetLibrarySort(Cherimoya::LibrarySort sort);
+    void SetCompatibilityFilter(CompatibilityBadge::Filter filter);
     void RefreshLibraryOrder();
     void PlaySelected();
     QModelIndex SelectedGame() const;
@@ -138,6 +140,12 @@ public:
         return platform;
     }
     [[nodiscard]] Cherimoya::LibrarySort CurrentSort() const;
+    [[nodiscard]] CompatibilityBadge::Filter CurrentCompatibilityFilter() const {
+        return compatibility_filter;
+    }
+    [[nodiscard]] bool IsCompatibilityAvailable() const {
+        return compatibility_available;
+    }
     QAbstractItemView* CurrentView() const {
         return m_currentView;
     }
@@ -211,7 +219,9 @@ signals:
     void PopulatingCompleted();
     void SaveConfig();
     void LibraryChanged(const QModelIndex& game, int count);
-    void LibrarySortChanged(const QString& column_name);
+    void LibrarySortChanged(Cherimoya::LibrarySort sort);
+    void CompatibilityFilterChanged(CompatibilityBadge::Filter filter);
+    void CompatibilityAvailableChanged(bool available);
     void LibraryEnabledChanged(bool enabled);
 
 private slots:
@@ -286,6 +296,10 @@ private:
     int result_count = 0;
     QString filter_text;
     Cherimoya::LibraryPlatform platform = Cherimoya::LibraryPlatform::All;
+    CompatibilityBadge::Filter compatibility_filter = CompatibilityBadge::Filter::All;
+    bool compatibility_sort = false;
+    Cherimoya::LibrarySort sort_mode = Cherimoya::LibrarySort::Recent;
+    bool compatibility_available = false;
 
     struct ArtworkLookup {
         u64 program_id;

@@ -6,6 +6,11 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 
 ## [Unreleased]
 
+- Added compatibility filtering and sorting to the desktop library and the Big Picture menu. When
+  **Show Compatibility Badges** is enabled, the library can be filtered by Playable, Ingame, Boots,
+  Nothing or Hide untested, and sorted from best to worst compatibility status. Turning badges off
+  clears the filter and resets a compatibility sort.
+
 ## [1.0.0] - 2026-12-25
 
 - Rebranded the app as Cherimoya with new artwork and icons, and updated metadata, links,

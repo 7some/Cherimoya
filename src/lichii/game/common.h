@@ -4,6 +4,7 @@
 #pragma once
 
 #include <algorithm>
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QStandardItem>
 #include <QStandardItemModel>
@@ -14,7 +15,12 @@
 namespace Cherimoya {
 
 enum class LibraryPlatform { All, Switch2, Switch1 };
-enum class LibrarySort { Recent, Name, PlayTime, Size };
+enum class LibrarySort { Recent, Name, PlayTime, Size, Compatibility };
+
+/// The sort menu key for compatibility sorting, shared by the list and its controls.
+inline QString CompatibilitySortName() {
+    return QCoreApplication::translate("Cherimoya", "Compatibility");
+}
 
 inline LibraryPlatform PlatformOf(const QModelIndex& game) {
     if (game.data(GameListItemPath::ProgramIdRole).toULongLong() == 0) {
@@ -68,3 +74,6 @@ inline bool FilterMatches(const QString& filter, const QStandardItem* item) {
 }
 
 } // namespace Cherimoya
+
+Q_DECLARE_METATYPE(Cherimoya::LibraryPlatform)
+Q_DECLARE_METATYPE(Cherimoya::LibrarySort)

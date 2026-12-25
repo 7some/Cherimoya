@@ -62,6 +62,67 @@ QString Description(const QString& status) {
 
 } // namespace
 
+QString FilterLabel(Filter filter) {
+    const auto text = [](const char* source) {
+        return QCoreApplication::translate("CompatibilityBadge", source);
+    };
+    switch (filter) {
+    case Filter::All:
+        return text("All games");
+    case Filter::Playable:
+        return text("Playable");
+    case Filter::Ingame:
+        return text("Ingame");
+    case Filter::Boots:
+        return text("Boots");
+    case Filter::Nothing:
+        return text("Nothing");
+    case Filter::HideUntested:
+        return text("Hide untested");
+    }
+    return {};
+}
+
+bool MatchesFilter(const QString& status, Filter filter) {
+    switch (filter) {
+    case Filter::All:
+        return true;
+    case Filter::Playable:
+        return status == QStringLiteral("Perfect") || status == QStringLiteral("Playable");
+    case Filter::Ingame:
+        return status == QStringLiteral("Runs");
+    case Filter::Boots:
+        return status == QStringLiteral("Loads");
+    case Filter::Nothing:
+        return status == QStringLiteral("Unplayable");
+    case Filter::HideUntested:
+        return !status.isEmpty() && status != QStringLiteral("Untested");
+    }
+    return false;
+}
+
+int SortRank(const QString& status) {
+    if (status == QStringLiteral("Perfect")) {
+        return 0;
+    }
+    if (status == QStringLiteral("Playable")) {
+        return 1;
+    }
+    if (status == QStringLiteral("Runs")) {
+        return 2;
+    }
+    if (status == QStringLiteral("Loads")) {
+        return 3;
+    }
+    if (status == QStringLiteral("Unplayable")) {
+        return 4;
+    }
+    if (status == QStringLiteral("Untested")) {
+        return 5;
+    }
+    return 6;
+}
+
 QString Status(const CompatibilityCatalog::Game& game) {
     return game.status;
 }

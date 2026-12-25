@@ -16,7 +16,9 @@ Community compatibility badges are opt-in and off by default. Enable **Show Comp
 
 A badge appears only when exactly one catalog entry has the same normalized title as the local game. Case, punctuation and accents are normalized for comparison; partial titles and ambiguous matches do not get a badge. Status pills show the catalog status with tooltips that include the status summary, median report outcome, report count and best known setup. Matched games also offer **More > View compatibility page**, which opens the validated public game page. Local games are never matched by Nintendo title ID.
 
-Lookups and results are session-only. Turning the setting off aborts pending requests, clears cached results and removes the badges; turning it back on starts fresh lookups. Failed lookups stay unmatched for the session and are not retried on their own. Compatibility badges do not change game settings or configuration files in this release. Applying recommended compatibility settings is deferred until the API exposes structured settings.
+While badges are enabled, the library can be filtered by compatibility status (**All games**, **Playable**, **Ingame**, **Boots**, **Nothing** or **Hide untested**) and sorted best-first (**Perfect**, **Playable**, **Runs**, **Loads**, **Unplayable**, **Untested**, then unmatched games, with titles as the tie-breaker). Playable includes both Perfect and Playable, Ingame is Runs, Boots is Loads, Nothing is Unplayable, and Hide untested removes Untested and unmatched games. Filtering and sorting are available in the desktop library header and the Big Picture menu. Both update as asynchronous lookup results arrive.
+
+Lookups and results are session-only. Turning the setting off aborts pending requests, clears cached results and removes the badges; an active compatibility filter or compatibility sort is also reset so the library cannot remain empty from stale criteria. Turning the setting back on starts fresh lookups. Failed lookups stay unmatched for the session and are not retried on their own. Compatibility badges do not change game settings or configuration files in this release. Applying recommended compatibility settings is deferred until the API exposes structured settings.
 
 ## Implementation boundary
 
@@ -47,7 +49,7 @@ ctest --test-dir build/compatibility-report --output-on-failure
 
 The target also joins the normal Qt build when `LICHII_TESTS` is enabled. It uses the production Qt string-conversion definitions. Tests cover consent gates, catalog confirmation and pagination, stale responses, cancellation, double submission, exact allowed fields, retry identity, field errors, rate limits, malformed/oversized responses and unsafe receipt URLs. A loopback HTTP fixture checks actual Qt transport and ensures a seeded cookie is not sent. Neither fake transport nor loopback tests can send a production report.
 
-The same test directory builds `compatibility_catalog_tests`. These cover title normalization, validated search URLs and game page URLs, malformed and oversized catalog responses, strict unambiguous title matching, opt-in traffic gating, transport attributes, bounded parallel requests, session caching, clearing and disabling behavior, plus badge palette, sizing, tooltips and painting. Its fake transport cannot reach the live site.
+The same test directory builds `compatibility_catalog_tests`. These cover title normalization, validated search URLs and game page URLs, malformed and oversized catalog responses, strict unambiguous title matching, opt-in traffic gating, transport attributes, bounded parallel requests, session caching, clearing and disabling behavior, plus badge palette, sizing, tooltips, painting, compatibility filter matching and compatibility sort ranks. Its fake transport cannot reach the live site.
 
 For a synthetic dialog using only fake transport:
 

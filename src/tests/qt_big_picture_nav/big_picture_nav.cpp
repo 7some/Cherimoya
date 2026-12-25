@@ -582,6 +582,40 @@ private slots:
         QCOMPARE(FormFactorForSize({390, 844}), Factor::Desktop);
     }
 
+    void libraryHeaderCompatibility() {
+        for (const QSize size : {QSize(1440, 900), QSize(390, 844)}) {
+            Home home(size, GameGrid::Mode::Carousel);
+            auto* filter =
+                home.header.findChild<QAbstractButton*>(u"spotlightLibraryCompatibilityFilter"_s);
+            auto* sort = home.header.findChild<QAbstractButton*>(u"spotlightLibrarySort"_s);
+            QVERIFY(filter && sort);
+            QVERIFY(!filter->isVisible());
+            QAction* compatibility_sort = nullptr;
+            for (auto* action : home.header.findChildren<QAction*>()) {
+                if (action->text().startsWith(u"Compatibility ("_s)) {
+                    compatibility_sort = action;
+                }
+            }
+            QVERIFY(compatibility_sort);
+            QVERIFY(!compatibility_sort->isEnabled());
+
+            home.header.SetCompatibilityAvailable(true);
+            QVERIFY(filter->isVisible());
+            QVERIFY(home.header.rect().contains(filter->geometry()));
+            QVERIFY(compatibility_sort->isEnabled());
+            home.header.SetCompatibilityFilter(CompatibilityBadge::Filter::Playable);
+            QCOMPARE(filter->text(), u"Playable"_s);
+            QCOMPARE(filter->accessibleName(), u"Compatibility filter: Playable"_s);
+            home.header.SetSort(Cherimoya::LibrarySort::Compatibility);
+            QCOMPARE(sort->text(), u"Compatibility"_s);
+
+            home.header.SetCompatibilityAvailable(false);
+            QVERIFY(!filter->isVisible());
+            QVERIFY(!compatibility_sort->isEnabled());
+            QCOMPARE(filter->text(), u"All games"_s);
+        }
+    }
+
     void desktop() {
         SetBigPictureActive(false);
         for (auto mode : {GameGrid::Mode::Grid, GameGrid::Mode::Carousel}) {
