@@ -25,4 +25,4 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   rows, cards, buttons and custom controls (modified Enter is ignored), segmented controls support
   arrow-key navigation, and controls, sliders, status indicators, game filters, screenshot previews
   and recovery cards have screen-reader labels and descriptions.
-- Refreshed translations for the new and changed strings across all supported languages.
+- Updated translations for the new and changed strings across all supported languages.
