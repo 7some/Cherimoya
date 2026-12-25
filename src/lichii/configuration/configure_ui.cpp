@@ -279,6 +279,8 @@ void ConfigureUi::SetConfiguration() {
     ui->show_play_time->setChecked(UISettings::values.show_play_time.GetValue());
     ui->show_library_banner->setChecked(UISettings::values.show_library_banner.GetValue());
     ui->show_console_badges->setChecked(UISettings::values.show_console_badges.GetValue());
+    ui->show_compatibility_badges->setChecked(
+        UISettings::values.show_compatibility_badges.GetValue());
     ui->folder_icon_size_combobox->setCurrentIndex(
         ui->folder_icon_size_combobox->findData(UISettings::values.folder_icon_size.GetValue()));
 
