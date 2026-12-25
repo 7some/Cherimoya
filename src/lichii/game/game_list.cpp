@@ -44,8 +44,10 @@
 #include "core/file_sys/patch_manager.h"
 #include "core/file_sys/registered_cache.h"
 #include "frontend_common/content_manager.h"
+#include "lichii/compatibility_catalog.h"
 #include "lichii/game/artwork_image.h"
 #include "lichii/game/carousel.h"
+#include "lichii/game/compatibility_badge.h"
 #include "lichii/game/console_badge.h"
 #include "lichii/game/game_grid.h"
 #include "lichii/game/game_list.h"
@@ -85,9 +87,19 @@ public:
     /// Names the game's console to screen readers, which can't see the console badge.
     QVariant data(const QModelIndex& index, int role) const override {
         if (role == Qt::AccessibleDescriptionRole && index.column() == 0) {
+            QStringList description;
             const auto console = Cherimoya::PlatformOf(index);
-            return console == Cherimoya::LibraryPlatform::All ? QVariant{}
-                                                           : ConsoleBadge::Name(console);
+            if (console != Cherimoya::LibraryPlatform::All) {
+                description.append(ConsoleBadge::Name(console));
+            }
+            const auto game = index.data(GameListItemPath::CompatibilityRole)
+                                  .value<CompatibilityCatalog::Game>();
+            const QString compatibility = CompatibilityBadge::AccessibleName(game);
+            if (!compatibility.isEmpty()) {
+                description.append(compatibility);
+            }
+            return description.isEmpty() ? QVariant{}
+                                         : description.join(QStringLiteral(", "));
         }
         return QSortFilterProxyModel::data(index, role);
     }
