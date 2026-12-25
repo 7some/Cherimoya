@@ -7224,6 +7224,7 @@ void MainWindow::MaybeShowStartupWhatsNew() {
     OnWhatsNew();
 }
 
+// Shows the What's New panel for the current release notes.
 void MainWindow::OnWhatsNew() {
     startup_whats_new_pending = false;
     if (whats_new_dialog && whats_new_dialog->isVisible()) {
