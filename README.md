@@ -20,7 +20,7 @@
 
 Cherimoya is an experimental, open-source Nintendo Switch and Switch 2 emulator written in C++, Kotlin, Python, and Go. It builds on Lichii, Eglantine, Eden, Yuzu and Sudachi, preserving their contributions while developing this fork's game compatibility and renderer fixes.
 
-This is an independent fork rather than an official release of those upstream projects. Cherimoya is not affiliated with Nintendo Co., Ltd.
+This is an independent fork, not an official release of those upstream projects. Cherimoya is not affiliated with Nintendo Co., Ltd.
 
 Visit the [Cherimoya game compatibility website](https://placeholder.net) to find games and compare community compatibility reports.
 
