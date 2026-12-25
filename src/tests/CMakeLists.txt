@@ -54,6 +54,7 @@ add_executable(tests
     video_core/wait_stall.cpp
     video_core/present_recovery.cpp
     core/mii_model.cpp
+    core/news_msgpack.cpp
     core/mii_ver3_tables.cpp
     core/address_space.cpp
     core/nx2_streamplay.cpp
@@ -92,6 +93,7 @@ add_executable(tests
     core/ldn_scan_cap.cpp
     core/perf_stats.cpp
     core/service_auto_stub.cpp
+    core/ipc_latency.cpp
     core/key_derivation.cpp
     core/profile_manager_reset.cpp
     core/eticket_title_key.cpp
@@ -103,6 +105,7 @@ add_executable(tests
     common/dkb_cpu_trace.cpp
     common/dkb_frame_trace.cpp
     audio_core/nx2_sysmix.cpp
+    audio_core/drop_voices_bounds.cpp
     audio_core/nx2_input_service.cpp
     audio_core/audio_in.cpp
     audio_core/mix_buffer_index.cpp
@@ -186,6 +189,8 @@ add_executable(tests
     core/compressed_storage_read_count.cpp
     core/vfs_real.cpp
     core/multi_wait_bounds.cpp
+    core/lm_log_reader.cpp
+    core/placeholder_cache_write.cpp
     core/vfs_file_flush.cpp
     core/kip_ini.cpp
     core/sf_path_terminated.cpp
@@ -373,6 +378,7 @@ add_executable(tests
     video_core/fsr4_support.cpp
     common/bit_field.cpp
     common/bit_util.cpp
+    common/fixed_point.cpp
     common/ca_store.cpp
     common/cityhash.cpp
     common/container_hash.cpp
