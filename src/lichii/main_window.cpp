@@ -6103,7 +6103,8 @@ auto CaptureGameListPresentation() {
                       ui.show_play_time.GetValue(), ui.folder_icon_size.GetValue(),
                       ui.row_1_text_id.GetValue(), ui.row_2_text_id.GetValue(),
                       ui.steamgriddb_api_key.GetValue(), ui.steamgriddb_auto_art.GetValue(),
-                      ui.show_library_banner.GetValue(), ui.show_console_badges.GetValue()};
+                      ui.show_library_banner.GetValue(), ui.show_console_badges.GetValue(),
+                      ui.show_compatibility_badges.GetValue()};
 }
 } // namespace
 
