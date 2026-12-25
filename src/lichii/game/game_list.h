@@ -115,6 +115,7 @@ public:
     void SaveInterfaceLayout();
     void LoadInterfaceLayout();
 
+    QString GameTitle(u64 program_id) const;
     QStandardItemModel* GetModel() const;
 
     /// Disables events from the emulated controller
@@ -246,7 +247,6 @@ private:
     void StartArtworkLookups();
     /// Shows the program's custom artwork in every library entry of it, without a rescan.
     void ShowCustomArtwork(u64 program_id);
-    QString GameTitle(u64 program_id) const;
 
     std::shared_ptr<FileSys::VfsFilesystem> vfs;
     FileSys::ManualContentProvider* provider;
