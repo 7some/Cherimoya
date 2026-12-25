@@ -30,7 +30,7 @@ Get Cherimoya only from this repository's [releases page](https://github.com/7so
 
 Linux AArch64/ARM64 now ships only the standard AppImage and tarball. If no update appears on an older AArch64/ARM64 PGO build, download the standard AArch64/ARM64 package from the releases page.
 
-On Windows, extract the whole build archive and run **lichii.exe**. Use homebrew you have permission to run, or your own games and system files dumped from a console you own, where permitted by applicable law. Games, keys and firmware are not included. The project does not provide download sources for them. Owning a console or game does not by itself establish permission to bypass access controls or redistribute its files.
+On Windows, extract the entire build archive and run **lichii.exe**. Use homebrew you have permission to run, or your own games and system files dumped from a console you own, where permitted by applicable law. Games, keys and firmware are not included. The project does not provide download sources for them. Owning a console or game does not by itself establish permission to bypass access controls or redistribute its files.
 
 ### Existing saves and settings
 
