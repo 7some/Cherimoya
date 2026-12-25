@@ -459,7 +459,7 @@
   </action>
   <action name="action_Join_Discord">
    <property name="text">
-    <string>Join The &amp;Discord</string>
+    <string>&amp;Join The Discord</string>
    </property>
    <property name="toolTip">
     <string>Open the Cherimoya community Discord in your browser</string>
