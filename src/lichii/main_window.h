@@ -311,10 +311,15 @@ private:
     void AllowOSSleep();
 
     bool LoadROM(const QString& filename, Service::AM::FrontendAppletParameters params);
+    void SetSafeModeActive(bool active);
     void BootGame(const QString& filename, Service::AM::FrontendAppletParameters params,
                   StartGameType with_config = StartGameType::Normal,
                   BootScanWait scan_wait = BootScanWait::VisibleRows);
     void BootGameFromList(const QString& filename, StartGameType with_config);
+    QString ResolveGamePath(u64 program_id, const QString& title, const QString& hint) const;
+    void OnSafeModeRequested(u64 program_id, const QString& title, const QString& game_path);
+    void OnResetGameSettingsRequested(u64 program_id, const QString& title,
+                                      const QString& game_path);
     /// Ends the session and waits for it; next says on the stopping overlay what follows.
     void ShutdownGame(const QString& next = {});
     void ExitIfEmulationThreadStuck();

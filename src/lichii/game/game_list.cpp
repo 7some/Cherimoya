@@ -1265,11 +1265,14 @@ void GameList::AddGamePopup(Spotlight::Menu& context_menu, const QModelIndex& ga
         return parent.addAction(Spotlight::Icon(icon, Spotlight::Color::MenuInk(), 16), label);
     };
     QAction* start_game = add(context_menu, tr("Play\tEnter"), u"play-fill");
+    QAction* start_game_safe = add(context_menu, tr("Launch in safe mode"), u"shield-check");
     QMenu* custom_setup =
         group(context_menu, tr("Play with a custom setup"), u"sliders-horizontal");
     QAction* start_game_global = custom_setup->addAction(tr("Play with global settings"));
     context_menu.addSeparator();
     QAction* properties = add(context_menu, tr("Game settings\tCtrl+E"), u"gear-six");
+    QAction* reset_game_settings =
+        add(context_menu, tr("Reset game settings"), u"arrow-counter-clockwise");
     QAction* mods = add(context_menu, tr("Mods and cheats"), u"puzzle-piece");
     mods->setVisible(program_id != 0);
     connect(mods, &QAction::triggered, this,
@@ -1435,8 +1438,15 @@ void GameList::AddGamePopup(Spotlight::Menu& context_menu, const QModelIndex& ga
     });
     connect(start_game, &QAction::triggered, this,
             [this, path]() { emit BootGame(QString::fromStdString(path), StartGameType::Normal); });
+    connect(start_game_safe, &QAction::triggered, this, [this, path]() {
+        emit BootGame(QString::fromStdString(path), StartGameType::SafeMode);
+    });
     connect(start_game_global, &QAction::triggered, this,
             [this, path]() { emit BootGame(QString::fromStdString(path), StartGameType::Global); });
+    connect(reset_game_settings, &QAction::triggered, this, [this, program_id, path]() {
+        emit RemoveFileRequested(program_id,
+                                 QtCommon::Game::GameListRemoveTarget::CustomConfiguration, path);
+    });
     connect(open_mod_location, &QAction::triggered, this, [this, program_id, path]() {
         emit OpenFolderRequested(program_id, GameListOpenTarget::ModData, path);
     });

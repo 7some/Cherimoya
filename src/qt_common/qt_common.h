@@ -15,8 +15,9 @@
 #include "core/file_sys/vfs/vfs_real.h"
 
 enum class StartGameType {
-    Normal, // Can use custom configuration
-    Global, // Only uses global configuration
+    Normal,   // Can use custom configuration
+    Global,   // Only uses global configuration
+    SafeMode, // Launches without mods, per-game overrides, custom shaders or GPU layers
 };
 
 namespace QtCommon {

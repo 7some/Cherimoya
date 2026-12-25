@@ -26,6 +26,7 @@
 #include "render/performance_overlay.h"
 #ifdef HAS_RESHADE
 #include "configuration/configure_post_processing.h"
+#include "video_core/post_processing/fx_chain.h"
 #include "video_core/post_processing/fx_preset.h"
 #endif
 #include "updater/update_dialog.h"
@@ -297,6 +298,7 @@ static void KeepOnScreen(QWidget* window) {
 #include "video_core/gpu.h"
 #include "video_core/renderer_base.h"
 #include "video_core/shader_notify.h"
+#include "video_core/vulkan_common/vulkan_library.h"
 #ifdef EGLANTINE_STREAMLINE
 #include "video_core/vulkan_common/streamline.h"
 #include "video_core/vulkan_common/streamline_frame_gen.h"
@@ -978,7 +980,10 @@ MainWindow::~MainWindow() {
         big_picture_nav->SetGameplayActiveCallback({});
     }
     delete bug_reporter;
-
+    const bool safe_mode = Settings::IsSafeMode();
+    if (safe_mode) {
+        config.reset();
+    }
     if (nup_cancel) {
         nup_cancel->store(true);
     }
@@ -996,6 +1001,9 @@ MainWindow::~MainWindow() {
     ::close(sig_interrupt_fds[0]);
     ::close(sig_interrupt_fds[1]);
 #endif
+    if (safe_mode) {
+        SetSafeModeActive(false);
+    }
 }
 
 void MainWindow::AmiiboSettingsShowDialog(const Core::Frontend::CabinetParameters& parameters,
@@ -1399,6 +1407,9 @@ void MainWindow::InitializeWidgets() {
     }
     connect(bug_reporter, &BugReporter::SeeReportsRequested, this,
             [this] { OpenGlobalConfiguration(false, false, true); });
+    connect(bug_reporter, &BugReporter::SafeModeRequested, this, &MainWindow::OnSafeModeRequested);
+    connect(bug_reporter, &BugReporter::ResetGameSettingsRequested, this,
+            &MainWindow::OnResetGameSettingsRequested);
 #ifdef ENABLE_UPDATE_CHECKER
     connect(bug_reporter, &BugReporter::UpdateRequested, this, [this] { CheckForUpdates(true); });
 #endif
@@ -1784,6 +1795,9 @@ void MainWindow::InitializeWidgets() {
 #ifdef HAS_RESHADE
     effects = make_submenu(quick_controls, tr("Post-processing"));
     post_shader_status_action = effects->addAction(tr("Enable effects"), this, [this] {
+        if (Settings::IsSafeMode()) {
+            return;
+        }
         Settings::values.post_shader_enabled.SetValue(
             !Settings::values.post_shader_enabled.GetValue());
         UpdatePostShaderText();
@@ -1791,6 +1805,9 @@ void MainWindow::InitializeWidgets() {
     post_shader_status_action->setCheckable(true);
     for (const auto& preset : VideoCore::GetFxPresetCatalog()) {
         effects->addAction(QString::fromStdString(preset.name), this, [this, name = preset.name] {
+            if (Settings::IsSafeMode()) {
+                return;
+            }
             VideoCore::ApplyFxPreset(name);
             Settings::values.post_shader_enabled.SetValue(true);
             UpdatePostShaderText();
@@ -3103,6 +3120,19 @@ FirmwareSource AskFirmwareSource(QWidget* parent) {
 
 } // namespace
 
+void MainWindow::SetSafeModeActive(bool active) {
+    Settings::SetSafeMode(active);
+    Vulkan::SetImplicitLayersDisabled(active);
+#ifdef HAS_RESHADE
+    if (!active) {
+        VideoCore::FxChain::Instance().LoadFromSettings();
+        if (post_shader_status_action) {
+            UpdatePostShaderText();
+        }
+    }
+#endif
+}
+
 bool MainWindow::LoadROM(const QString& filename, Service::AM::FrontendAppletParameters params) {
     // Shutdown previous session if the emu thread is still active...
     if (QtCommon::emu_thread != nullptr)
@@ -3471,6 +3501,15 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
     if (close_pending) {
         return;
     }
+    const bool safe_mode = type == StartGameType::SafeMode;
+    if (safe_mode) {
+        SetSafeModeActive(true);
+    }
+    auto safe_mode_guard = SCOPE_GUARD {
+        if (safe_mode) {
+            SetSafeModeActive(false);
+        }
+    };
     LOG_INFO(Frontend, "Cherimoya starting...");
     report_session.reset();
     game_list->SetReportableProgramId(0);
@@ -3489,8 +3528,10 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
 
     // Save configurations
     UpdateUISettings();
-    game_list->SaveInterfaceLayout();
-    config->SaveAllValues();
+    if (!safe_mode) {
+        game_list->SaveInterfaceLayout();
+        config->SaveAllValues();
+    }
 
     u64 title_id{0};
 
@@ -3613,7 +3654,8 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
         const auto device = Settings::values.vulkan_device.GetValue();
         bug_reporter->SetGame(title_id, std::move(title), std::move(version),
                               device < vk_device_records.size() ? vk_device_records[device].name
-                                                                : std::string{});
+                                                                : std::string{},
+                              filename.toStdString());
     }
     QElapsedTimer load_timer;
     load_timer.start();
@@ -3622,6 +3664,7 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
         LOG_ERROR(Frontend, "Core load failed: elapsed_ms={}", load_timer.elapsed());
         return;
     }
+    safe_mode_guard.Cancel();
     LOG_INFO(Frontend, "Core load completed: elapsed_ms={}", load_timer.elapsed());
 
     const auto report_program_id = QtCommon::system->GetApplicationProcessProgramID();
@@ -3825,7 +3868,8 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
     LOG_INFO(Frontend, "Booting game: {:016X} | {} | {}", title_id, title_name, title_version);
     const auto gpu_vendor = QtCommon::system->GPU().Renderer().GetDeviceVendor();
     current_game_title = display_title;
-    bug_reporter->SetGame(title_id, display_title.toStdString(), title_version);
+    bug_reporter->SetGame(title_id, display_title.toStdString(), title_version, {},
+                          filename.toStdString());
     UpdateWindowTitle(title_name, title_version, gpu_vendor);
 
     loading_screen->Prepare(QtCommon::system->GetAppLoader(), display_title,
@@ -3856,6 +3900,101 @@ void MainWindow::BootGame(const QString& filename, Service::AM::FrontendAppletPa
 
 void MainWindow::BootGameFromList(const QString& filename, StartGameType with_config) {
     BootGame(filename, ApplicationAppletParameters(), with_config);
+}
+
+QString MainWindow::ResolveGamePath(u64 program_id, const QString& title,
+                                    const QString& hint) const {
+    if (!hint.isEmpty() && QFileInfo::exists(hint)) {
+        return hint;
+    }
+    if (game_list != nullptr) {
+        const auto* const model = game_list->GetModel();
+        if (program_id != 0) {
+            const auto matches = model->match(
+                model->index(0, 0), GameListItemPath::ProgramIdRole,
+                QVariant::fromValue(qulonglong{program_id}), -1,
+                Qt::MatchExactly | Qt::MatchRecursive);
+            for (const auto& match : matches) {
+                const auto path = match.data(GameListItemPath::FullPathRole).toString();
+                if (!path.isEmpty() && QFileInfo::exists(path)) {
+                    return path;
+                }
+            }
+        }
+        if (!title.isEmpty()) {
+            const auto matches =
+                model->match(model->index(0, 0), GameListItemPath::TitleRole, title, -1,
+                             Qt::MatchFixedString | Qt::MatchRecursive);
+            for (const auto& match : matches) {
+                const auto path = match.data(GameListItemPath::FullPathRole).toString();
+                if (!path.isEmpty() && QFileInfo::exists(path)) {
+                    return path;
+                }
+            }
+        }
+    }
+    if (program_id != 0) {
+        if (const auto nca = QtCommon::system->GetContentProviderUnion().GetEntryRaw(
+                program_id, FileSys::ContentRecordType::Program)) {
+            const auto path = QString::fromStdString(nca->GetFullPath());
+            if (!path.isEmpty() && QFileInfo::exists(path)) {
+                return path;
+            }
+        }
+    }
+    if (!title.isEmpty()) {
+        for (const auto& recent : UISettings::values.recent_files) {
+            if (!QFileInfo::exists(recent)) {
+                continue;
+            }
+            const QFileInfo info{recent};
+            if (info.fileName().compare(title, Qt::CaseInsensitive) == 0 ||
+                info.completeBaseName().compare(title, Qt::CaseInsensitive) == 0) {
+                return recent;
+            }
+        }
+    }
+    return hint;
+}
+
+void MainWindow::OnSafeModeRequested(u64 program_id, const QString& title,
+                                     const QString& game_path) {
+    if (boot_in_progress || shutdown_game_in_progress || close_pending || mod_store_open) {
+        return;
+    }
+    const QString path = ResolveGamePath(program_id, title, game_path);
+    if (path.isEmpty() || !QFileInfo::exists(path)) {
+        QtCommon::Frontend::Warning(
+            tr("Game not found"),
+            tr("Cherimoya could not find this game’s file to launch it in safe mode."));
+        return;
+    }
+    BootGame(path, ApplicationAppletParameters(), StartGameType::SafeMode);
+}
+
+void MainWindow::OnResetGameSettingsRequested(u64 program_id, const QString& title,
+                                              const QString& game_path) {
+    if (emulation_running) {
+        QtCommon::Frontend::Warning(tr("Reset game settings"),
+                                    tr("Stop the game before resetting its settings."));
+        return;
+    }
+    const QString path = ResolveGamePath(program_id, title, game_path);
+    if (program_id == 0 && path.isEmpty()) {
+        QtCommon::Frontend::Warning(
+            tr("Game not found"),
+            tr("Cherimoya could not find this game’s file to reset its settings."));
+        return;
+    }
+    const QString name = title.isEmpty() ? tr("this game") : title;
+    if (!ConfirmCard(this, tr("Reset game settings?"),
+                     tr("Remove the custom configuration for %1 and return to global settings? "
+                        "Other games and saves are not affected.")
+                         .arg(name),
+                     tr("Reset game settings"), QStringLiteral("arrow-counter-clockwise"))) {
+        return;
+    }
+    QtCommon::Game::RemoveCustomConfiguration(program_id, path.toStdString());
 }
 
 void MainWindow::RememberSpeedLimitBeforeHotkey() {
@@ -4032,11 +4171,16 @@ void MainWindow::ExitIfEmulationThreadStuck() {
               emu_force_stop_clock.elapsed(), Common::ShutdownProgress());
     play_time_manager->Stop();
     UpdateUISettings();
-    game_list->SaveInterfaceLayout();
-    UISettings::SaveWindowState();
-    hotkey_registry.SaveHotkeys();
-    config->SaveAllValues();
-    LOG_INFO(Frontend, "Settings saved; exiting without emulation cleanup");
+    if (Settings::IsSafeMode()) {
+        SetSafeModeActive(false);
+        LOG_INFO(Frontend, "Safe mode: settings not saved; exiting without emulation cleanup");
+    } else {
+        game_list->SaveInterfaceLayout();
+        UISettings::SaveWindowState();
+        hotkey_registry.SaveHotkeys();
+        config->SaveAllValues();
+        LOG_INFO(Frontend, "Settings saved; exiting without emulation cleanup");
+    }
     Common::Log::Stop();
     EndProcessNow(0);
 }
@@ -4149,6 +4293,9 @@ void MainWindow::OnEmulationStopped() {
     UpdateStatusButtons();
     LOG_INFO(Frontend, "Emulation cleanup completed");
     UpdateBigPictureGameplayGuard();
+    if (!close_pending && Settings::IsSafeMode()) {
+        SetSafeModeActive(false);
+    }
     if (close_pending) {
         QTimer::singleShot(0, this, &QWidget::close);
     } else if (!boot_in_progress) {
@@ -5452,7 +5599,9 @@ void MainWindow::OnSaveConfig() {
         return;
     }
     QtCommon::system->ApplySettings();
-    config->SaveAllValues();
+    if (!Settings::IsSafeMode()) {
+        config->SaveAllValues();
+    }
 }
 
 void MainWindow::ErrorDisplayDisplayError(QString error_code, QString error_text) {
@@ -7308,7 +7457,7 @@ void MainWindow::OnTogglePerfOverlay() {
 
 #ifdef HAS_RESHADE
 void MainWindow::OnPostProcessingShaders() {
-    if (PcTrial::SettingsLocked()) {
+    if (PcTrial::SettingsLocked() || Settings::IsSafeMode()) {
         return;
     }
     if (post_processing_dialog == nullptr) {
@@ -8403,7 +8552,8 @@ void MainWindow::OnApplicationChanged(u64 program_id) {
         title_name = fmt::format("{:016X}", program_id);
     }
     current_game_title = QString::fromStdString(title_name);
-    bug_reporter->SetGame(program_id, title_name, title_version);
+    bug_reporter->SetGame(program_id, title_name, title_version, {},
+                          current_game_path.toStdString());
 
     if (const auto* process = QtCommon::system->Kernel().ApplicationProcess(); process != nullptr) {
         const auto instruction_set_suffix = process->Is64Bit() ? tr("(64-bit)") : tr("(32-bit)");
@@ -8761,7 +8911,7 @@ void MainWindow::UpdateAAText() {
 
 #ifdef HAS_RESHADE
 void MainWindow::UpdatePostShaderText() {
-    const bool enabled = Settings::values.post_shader_enabled.GetValue();
+    const bool enabled = !Settings::IsSafeMode() && Settings::values.post_shader_enabled.GetValue();
     post_shader_status_action->setChecked(enabled);
     const std::string preset = enabled ? VideoCore::GetActiveFxPreset() : std::string{};
     post_shader_status_action->setToolTip(preset.empty() ? QString{}
@@ -9268,9 +9418,11 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     LOG_INFO(Frontend, "Closing frontend after emulation cleanup");
 
     UpdateUISettings();
-    game_list->SaveInterfaceLayout();
-    UISettings::SaveWindowState();
-    hotkey_registry.SaveHotkeys();
+    if (!Settings::IsSafeMode()) {
+        game_list->SaveInterfaceLayout();
+        UISettings::SaveWindowState();
+        hotkey_registry.SaveHotkeys();
+    }
 
     // Unload controllers early
     controller_dialog->UnloadController();
