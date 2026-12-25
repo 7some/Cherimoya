@@ -5688,7 +5688,6 @@ void MainWindow::OpenURL(const QUrl& url) {
     }
 }
 
-// Opens the community mod archive in the default browser.
 void MainWindow::OnOpenModsPage() {
     OpenURL(QUrl(QStringLiteral("https://github.com/eden-emulator/yuzu-mod-archive")));
 }
