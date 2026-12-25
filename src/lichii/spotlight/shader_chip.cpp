@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/shader_chip.h"
 
 #include <algorithm>
@@ -50,9 +51,9 @@ protected:
     }
 };
 
-class SettingsRow final : public QAbstractButton {
+class SettingsRow final : public ActivationButton {
 public:
-    SettingsRow(const QString& text, QWidget* parent) : QAbstractButton(parent) {
+    SettingsRow(const QString& text, QWidget* parent) : ActivationButton(parent) {
         setText(text);
         setAccessibleName(text);
         setFixedHeight(40);
