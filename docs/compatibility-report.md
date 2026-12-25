@@ -16,7 +16,7 @@ Community compatibility badges are opt-in and off by default. Enable **Show Comp
 
 A badge appears only when exactly one catalog entry has the same normalized title as the local game. Case, punctuation and accents are normalized for comparison; partial titles and ambiguous matches do not get a badge. Status pills show the catalog status with tooltips that include the status summary, median report outcome, report count and best known setup. Matched games also offer **More > View compatibility page**, which opens the validated public game page. Local games are never matched by Nintendo title ID.
 
-Lookups and their results last only for the session. Turning the setting off aborts pending requests, clears cached results and removes the badges; turning it back on starts fresh lookups. Failed lookups stay unmatched for the session and are not retried on their own. Compatibility badges do not change game settings or configuration files in this release. Applying recommended compatibility settings is deferred until the API exposes structured settings.
+Lookups and results are session-only. Turning the setting off aborts pending requests, clears cached results and removes the badges; turning it back on starts fresh lookups. Failed lookups stay unmatched for the session and are not retried on their own. Compatibility badges do not change game settings or configuration files in this release. Applying recommended compatibility settings is deferred until the API exposes structured settings.
 
 ## Implementation boundary
 
