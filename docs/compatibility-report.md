@@ -10,6 +10,14 @@ Both attestations start unchecked and reset after an edit or submission attempt.
 
 **Clear draft** clears editable content and catalog confirmation. Cancel aborts an outstanding search or stops waiting for a submission. Cancellation cannot retract data already received by the server. After an uncertain response, an explicit retry of an unchanged draft uses the same UUID and body. There are no automatic retries. Closing the dialog discards that identity, so check for an accepted report before starting another draft.
 
+## Compatibility badges
+
+Community compatibility badges are opt-in and off by default. Enable **Show Compatibility Badges** in the UI settings to look up library game titles on `https://lichii.zortos.me/api/games` and show matching status pills on library tiles and list rows. While the setting is on, trimmed game titles are sent to that site as search queries. The feature uses no account, cookies, stored credentials or HTTP cache, does not follow redirects, has a 20-second request deadline and caps each response at 256 KiB. Requests are made a few at a time; there are no automatic retries.
+
+A badge appears only when exactly one catalog entry has the same normalized title as the local game. Case, punctuation and accents are normalized for comparison; partial titles and ambiguous matches do not get a badge. Status pills show the catalog status with tooltips that include the status summary, median report outcome, report count and best known setup. Matched games also offer **More > View compatibility page**, which opens the validated public game page. Local games are never matched by Nintendo title ID.
+
+Lookups and results are session-only. Turning the setting off aborts pending requests, clears cached results and removes the badges; turning it back on starts fresh lookups. Failed lookups stay unmatched for the session and are not retried on their own. Compatibility badges do not change game settings or configuration files in this release. Applying recommended compatibility settings is deferred until the API exposes structured settings.
+
 ## Implementation boundary
 
 `MainWindow::BootGame` captures one allowlisted value snapshot after successful core loading and before starting the emulation thread. `OnEmulationStopped` enables the context action for that snapshot's exact local program ID. Application changes invalidate it. The dialog receives copied values, not a core object, filesystem object, settings serializer or log path.
