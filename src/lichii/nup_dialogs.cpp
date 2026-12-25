@@ -722,12 +722,12 @@ public:
         auto* in = new FlatButton({}, QStringLiteral("magnifying-glass-plus"), false, 28, card);
         out->setToolTip(tr("Zoom out"));
         in->setToolTip(tr("Zoom in"));
+        out->setAccessibleName(out->toolTip());
+        in->setAccessibleName(in->toolTip());
+        area->setAccessibleName(tr("Crop icon"));
         auto* percent = TextLabel(QStringLiteral("100%"), 13, 600, Spotlight::Color::Text());
         if (metrics.active) {
             percent->setFont(Spotlight::Font(metrics.Text(), 600));
-            out->setAccessibleName(out->toolTip());
-            in->setAccessibleName(in->toolTip());
-            area->setAccessibleName(tr("Crop icon"));
             area->setProperty("controllerPan", true);
         }
         percent->setFixedWidth(metrics.Px(72, 44));
