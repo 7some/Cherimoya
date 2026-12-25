@@ -20,6 +20,7 @@
 #include <QStandardItemModel>
 #include <QTimer>
 #include <QVBoxLayout>
+#include "lichii/activation_button.h"
 #include "common/assert.h"
 #include "common/param_package.h"
 #include "common/settings.h"
@@ -414,7 +415,7 @@ void SetAnalogParam(const Common::ParamPackage& input_param, Common::ParamPackag
 
 namespace {
 
-class BindingRow final : public QAbstractButton {
+class BindingRow final : public ActivationButton {
 public:
     BindingRow(const QString& name, InputBindingButton* binding_) : binding{binding_} {
         setText(name);
