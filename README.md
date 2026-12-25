@@ -8,7 +8,7 @@
 <h2 align="center">⚠️ Cherimoya has no official website ⚠️</h2>
 
 > [!CAUTION]
-> **Cherimoya has no official website.** The only site run by this project is the **game compatibility website, [lichii.zortos.me](https://placeholder.net)**, for compatibility reports only. Download Cherimoya **only** from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Any other "Cherimoya" website or download (such as cherimoya.com, cherimoya.net, or cherimoya.org) is not ours and may contain malware ([#545](https://github.com/7some/Cherimoya/issues/545)).
+> **Cherimoya has no official website.** The only site run by this project is the **game compatibility website, [placeholder.net](https://placeholder.net)**, for compatibility reports only. Download Cherimoya **only** from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Any other "Cherimoya" website or download (such as cherimoya.com, cherimoya.net, cherimoya.org, cherimoya.de, or cherimoya.ru) is not ours and may possible contain malware ([#545](https://github.com/7some/Cherimoya/issues/545)).
 
 <p align="center">
   <img src="dist/branding/cherimoya_logo.png" alt="Cherimoya" width="600">
@@ -20,9 +20,9 @@
 
 Cherimoya is an experimental, open-source Nintendo Switch and Switch 2 emulator written in C++. It builds on Eglantine, Eden, yuzu and Sudachi, preserving their contributions while developing this fork's game compatibility and renderer fixes.
 
-This is an independent fork, not an official release of those upstream projects. Cherimoya is not affiliated with Nintendo.
+This is an independent fork, not an official release of those upstream projects. Cherimoya is not affiliated with Nintendo Co., Ltd.
 
-Visit the [Cherimoya game compatibility website](https://lichii.zortos.me) to find games and compare community compatibility reports.
+Visit the [Cherimoya game compatibility website](https://placeholder.net) to find games and compare community compatibility reports.
 
 ## Downloads and setup
 
