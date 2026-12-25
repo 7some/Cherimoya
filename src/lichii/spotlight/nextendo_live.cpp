@@ -10,6 +10,7 @@
 #include <QDesktopServices>
 #include <QEvent>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
@@ -483,6 +484,8 @@ public:
                 QWidget* parent)
         : QWidget(parent), all(std::move(all_)), details(details_), pick(std::move(pick_)) {
         setMouseTracking(true);
+        setFocusPolicy(Qt::StrongFocus);
+        setAccessibleName(NextendoLive::tr("Games online now"));
         SetLibraryOnly(false);
     }
 
@@ -494,6 +497,7 @@ public:
             }
         }
         hovered = -1;
+        focused = -1;
         setFixedHeight(std::max(1, int(rows.size())) * RowHeight - 1);
         update();
     }
@@ -523,8 +527,13 @@ protected:
                 continue;
             }
             const PopoverRow& entry = *rows[i];
-            if (i == hovered && entry.program_id != 0) {
+            if ((i == hovered || i == focused) && entry.program_id != 0) {
                 painter.fillRect(row, Color::RowHover());
+                if (i == focused && hasFocus()) {
+                    painter.setPen(QPen(Color::Accent(), 2));
+                    painter.setBrush(Qt::NoBrush);
+                    painter.drawRoundedRect(QRectF(row).adjusted(2, 2, -2, -2), 12, 12);
+                }
             }
             if (i + 1 < int(rows.size())) {
                 painter.fillRect(QRect{18, row.bottom() + 1, width() - 36, 1}, Color::Divider());
@@ -617,8 +626,65 @@ protected:
     void mouseReleaseEvent(QMouseEvent* event) override {
         const int row = RowAt(event->position().toPoint());
         if (event->button() == Qt::LeftButton && row >= 0 && rows[row]->program_id != 0) {
+            focused = row;
+            update();
             pick(rows[row]->program_id);
         }
+    }
+
+    void keyPressEvent(QKeyEvent* event) override {
+        if (rows.empty()) {
+            QWidget::keyPressEvent(event);
+            return;
+        }
+        const int key = event->key();
+        const auto selectable = [this](int row) {
+            return row >= 0 && row < int(rows.size()) && rows[row]->program_id != 0;
+        };
+        if (key == Qt::Key_Up || key == Qt::Key_Down) {
+            const int step = key == Qt::Key_Down ? 1 : -1;
+            for (int row = focused < 0 ? (step > 0 ? -1 : int(rows.size())) : focused + step;
+                 row >= 0 && row < int(rows.size()); row += step) {
+                if (selectable(row)) {
+                    focused = row;
+                    update();
+                    break;
+                }
+            }
+            event->accept();
+            return;
+        }
+        if (key == Qt::Key_Home || key == Qt::Key_End) {
+            const int count = int(rows.size());
+            const int step = key == Qt::Key_Home ? 1 : -1;
+            for (int row = key == Qt::Key_Home ? 0 : count - 1; row >= 0 && row < count;
+                 row += step) {
+                if (selectable(row)) {
+                    focused = row;
+                    update();
+                    break;
+                }
+            }
+            event->accept();
+            return;
+        }
+        if ((key == Qt::Key_Return || key == Qt::Key_Enter) &&
+            (event->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier && selectable(focused)) {
+            pick(rows[focused]->program_id);
+            event->accept();
+            return;
+        }
+        QWidget::keyPressEvent(event);
+    }
+
+    void focusInEvent(QFocusEvent* event) override {
+        QWidget::focusInEvent(event);
+        update();
+    }
+
+    void focusOutEvent(QFocusEvent* event) override {
+        QWidget::focusOutEvent(event);
+        update();
     }
 
 private:
@@ -753,6 +819,7 @@ public:
         footer->addWidget(status);
         column->addLayout(footer);
         FitList();
+        list->setFocus(Qt::PopupFocusReason);
     }
 
 protected:
