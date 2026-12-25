@@ -5680,6 +5680,7 @@ void MainWindow::OnMenuReportCompatibility() {
     // #endif
 }
 
+// Opens external links and reports browser launch failures.
 void MainWindow::OpenURL(const QUrl& url) {
     const bool open = QDesktopServices::openUrl(url);
     if (!open) {
