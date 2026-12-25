@@ -570,6 +570,8 @@ void BugReportCard::Present(Kind next, const QString& heading, const QString& bo
         icon->setPixmap(Spotlight::IconPixmap(icon_name, px(22), tint, devicePixelRatioF()));
     }
     title->setText(heading);
+    setAccessibleName(heading);
+    setAccessibleDescription(body);
     amount->setVisible(kind == Kind::Sending);
     track->setVisible(kind == Kind::Sending);
     text->setText(body);
