@@ -121,6 +121,7 @@ public:
 
     void Set(QStringList parts_) {
         parts = std::move(parts_);
+        setAccessibleName(parts.join(QStringLiteral(" · ")));
         updateGeometry();
         update();
     }
