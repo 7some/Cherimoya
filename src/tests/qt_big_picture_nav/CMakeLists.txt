@@ -90,6 +90,8 @@ add_executable(qt_big_picture_nav_tests
     big_picture_nav.cpp
     ../../lichii/configuration/shared_widget.h
     ../../lichii/game/artwork_image.cpp
+    ../../lichii/game/compatibility_badge.cpp
+    ../../lichii/game/compatibility_badge.h
     ../../lichii/game/console_badge.cpp
     ../../lichii/game/console_badge.h
     ../../lichii/game/folder_badge.cpp
