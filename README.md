@@ -26,7 +26,7 @@ Visit the [Cherimoya game compatibility website](https://placeholder.net) to fin
 
 ## Downloads and setup
 
-Download Cherimoya only from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Cherimoya has no other download site: archives offered elsewhere, such as cherimoya.com, cherimoya.net, cherimoya.org, Cherimoya.de, and Cherimoya.ru, are not built by this project.
+Download Cherimoya only from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Cherimoya has no other download site: archives offered elsewhere, such as cherimoya.com, cherimoya.net, cherimoya.org, cherimoya.de, and cherimoya.ru, are not built by this project.
 
 Linux ARM64 now ships only the standard AppImage and tarball. If no update appears on an older ARM64 PGO build, download the standard ARM64 package from the releases page.
 
