@@ -49,6 +49,11 @@ class MainWindow;
 enum class AmLaunchType;
 enum class StartGameType;
 
+namespace CompatibilityCatalog {
+class Client;
+struct LookupResult;
+} // namespace CompatibilityCatalog
+
 class GameCarousel;
 
 namespace Spotlight {
@@ -163,6 +168,9 @@ public slots:
     void UpdateIconSizes();
     /// Shows the console badges in the All library while the setting is on.
     void UpdateConsoleBadges();
+    /// Looks up and shows community compatibility badges while the opt-in setting is on, and
+    /// removes them when it is turned off.
+    void UpdateCompatibilityBadges();
     void OnPopulate();
 
 signals:
@@ -223,7 +231,10 @@ private:
     void ToggleFavorite(u64 program_id);
 
     void PopupContextMenu(const QPoint& menu_location);
-    void AddGamePopup(Spotlight::Menu& context_menu, u64 program_id, const std::string& path);
+    void AddGamePopup(Spotlight::Menu& context_menu, const QModelIndex& game, u64 program_id,
+                      const std::string& path);
+    void OnCompatibilityResolved(const CompatibilityCatalog::LookupResult& result);
+    void ClearCompatibilityBadges();
 
     void RetranslateUI();
 
@@ -302,6 +313,8 @@ private:
     /// Lookups wait on the network: their own threads keep them from holding up a library scan
     /// on the global pool.
     QThreadPool artwork_pool;
+    /// Session-only compatibility catalog lookups; disabled until the opt-in setting is on.
+    CompatibilityCatalog::Client* compatibility_catalog = nullptr;
 };
 
 class GameListPlaceholder : public QWidget {

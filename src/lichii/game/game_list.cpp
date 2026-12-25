@@ -72,6 +72,41 @@
 namespace {
 // A few at a time keeps SteamGridDB happy and the scan of a large library short.
 constexpr int MaxParallelLookups = 2;
+
+void VisitGameItems(const QStandardItem* parent,
+                    const std::function<void(QStandardItem*)>& visit) {
+    if (parent == nullptr) {
+        return;
+    }
+    for (int row = 0; row < parent->rowCount(); ++row) {
+        QStandardItem* item = parent->child(row);
+        if (item->data(GameListItem::TypeRole).value<GameListItemType>() ==
+            GameListItemType::Game) {
+            visit(item);
+        } else {
+            VisitGameItems(item, visit);
+        }
+    }
+}
+
+bool SetCompatibilityBadge(QStandardItem* item, bool matched,
+                           const CompatibilityCatalog::Game& game) {
+    const int role = GameListItemPath::CompatibilityRole;
+    if (!matched) {
+        if (item->data(role).isValid()) {
+            item->setData(QVariant{}, role);
+            return true;
+        }
+        return false;
+    }
+    const auto current = item->data(role).value<CompatibilityCatalog::Game>();
+    if (current.slug != game.slug || current.status != game.status ||
+        current.sgdb_id != game.sgdb_id) {
+        item->setData(QVariant::fromValue(game), role);
+        return true;
+    }
+    return false;
+}
 } // namespace
 
 class GameListViewModel final : public QSortFilterProxyModel {
@@ -195,6 +230,13 @@ GameList::GameList(FileSys::VirtualFilesystem vfs_, FileSys::ManualContentProvid
     item_model = new GameListModel(vfs, provider, play_time_manager, system, this);
     item_model->SetFlat(true);
     library_model = new GameListViewModel(item_model, this);
+
+    qRegisterMetaType<CompatibilityCatalog::Game>();
+    compatibility_catalog = new CompatibilityCatalog::Client(this);
+    connect(compatibility_catalog, &CompatibilityCatalog::Client::Resolved, this,
+            [this](const CompatibilityCatalog::LookupResult& result) {
+                OnCompatibilityResolved(result);
+            });
 
     SetupViews();
 
@@ -455,7 +497,8 @@ void GameList::ShowSelectedGameMenu(const QPoint& position) {
     }
     menu.setTitle(tr("Game actions"));
     menu.setProperty("spotlightSubtitle", subtitle);
-    AddGamePopup(menu, program_id, game.data(GameListItemPath::FullPathRole).toString().toStdString());
+    AddGamePopup(menu, game, program_id,
+                 game.data(GameListItemPath::FullPathRole).toString().toStdString());
     menu.exec(position);
 }
 
@@ -687,8 +730,67 @@ void GameList::UpdateConsoleBadges() {
     carousel_view->SetConsoleBadges(shown);
 }
 
+void GameList::UpdateCompatibilityBadges() {
+    const bool enabled = UISettings::values.show_compatibility_badges.GetValue();
+    if (!enabled) {
+        if (compatibility_catalog->IsEnabled()) {
+            compatibility_catalog->SetEnabled(false);
+            ClearCompatibilityBadges();
+        }
+        return;
+    }
+    if (!compatibility_catalog->IsEnabled()) {
+        compatibility_catalog->SetEnabled(true);
+    }
+    VisitGameItems(item_model->invisibleRootItem(), [this](QStandardItem* item) {
+        const QString title = item->data(GameListItemPath::TitleRole).toString();
+        const QString key = CompatibilityCatalog::NormalizeTitle(title);
+        if (key.isEmpty()) {
+            SetCompatibilityBadge(item, false, {});
+            return;
+        }
+        bool matched = false;
+        CompatibilityCatalog::Game game;
+        if (compatibility_catalog->LookupCached(key, &matched, &game)) {
+            SetCompatibilityBadge(item, matched, game);
+        } else {
+            compatibility_catalog->Resolve(title);
+        }
+    });
+}
+
+void GameList::ClearCompatibilityBadges() {
+    VisitGameItems(item_model->invisibleRootItem(), [](QStandardItem* item) {
+        SetCompatibilityBadge(item, false, {});
+    });
+    tree_view->viewport()->update();
+    grid_view->viewport()->update();
+    carousel_view->viewport()->update();
+}
+
+void GameList::OnCompatibilityResolved(const CompatibilityCatalog::LookupResult& result) {
+    if (!compatibility_catalog->IsEnabled() ||
+        !UISettings::values.show_compatibility_badges.GetValue()) {
+        return;
+    }
+    bool changed = false;
+    VisitGameItems(item_model->invisibleRootItem(), [&](QStandardItem* item) {
+        const QString title = item->data(GameListItemPath::TitleRole).toString();
+        if (CompatibilityCatalog::NormalizeTitle(title) != result.key) {
+            return;
+        }
+        changed |= SetCompatibilityBadge(item, result.valid && result.matched, result.game);
+    });
+    if (changed) {
+        tree_view->viewport()->update();
+        grid_view->viewport()->update();
+        carousel_view->viewport()->update();
+    }
+}
+
 void GameList::ApplyFilter() {
     UpdateConsoleBadges();
+    UpdateCompatibilityBadges();
     library_model->SetFilter(filter_text, platform);
     UpdateLibrary();
 }
@@ -1151,7 +1253,8 @@ void GameList::SetInstallAction(QAction* action) {
     install_action = action;
 }
 
-void GameList::AddGamePopup(Spotlight::Menu& context_menu, u64 program_id, const std::string& path) {
+void GameList::AddGamePopup(Spotlight::Menu& context_menu, const QModelIndex& game,
+                            u64 program_id, const std::string& path) {
     const auto group = [](Spotlight::Menu& parent, const QString& label, QStringView icon,
                           const QColor& color = Spotlight::Color::MenuInk()) {
         return parent.AddSubmenu(Spotlight::Icon(icon, color, 16), label);
