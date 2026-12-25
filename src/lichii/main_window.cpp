@@ -2592,7 +2592,6 @@ void MainWindow::ConnectWidgetEvents() {
 }
 
 void MainWindow::ConnectMenuEvents() {
-    // Keep menu actions available when the menu bar or render window is hidden.
     const auto connect_menu = [&]<typename Fn>(QAction* action, const Fn& event_fn) {
         connect(action, &QAction::triggered, this, event_fn);
         // Add actions to this window so that hiding menus in fullscreen won't disable them
