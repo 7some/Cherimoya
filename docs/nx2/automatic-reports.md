@@ -19,14 +19,14 @@ Only published builds report (`BugReports::CanReportAutomatically`): the address
 
 ## How it goes
 
-1. `Common::CrashRecord` keeps one line about the session in memory: the report without its failure.
+1. `Common::CrashRecord` keeps one line about the session in memory: the report without its failure, plus the game file for recovery. This happens whenever a game loads or runs, even when automatic reports are off, so that the next start can offer recovery. The game file stays on this PC and is never put in a report.
 2. A failing process writes that line and the failure to `bug-reports/crashes/crash-<process>.txt`. It allocates nothing and takes no lock of Cherimoya's. On Linux it is written from a signal handler, which is installed at every start and before the CPU backends install theirs, on Windows by `Common::Windows::InstallCrashHandler`.
-3. The next start turns each record into a report (`BugReports::ReadCrashRecord`) and shows a card, one at a time, that gives the player 8 seconds to stop it. If Cherimoya closes before that, the record stays for the next start.
-4. The record is deleted, and the report goes through the queue that also sends Ctrl+F12 reports to `POST /v1/auto-reports` ([UPLOAD-API.md](../../tools/bug-reports-server/UPLOAD-API.md)). When the first try fails, the card says that the report is saved for later. The queue goes on trying, also at the next start.
+3. The next start turns each record into a card (`BugReports::ReadCrashRecord`), one at a time. With automatic reports on, the card gives the player 8 seconds to stop the report; if Cherimoya closes before that, the record stays for the next start. The card always offers **Launch in safe mode** and, when no game is running, **Reset game settings**, even when automatic reports are off or automatic reporting is unavailable.
+4. With automatic reports on and the time not stopped, the record is deleted and the report goes through the queue that also sends Ctrl+F12 reports to `POST /v1/auto-reports` ([UPLOAD-API.md](../../tools/bug-reports-server/UPLOAD-API.md)). When the first try fails, the card says that the report is saved for later. The queue goes on trying, also at the next start. With automatic reports off, the record is deleted when its recovery card is shown.
 
-A failed launch leaves no record: its card appears when the player closes the error message. If Cherimoya closes within the 8 seconds, it isn't reported.
+A failed launch leaves no record: its recovery card appears when the player closes the error message, and with automatic reports on it gives the same 8 seconds to stop the report. If Cherimoya closes within the 8 seconds, it isn't reported. The card offers safe mode and, because no game is running, Reset game settings.
 
-The same failure in the same build and game is sent once a day. Deleting its report allows it again. A no in Settings deletes the records and drops what is still waiting.
+The same failure in the same build and game is sent once a day. Deleting its report allows it again. A no in Settings stops automatic sending and drops what is still waiting, but keeps local crash records and recovery cards; they are removed when shown or acted on.
 
 ## Keeping it anonymous
 
@@ -66,9 +66,15 @@ The log lines start with `Freeze check:`
 - `then the game was paused or closed` after it means that the player gave up.
 - `then it went on` alone is a wait of over 5 s that was not long enough. These show how much room the limits leave.
 
-The player sees a card once in a session: the game looks stuck, with a button for the Ctrl+F12 report. It is replaced when the game goes on.
+The player sees a card once in a session: the game looks stuck, with a button for the Ctrl+F12 report and **Launch in safe mode**. It is replaced when the game goes on.
 
 Not told apart yet: a debugger that holds the game, and a game that shows a still picture without presenting it again. Android has no watch.
+
+## Safe mode recovery
+
+**Launch in safe mode** in a game's context menu starts the game without mods, per-game overrides, custom shaders and GPU layer settings. It does not save those temporary changes: per-game configuration is not loaded or written, the global configuration is not written while safe mode is active, mods/cheats and LayeredFS are skipped, post-processing is cleared for the session and implicit Vulkan layers are disabled through a process-local `VK_LOADER_LAYERS_DISABLE` token. Official updates and DLC still load. The temporary state is restored when emulation stops or the launch fails.
+
+**Reset game settings** removes the game's `custom/<title>.ini` (or the file-named configuration for homebrew) after confirmation, returning it to global settings.
 
 ## Trying it
 

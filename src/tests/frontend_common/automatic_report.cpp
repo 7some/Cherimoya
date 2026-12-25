@@ -186,3 +186,19 @@ TEST_CASE("The same failure is told from another", "[frontend_common][automatic_
     CHECK_FALSE(BugReports::SameFailure(a.body, BugReports::LaunchFailure(Facts(), "memory").body));
     CHECK_FALSE(BugReports::SameFailure(a.body, BugReports::LaunchFailure(other, "video_core").body));
 }
+
+TEST_CASE("A crash record keeps the game file for recovery, but no report does",
+          "[frontend_common][automatic_report]") {
+    const std::string path = "D:/Games/Lychee Kart.nsp";
+    const std::string record =
+        "lichii-crash-record 1\ncontext " + BugReports::SessionContext(Facts(), path) +
+        "\nkind crash\ncode SIGSEGV\nwhere \nthread main\nframe lichii 0x10\nend\n";
+    const auto crash = BugReports::ReadCrashRecord(record);
+    REQUIRE(crash);
+    CHECK(crash->path == path);
+    CHECK(crash->body.dump().find("Lychee Kart.nsp") == std::string::npos);
+
+    const auto launch = BugReports::LaunchFailure(Facts(), "video_core", path);
+    CHECK(launch.path == path);
+    CHECK(launch.body.dump().find("Lychee Kart.nsp") == std::string::npos);
+}

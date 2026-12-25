@@ -381,9 +381,12 @@ bool WatchesForFreezes() {
     return Channel() != "stable";
 }
 
-std::string SessionContext(const SessionFacts& facts) {
-    return json{{"title", facts.game_title}, {"report", Report(facts)}}.dump(
-        -1, ' ', true, json::error_handler_t::replace);
+std::string SessionContext(const SessionFacts& facts, std::string_view game_path) {
+    json context{{"title", facts.game_title}, {"report", Report(facts)}};
+    if (!game_path.empty()) {
+        context["path"] = std::string(game_path);
+    }
+    return context.dump(-1, ' ', true, json::error_handler_t::replace);
 }
 
 std::optional<AutomaticReport> ReadCrashRecord(std::string_view record) {
@@ -414,6 +417,10 @@ std::optional<AutomaticReport> ReadCrashRecord(std::string_view record) {
             }
             report.body = *body;
             report.title = *title;
+            if (const auto path = context.find("path");
+                path != context.end() && path->is_string()) {
+                report.path = *path;
+            }
         } else if (key == "kind") {
             kind = value;
         } else if (key == "code") {
@@ -444,8 +451,10 @@ std::optional<AutomaticReport> ReadCrashRecord(std::string_view record) {
     return report;
 }
 
-AutomaticReport LaunchFailure(const SessionFacts& facts, std::string_view reason) {
-    AutomaticReport report{.title = facts.game_title, .body = Report(facts)};
+AutomaticReport LaunchFailure(const SessionFacts& facts, std::string_view reason,
+                              std::string_view game_path) {
+    AutomaticReport report{.title = facts.game_title, .body = Report(facts),
+                           .path = std::string(game_path)};
     report.body["kind"] = "launch_failed";
     report.body["failure"]["code"] = std::string{reason};
     return report;

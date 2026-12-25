@@ -47,17 +47,21 @@ struct AutomaticReport {
     std::string title;
     /// Everything that is sent
     nlohmann::json body;
+    /// The game file for recovery cards. Kept on this PC only, never part of the report.
+    std::string path;
 };
 
 /// What the next start has to know about this session, for Common::CrashRecord::SetContext.
-std::string SessionContext(const SessionFacts& facts);
+/// The path is local recovery information and is never sent.
+std::string SessionContext(const SessionFacts& facts, std::string_view game_path = {});
 
 /// The report of a crash record, or nothing when it has no usable one.
 std::optional<AutomaticReport> ReadCrashRecord(std::string_view record);
 
 /// The report of a game that did not start. The reason is video_core, memory, system_files,
 /// shared_font or unknown.
-AutomaticReport LaunchFailure(const SessionFacts& facts, std::string_view reason);
+AutomaticReport LaunchFailure(const SessionFacts& facts, std::string_view reason,
+                              std::string_view game_path = {});
 
 /// The crash records in a folder, newest first.
 std::vector<std::filesystem::path> CrashRecords(const std::filesystem::path& directory);

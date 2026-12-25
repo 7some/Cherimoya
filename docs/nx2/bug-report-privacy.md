@@ -16,6 +16,8 @@ It holds:
 
 It never holds your name, your PC's user name, file paths, screenshots, logs, save files or accounts, and it has no ID of you or your PC.
 
+A small crash record stays on your PC for the next start to offer recovery even when automatic reports are off. It can keep the game's title and file path for **Launch in safe mode** and **Reset game settings**; that path is never part of an automatic report. Turning automatic reports off stops sending and removes waiting automatic reports, but keeps local crash records until their recovery card is shown.
+
 You can read and delete each one that was sent in **Settings → Diagnostics → Bug reports**. Cherimoya keeps the last 50 reports there.
 
 The rest of this page is about the reports you make yourself, except where it says all reports.
