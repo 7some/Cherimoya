@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 Cherimoya Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/ingame_menu.h"
 
 #include <algorithm>
@@ -189,10 +190,10 @@ private:
     QList<QLayoutItem*> items;
 };
 
-class HoverButton : public QAbstractButton {
+class HoverButton : public ActivationButton {
 public:
     explicit HoverButton(QWidget* parent, int design_height = 0, int design_width = 0)
-        : QAbstractButton(parent) {
+        : ActivationButton(parent) {
         setCursor(Qt::PointingHandCursor);
         setFocusPolicy(Qt::TabFocus);
         const auto resize_button = [this, design_height, design_width](qreal factor) {
@@ -804,11 +805,11 @@ protected:
     }
 };
 
-class ChoiceButton final : public QAbstractButton {
+class ChoiceButton final : public ActivationButton {
 public:
     enum class Kind { Action, Radio, Check, Back, Gear };
     ChoiceButton(const QString& name, Kind kind_, int pixels, QWidget* parent)
-        : QAbstractButton(parent), kind(kind_) {
+        : ActivationButton(parent), kind(kind_) {
         setText(name);
         setAccessibleName(kind == Kind::Back ? InGameMenu::tr("Back") : name);
         setFont(Font(pixels));
