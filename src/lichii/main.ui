@@ -451,6 +451,9 @@
    <property name="text">
     <string>Open &amp;Mods Page</string>
    </property>
+   <property name="toolTip">
+    <string>Open the mod archive in your browser</string>
+   </property>
   </action>
   <action name="action_Open_UserHandbook">
    <property name="text">
