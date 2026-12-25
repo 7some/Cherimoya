@@ -8,7 +8,7 @@
 <h2 align="center">⚠️ Cherimoya has no official website ⚠️</h2>
 
 > [!CAUTION]
-> **Cherimoya has no official website.** The only site run by this project is the **game compatibility website, [placeholder.net](https://placeholder.net)**, for compatibility reports. Download Cherimoya **only** from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Any other "Cherimoya" website or download **(such as cherimoya.com, cherimoya.net, cherimoya.org, cherimoya.de, cherimoya.ru, or cherimoya.xyz)** is not ours and may possibly contain malware.
+> **Cherimoya has no official website.** The only site run by this project is the **game compatibility website, [placeholder.net](https://placeholder.net)**, for compatibility reports. Download Cherimoya **only** from this repository's [releases page](https://github.com/7some/Cherimoya/releases). Any other "Cherimoya" website or download **(such as cherimoya.com, cherimoya.net, cherimoya.org, cherimoya.de, cherimoya.ru, or cherimoya.xyz)** is not ours and could contain malware.
 
 <p align="center">
   <img src="dist/branding/cherimoya_logo.png" alt="Cherimoya" width="600">
