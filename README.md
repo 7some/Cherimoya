@@ -40,7 +40,7 @@ During the first non-portable GUI launch, Cherimoya offers to import Eden and ot
 
 ## Compatibility and issue reports
 
-Compatibility and performance vary by game, hardware, and driver. Rendering errors, stutters and crashes remain possible. Passing automated tests does not establish that a game renders correctly, and this project makes no universal frame-rate guarantee.
+Compatibility and performance vary by game, hardware and driver. Rendering errors, stutters and crashes remain possible. Passing automated tests does not establish that a game renders correctly, and this project makes no universal frame-rate guarantee.
 
 Browse [community compatibility reports](https://lichii.zortos.me/reports) for results with each player's build and setup.
 
