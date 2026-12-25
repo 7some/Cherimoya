@@ -102,6 +102,6 @@ Send each coin on its matching network. Coins sent on the wrong network *can not
 
 ## Credits and license
 
-Cherimoya inherits the work of the Eglantine, Eden, yuzu and Sudachi projects and their contributors, including Eglantine's original developer Camille LaVey. Upstream attribution and third-party license obligations continue to apply.
+Cherimoya inherits the work of the Lichii, Eglantine, Eden, yuzu and Sudachi projects and their contributors, including Eglantine's original developer Camille LaVey. Upstream attribution and third-party license obligations continue to apply.
 
 See [LICENSE.txt](LICENSE.txt) and the source files for applicable license terms.
