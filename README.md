@@ -62,10 +62,6 @@ See the [build guide](docs/Build.md), [user documentation](docs/user/README.md) 
 
 Keep changes focused and distinguish code-level checks from actual gameplay testing.
 
-## Artwork
-Art created by YOB (yobslab)
-The supplied Cherimoya logo, icon and library artwork are in [dist/branding](dist/branding). Windows, Linux and macOS icon resources are generated from that artwork by [Generate-CherimoyaIcons.ps1](tools/Generate-CherimoyaIcons.ps1).
-
 ## Support Cherimoya
 
 Cherimoya is free and stays free. If you want to help, you can donate in crypto. Donations help pay for the AI tools and build machines used to develop this open-source project faster.
