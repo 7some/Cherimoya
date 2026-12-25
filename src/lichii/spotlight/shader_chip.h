@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QAbstractButton>
+#include "lichii/activation_button.h"
 
 class QLabel;
 
@@ -12,7 +13,7 @@ namespace Spotlight {
 class ToggleSwitch;
 
 /// The bottom bar's "Shaders 12" chip and its popover.
-class ShaderChip final : public QAbstractButton {
+class ShaderChip final : public ActivationButton {
     Q_OBJECT
 
 public:

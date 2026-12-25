@@ -97,7 +97,7 @@ QLabel* Label(const QString& text, const QFont& font, const QColor& color, QWidg
 
 } // namespace
 
-ShaderChip::ShaderChip(QWidget* parent) : QAbstractButton(parent), popup(new ShaderPopover(this)) {
+ShaderChip::ShaderChip(QWidget* parent) : ActivationButton(parent), popup(new ShaderPopover(this)) {
     setFont(Font(12, 700));
     setFixedHeight(26);
     setCursor(Qt::PointingHandCursor);
