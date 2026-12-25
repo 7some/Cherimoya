@@ -9687,6 +9687,7 @@ void MainWindow::UpdateMenuIcons() {
         Spotlight::Icon(u"arrow-square-out", Spotlight::Color::MenuInk, 16));
 }
 
+// Applies the selected palette, font and stylesheet to the application.
 void MainWindow::UpdateUITheme() {
     const bool light = UISettings::values.theme == Spotlight::LightTheme;
     Spotlight::SetLight(light);
