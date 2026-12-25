@@ -8,7 +8,7 @@ Review the editable experience and setup tabs, then the public JSON preview. Bui
 
 Both confirmations start unchecked and reset after an edit or submission attempt. The player must affirm them and press **Submit report**. There is no account or embedded secret. Names, handles, report text, hardware and settings are public. The server sees the client's IP address and uses it for rate limiting. Logs and files are never read or uploaded by this feature.
 
-**Clear draft** clears editable content and catalog confirmation. Cancel aborts an outstanding search or stops waiting for a submission. Cancellation cannot retract data already received by the server. After an uncertain response, an explicit retry of an unchanged draft uses the same UUID and body. There are no automatic retries. Closing the dialog discards that identity, so check for an accepted report before starting another draft.
+**Clear draft** clears editable content and catalog confirmation. Cancel aborts an outstanding search or stops waiting for a submission. Cancellation cannot withdraw data the server already received. After an uncertain response, an explicit retry of an unchanged draft uses the same UUID and body. There are no automatic retries. Closing the dialog discards that identity, so check for an accepted report before starting another draft.
 
 ## Compatibility badges
 
