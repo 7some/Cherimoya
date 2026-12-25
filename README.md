@@ -18,7 +18,7 @@
 
 [![Total downloads](https://img.shields.io/github/downloads/7some/Cherimoya/total)](https://github.com/7some/Cherimoya/releases) [![Latest release downloads](https://img.shields.io/github/downloads/7some/Cherimoya/latest/total)](https://github.com/7some/Cherimoya/releases) [![Latest release](https://img.shields.io/github/v/release/7some/Cherimoya)](https://github.com/7some/Cherimoya/releases)
 
-Cherimoya is an experimental, open-source Nintendo Switch and Switch 2 emulator written in C++, Kotlin, and Python. It builds on Eglantine, Eden, yuzu and Sudachi, preserving their contributions while developing this fork's game compatibility and renderer fixes.
+Cherimoya is an experimental, open-source Nintendo Switch and Switch 2 emulator written in C++, Kotlin, and Python. It builds on Eglantine, Eden, Yuzu and Sudachi, preserving their contributions while developing this fork's game compatibility and renderer fixes.
 
 This is an independent fork, not an official release of those upstream projects. Cherimoya is not affiliated with Nintendo Co., Ltd.
 
