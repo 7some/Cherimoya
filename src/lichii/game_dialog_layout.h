@@ -12,6 +12,7 @@
 #include <QTextLayout>
 #include <QVBoxLayout>
 
+#include "lichii/activation_button.h"
 #include "lichii/spotlight/big_picture.h"
 #include "lichii/spotlight/dialog.h"
 #include "lichii/spotlight/theme.h"
@@ -157,11 +158,11 @@ private:
     QSize available;
 };
 
-class GameDialogChoice final : public QAbstractButton {
+class GameDialogChoice final : public ActivationButton {
 public:
     GameDialogChoice(const GameDialogLayout& metrics, const QString& title, const QString& detail,
                      QWidget* parent)
-        : QAbstractButton(parent), inset{metrics.Px(17, metrics.phone ? 12 : 11)},
+        : ActivationButton(parent), inset{metrics.Px(17, metrics.phone ? 12 : 11)},
           diameter{metrics.Px(30, metrics.phone ? 22 : 20)} {
         setCheckable(true);
         setAccessibleName(title);
