@@ -55,12 +55,14 @@ public:
     /// Cherimoya is closing. Waits for a report being written, which is sent at the next start.
     void Close();
 
-    /// The player's answer. False also drops what is still to be sent and the crash records.
+    /// The player's answer. False stops automatic sending and drops what is waiting to be sent,
+    /// while local crash records stay for their recovery cards.
     void SetAutomatic(bool on);
     /// The game that starts or runs.
-    void SetGame(u64 program_id, std::string title, std::string version, std::string gpu = {});
+    void SetGame(u64 program_id, std::string title, std::string version, std::string gpu = {},
+                 std::string game_path = {});
     void ClearGame();
-    /// Reports the crashes of earlier sessions. Does nothing with automatic reports off.
+    /// Reads the crashes of earlier sessions and offers recovery, and reports them when enabled.
     void ReportCrashes();
     /// Reports that the game of SetGame did not start, for a reason LaunchFailure knows.
     void ReportLaunchFailure(std::string_view reason);
@@ -76,8 +78,16 @@ public:
 signals:
     void UpdateRequested();
     void SeeReportsRequested();
+    void SafeModeRequested(u64 program_id, const QString& title, const QString& game_path);
+    void ResetGameSettingsRequested(u64 program_id, const QString& title,
+                                    const QString& game_path);
 
 private:
+    struct RecoveryTarget {
+        u64 program_id{};
+        QString title;
+        QString game_path;
+    };
     struct ManualReport {
         std::shared_ptr<std::atomic<bool>> stop;
         /// The player cancelled it on the card
@@ -106,6 +116,8 @@ private:
     struct Pending {
         BugReports::AutomaticReport report;
         std::filesystem::path record;
+        RecoveryTarget target;
+        bool automatic_report{true};
     };
     /// The automatic report on the card
     struct Shown : Pending {
@@ -130,6 +142,8 @@ private:
     void SeeReport(const QString& id);
     /// Says that the game looks stuck, once in a session. Only the log keeps what was measured.
     void OnFreeze(const Core::Nx2Debug::FreezeWatch::Notice& notice);
+    void SetCardTarget(const RecoveryTarget& target);
+    RecoveryTarget TargetForReport(const BugReports::AutomaticReport& source) const;
 
     Core::System& system;
     QWidget* area;
@@ -155,6 +169,8 @@ private:
 
     bool automatic{};
     BugReports::SessionFacts facts;
+    RecoveryTarget game_target;
+    RecoveryTarget card_target;
     std::deque<Pending> pending;
     std::shared_ptr<Shown> shown;
     /// Runs while a report counts down or waits for the card

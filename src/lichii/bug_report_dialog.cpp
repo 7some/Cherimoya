@@ -422,6 +422,26 @@ BugReportCard::BugReportCard(QWidget* area_, QWidget* parent)
     id_row = new IdRow;
     column->addWidget(id_row);
 
+    recovery = new QWidget;
+    ClearBackground(recovery);
+    auto* const recovery_row = new QHBoxLayout(recovery);
+    recovery_row->setSpacing(10);
+    const auto recovery_button = [&](const QString& label, const QString& name,
+                                     PillButton::Kind look) {
+        auto* const made = new PillButton(label, name, look, 36);
+        made->setFocusPolicy(Qt::NoFocus);
+        recovery_row->addWidget(made);
+        return made;
+    };
+    safe_mode = recovery_button(tr("Launch in safe mode"), QStringLiteral("shield-check"),
+                                PillButton::Kind::Accent);
+    reset_settings = recovery_button(tr("Reset game settings"),
+                                     QStringLiteral("arrow-counter-clockwise"),
+                                     PillButton::Kind::Control);
+    recovery_row->addStretch();
+    recovery->hide();
+    column->addWidget(recovery);
+
     actions = new QWidget;
     ClearBackground(actions);
     auto* const row = new QHBoxLayout(actions);
@@ -454,6 +474,8 @@ BugReportCard::BugReportCard(QWidget* area_, QWidget* parent)
     });
     connect(still_happens, &QAbstractButton::clicked, this, &BugReportCard::StillHappensRequested);
     connect(see_reports, &QAbstractButton::clicked, this, &BugReportCard::SeeReportsRequested);
+    connect(safe_mode, &QAbstractButton::clicked, this, &BugReportCard::SafeModeRequested);
+    connect(reset_settings, &QAbstractButton::clicked, this, &BugReportCard::ResetSettingsRequested);
     connect(retry, &QAbstractButton::clicked, this, &BugReportCard::RetryRequested);
     connect(open_folder, &QAbstractButton::clicked, this, &BugReportCard::OpenFolderRequested);
     connect(view, &QAbstractButton::clicked, this, &BugReportCard::ViewRequested);
@@ -467,7 +489,8 @@ void BugReportCard::ApplyScale() {
     scale =
         Spotlight::IsBigPictureActive() ? Spotlight::GameOverlayScale(area->window()->size()) : 1.0;
     const auto px = [this](int size) { return qRound(size * scale); };
-    setFixedWidth(px(kind == Kind::Fixed && fixes ? WideCardWidth : CardWidth) + CardShadow.left() +
+    const bool wide = (kind == Kind::Fixed && fixes) || !recovery->isHidden();
+    setFixedWidth(px(wide ? WideCardWidth : CardWidth) + CardShadow.left() +
                   CardShadow.right());
     layout()->setContentsMargins(CardShadow +
                                  QMargins{px(Padding), px(Padding), px(Padding), px(Padding)});
@@ -477,10 +500,30 @@ void BugReportCard::ApplyScale() {
     close->SetDiameter(px(28));
     track->setFixedHeight(px(6));
     id_row->ApplyScale(scale);
-    actions->layout()->setContentsMargins(0, px(14), 0, 0);
-    for (auto* const pill :
-         {retry, open_folder, view, report, cancel, still_happens, see_reports}) {
+    recovery->layout()->setContentsMargins(0, px(14), 0, 0);
+    actions->layout()->setContentsMargins(0, px(!recovery->isHidden() ? 10 : 14), 0, 0);
+    for (auto* const pill : {retry, open_folder, view, report, cancel, still_happens, see_reports,
+                             safe_mode, reset_settings}) {
         pill->SetButtonHeight(px(36), scale > 1.0 ? px(14) : 0);
+    }
+}
+
+void BugReportCard::UpdateRecoveryVisibility() {
+    const bool available = kind == Kind::Recovery || kind == Kind::Reporting ||
+                           kind == Kind::Reported || kind == Kind::Stuck ||
+                           kind == Kind::MovesAgain;
+    safe_mode->setVisible(available && recovery_safe_mode);
+    reset_settings->setVisible(available && recovery_reset);
+    recovery->setVisible(!safe_mode->isHidden() || !reset_settings->isHidden());
+}
+
+void BugReportCard::SetRecoveryActions(bool can_safe_mode, bool can_reset) {
+    recovery_safe_mode = can_safe_mode;
+    recovery_reset = can_reset;
+    UpdateRecoveryVisibility();
+    ApplyScale();
+    if (isVisible()) {
+        Fit();
     }
 }
 
@@ -490,6 +533,7 @@ void BugReportCard::Present(Kind next, const QString& heading, const QString& bo
     if (kind != Kind::Fixed && fixes) {
         std::exchange(fixes, nullptr)->deleteLater();
     }
+    UpdateRecoveryVisibility();
     ApplyScale();
     const auto px = [this](int size) { return qRound(size * scale); };
     const auto [icon_name, tint] = [this]() -> std::pair<QStringView, QColor> {
@@ -509,6 +553,7 @@ void BugReportCard::Present(Kind next, const QString& heading, const QString& bo
         case Kind::MovesAgain:
             return {u"play-fill", Color::Success()};
         case Kind::Failed:
+        case Kind::Recovery:
             return {u"warning-circle", Color::Warning()};
         case Kind::Cancelled:
             return {u"x", Color::TextSoft()};
@@ -538,11 +583,12 @@ void BugReportCard::Present(Kind next, const QString& heading, const QString& bo
     see_reports->setVisible(kind == Kind::Fixed || kind == Kind::Thanks);
     actions->setVisible(!see_reports->isHidden() || !open_folder->isHidden() || !view->isHidden() ||
                         !report->isHidden() || !cancel->isHidden());
+    const bool persistent = kind == Kind::Preparing || kind == Kind::Sending ||
+                            kind == Kind::Failed || kind == Kind::Reporting ||
+                            kind == Kind::Stuck || kind == Kind::Fixed || kind == Kind::Thanks ||
+                            kind == Kind::Recovery;
     // A controller can't reach the card, so nothing may stay over the game in Big Picture.
-    if ((kind != Kind::Preparing && kind != Kind::Sending && kind != Kind::Failed &&
-         kind != Kind::Reporting && kind != Kind::Stuck && kind != Kind::Fixed &&
-         kind != Kind::Thanks) ||
-        Spotlight::IsBigPictureActive()) {
+    if (!persistent || Spotlight::IsBigPictureActive()) {
         hide_timer.start();
     } else {
         hide_timer.stop();
@@ -626,6 +672,12 @@ void BugReportCard::ShowReported(const QString& what_was_reported, const QString
 
 void BugReportCard::ShowStuck(const QString& heading, const QString& body) {
     Present(Kind::Stuck, heading, body, {});
+    Fit();
+    show();
+}
+
+void BugReportCard::ShowRecovery(const QString& heading, const QString& body) {
+    Present(Kind::Recovery, heading, body, {});
     Fit();
     show();
 }

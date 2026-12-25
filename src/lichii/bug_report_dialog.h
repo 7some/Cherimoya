@@ -110,6 +110,8 @@ public:
     void ShowFixed(ReportNews& news, const std::vector<BugReports::SentReport>& reports);
     void ShowThanks(const QString& body);
     bool IsAboutFixes() const;
+    void ShowRecovery(const QString& heading, const QString& body);
+    void SetRecoveryActions(bool safe_mode, bool reset);
 
 signals:
     void CancelRequested();
@@ -120,6 +122,8 @@ signals:
     void FixedClosed();
     void StillHappensRequested();
     void SeeReportsRequested();
+    void SafeModeRequested();
+    void ResetSettingsRequested();
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -142,11 +146,13 @@ private:
         MovesAgain,
         Fixed,
         Thanks,
+        Recovery,
     };
 
     void Present(Kind kind, const QString& title, const QString& text, const QString& id);
     void ApplyScale();
     void Fit();
+    void UpdateRecoveryVisibility();
 
     QWidget* area;
     Kind kind{Kind::Preparing};
@@ -162,11 +168,16 @@ private:
     QLabel* text{};
     IdRow* id_row{};
     QWidget* actions{};
+    QWidget* recovery{};
     Spotlight::PillButton* retry{};
     Spotlight::PillButton* open_folder{};
     Spotlight::PillButton* view{};
     Spotlight::PillButton* report{};
     Spotlight::PillButton* cancel{};
+    Spotlight::PillButton* safe_mode{};
+    Spotlight::PillButton* reset_settings{};
+    bool recovery_safe_mode{};
+    bool recovery_reset{};
     /// For several fixes
     QWidget* fixes{};
     Spotlight::PillButton* still_happens{};

@@ -34,6 +34,7 @@
 #include <QTextLayout>
 #include "common/settings.h"
 #include "core/core.h"
+#include "frontend_common/config.h"
 #include "frontend_common/profile_import.h"
 #include "hid_core/frontend/emulated_controller.h"
 #include "hid_core/hid_core.h"
@@ -608,6 +609,82 @@ private slots:
         {
             QtConfig reloaded;
             QCOMPARE(UISettings::values.show_fullscreen_hint.GetValue(), false);
+        }
+    }
+
+    void SafeModeRecoveryCardAndConfigGuards() {
+        QWidget area;
+        area.resize(900, 600);
+        QWidget window;
+        BugReportCard card(&area, &window);
+        QSignalSpy safe_mode(&card, &BugReportCard::SafeModeRequested);
+        QSignalSpy reset(&card, &BugReportCard::ResetSettingsRequested);
+
+        card.SetRecoveryActions(true, true);
+        card.ShowRecovery(QStringLiteral("Lychee Kart crashed"),
+                          QStringLiteral("Try safe mode or reset its settings."));
+        QCoreApplication::processEvents();
+        auto* const safe_button = FindButton(card, QStringLiteral("Launch in safe mode"));
+        auto* const reset_button = FindButton(card, QStringLiteral("Reset game settings"));
+        QVERIFY(safe_button && reset_button);
+        safe_button->click();
+        reset_button->click();
+        QCOMPARE(safe_mode.count(), 1);
+        QCOMPARE(reset.count(), 1);
+
+        card.SetRecoveryActions(true, false);
+        card.ShowStuck(QStringLiteral("The game looks stuck"), QStringLiteral("Wait or close it."));
+        QCoreApplication::processEvents();
+        QVERIFY(FindButton(card, QStringLiteral("Launch in safe mode")));
+        QVERIFY(!FindButton(card, QStringLiteral("Reset game settings")));
+
+        card.ShowPreparing();
+        QCoreApplication::processEvents();
+        QVERIFY(!FindButton(card, QStringLiteral("Launch in safe mode")));
+        QVERIFY(!FindButton(card, QStringLiteral("Reset game settings")));
+        card.hide();
+
+        QTemporaryDir temp_dir;
+        QVERIFY(temp_dir.isValid());
+        const std::filesystem::path root{temp_dir.path().toStdU16String()};
+        const std::filesystem::path eden_dir = root / "eden";
+        const std::filesystem::path config_dir = root / "config";
+        QVERIFY(std::filesystem::create_directories(eden_dir));
+        QVERIFY(std::filesystem::create_directories(config_dir));
+        const auto orig_eden = Common::FS::GetEdenPath(Common::FS::EdenPath::EdenDir);
+        const auto orig_config = Common::FS::GetEdenPath(Common::FS::EdenPath::ConfigDir);
+        const bool orig_banner = UISettings::values.show_library_banner.GetValue();
+        const bool orig_safe = Settings::IsSafeMode();
+        SCOPE_EXIT {
+            Settings::SetSafeMode(orig_safe);
+            UISettings::values.show_library_banner.SetValue(orig_banner);
+            Common::FS::SetEdenPath(Common::FS::EdenPath::EdenDir, orig_eden);
+            Common::FS::SetEdenPath(Common::FS::EdenPath::ConfigDir, orig_config);
+        };
+        Common::FS::SetEdenPath(Common::FS::EdenPath::EdenDir, eden_dir);
+        Common::FS::SetEdenPath(Common::FS::EdenPath::ConfigDir, config_dir);
+        Common::FS::ProfileMigration::MarkFresh(FrontendCommon::ProfileImportStateDirectory());
+
+        Settings::SetSafeMode(false);
+        UISettings::values.show_library_banner.SetValue(true);
+        {
+            QtConfig config{"qt-config", Config::ConfigType::GlobalConfig};
+            config.SaveAllValues();
+        }
+
+        Settings::SetSafeMode(true);
+        {
+            QtConfig config{"qt-config", Config::ConfigType::GlobalConfig};
+            UISettings::values.show_library_banner.SetValue(false);
+            config.SaveAllValues();
+            QVERIFY(!config.SetAddonEnabled(0x0100000000000001ULL, "Update", false));
+            Config::SaveGameValue("0100000000000001", Settings::values.precache_shaders, "true");
+        }
+        QVERIFY(!std::filesystem::exists(config_dir / "custom" / "0100000000000001.ini"));
+        Settings::SetSafeMode(false);
+        {
+            QtConfig reloaded{"qt-config", Config::ConfigType::GlobalConfig};
+            QVERIFY(UISettings::values.show_library_banner.GetValue());
         }
     }
 

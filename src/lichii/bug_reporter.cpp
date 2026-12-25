@@ -8,6 +8,7 @@
 
 #include <QApplication>
 #include <QDesktopServices>
+#include <QFileInfo>
 #include <QImage>
 #include <QSysInfo>
 #include <QUrl>
@@ -54,6 +55,21 @@ QString WhatHappened(const BugReports::AutomaticReport& report) {
     return BugReporter::tr("%1 crashed").arg(game.isEmpty() ? QStringLiteral("Cherimoya") : game);
 }
 
+u64 ProgramIdFromReport(const BugReports::AutomaticReport& report) {
+    if (!report.body.contains("game")) {
+        return 0;
+    }
+    const auto& game = report.body["game"];
+    if (!game.is_object() || !game.contains("program_id") || !game["program_id"].is_string()) {
+        return 0;
+    }
+    try {
+        return std::stoull(game["program_id"].get<std::string>(), nullptr, 16);
+    } catch (...) {
+        return 0;
+    }
+}
+
 } // namespace
 
 BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_, bool automatic_,
@@ -73,6 +89,30 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
             QString::fromStdU16String(BugBundle::DefaultDirectory().generic_u16string())));
     });
     connect(card, &BugReportCard::ReportRequested, this, &BugReporter::Open);
+    const auto dismiss_card = [this] {
+        if (shown && shown->name.empty()) {
+            DropShown();
+        } else {
+            card->hide();
+        }
+    };
+    connect(card, &BugReportCard::SafeModeRequested, this, [this, dismiss_card] {
+        const auto target = card_target;
+        dismiss_card();
+        emit SafeModeRequested(target.program_id, target.title, target.game_path);
+    });
+    connect(card, &BugReportCard::ResetSettingsRequested, this, [this, dismiss_card] {
+        const auto target = card_target;
+        dismiss_card();
+        emit ResetGameSettingsRequested(target.program_id, target.title, target.game_path);
+    });
+    ticker.setInterval(1000);
+    connect(&ticker, &QTimer::timeout, this, &BugReporter::Tick);
+    connect(card, &BugReportCard::ViewRequested, this, &BugReporter::ViewAutomatic);
+    facts.system = QSysInfo::productType().toStdString();
+    facts.system_version = QSysInfo::productVersion().toStdString();
+    facts.kernel_version = QSysInfo::kernelVersion().toStdString();
+    Common::CrashRecord::InstallHandlers();
     if (BugReports::WatchesForFreezes()) {
         freeze_watch = std::make_unique<FreezeWatch>([this](const FreezeWatch::Notice& notice) {
             QMetaObject::invokeMethod(
@@ -129,15 +169,6 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
                                                   : tr("Cherimoya is telling us now.")) +
                          QLatin1Char(' ') + ReportText::HelpMore(*news));
     });
-    ticker.setInterval(1000);
-    connect(&ticker, &QTimer::timeout, this, &BugReporter::Tick);
-    connect(card, &BugReportCard::ViewRequested, this, &BugReporter::ViewAutomatic);
-    facts.system = QSysInfo::productType().toStdString();
-    facts.system_version = QSysInfo::productVersion().toStdString();
-    facts.kernel_version = QSysInfo::kernelVersion().toStdString();
-    if (BugReports::CanReportAutomatically()) {
-        Common::CrashRecord::InstallHandlers();
-    }
     SetAutomatic(automatic_);
 }
 
@@ -338,27 +369,43 @@ void BugReporter::OnWritten() {
 }
 
 void BugReporter::SetAutomatic(bool on) {
-    if (!queue || !BugReports::CanReportAutomatically()) {
+    const bool can_report = queue && BugReports::CanReportAutomatically();
+    if (!can_report) {
+        automatic = false;
         return;
     }
-    automatic = on;
     if (on) {
-        Common::CrashRecord::SetContext(BugReports::SessionContext(facts));
-        Common::CrashRecord::Enable(CrashDirectory());
+        automatic = true;
+        if (facts.in_game) {
+            Common::CrashRecord::SetContext(
+                BugReports::SessionContext(facts, game_target.game_path.toStdString()));
+            Common::CrashRecord::Enable(CrashDirectory());
+        }
         return;
     }
-    Common::CrashRecord::Disable();
-    std::error_code error;
-    std::filesystem::remove_all(CrashDirectory(), error);
+    automatic = false;
     queue->CancelAutomatic();
-    pending.clear();
+    for (auto& entry : pending) {
+        entry.automatic_report = false;
+    }
     if (shown) {
-        DropShown();
+        if (shown->name.empty()) {
+            Pending recovery = static_cast<const Pending&>(*shown);
+            recovery.automatic_report = false;
+            pending.push_front(std::move(recovery));
+            card->hide();
+            shown.reset();
+        } else {
+            DropShown();
+        }
+    }
+    if (!pending.empty()) {
+        ticker.start();
     }
 }
 
 void BugReporter::SetGame(u64 program_id, std::string title, std::string version,
-                          std::string gpu) {
+                          std::string gpu, std::string game_path) {
     facts.in_game = true;
     if (news && card->IsAboutFixes()) {
         // It is back when the game closes.
@@ -377,26 +424,48 @@ void BugReporter::SetGame(u64 program_id, std::string title, std::string version
         facts.gpu_driver = device.driver;
         facts.gpu_api = device.api_version;
     }
-    if (automatic) {
-        Common::CrashRecord::SetContext(BugReports::SessionContext(facts));
+    game_target.program_id = program_id;
+    game_target.title = QString::fromStdString(facts.game_title);
+    game_target.game_path = QString::fromStdString(game_path);
+    if (game_target.title.isEmpty() && !game_target.game_path.isEmpty()) {
+        game_target.title = QFileInfo(game_target.game_path).fileName();
     }
+    Common::CrashRecord::SetContext(
+        BugReports::SessionContext(facts, game_target.game_path.toStdString()));
+    Common::CrashRecord::Enable(CrashDirectory());
 }
 
 void BugReporter::ClearGame() {
-    SetGame(0, {}, {});
+    Common::CrashRecord::Disable();
     facts.in_game = false;
+    facts.program_id = 0;
+    facts.game_title.clear();
+    facts.game_version.clear();
+    facts.gpu.clear();
+    facts.gpu_driver.clear();
+    facts.gpu_api.clear();
+    game_target = {};
     if (fixed_waits) {
         ticker.start();
     }
-    if (automatic) {
-        Common::CrashRecord::SetContext(BugReports::SessionContext(facts));
-    }
+    Common::CrashRecord::SetContext(BugReports::SessionContext(facts));
+}
+
+BugReporter::RecoveryTarget BugReporter::TargetForReport(
+    const BugReports::AutomaticReport& source) const {
+    return {.program_id = ProgramIdFromReport(source),
+            .title = QString::fromStdString(source.title),
+            .game_path = QString::fromStdString(source.path)};
+}
+
+void BugReporter::SetCardTarget(const RecoveryTarget& target) {
+    card_target = target;
+    const bool available =
+        target.program_id != 0 || !target.title.isEmpty() || !target.game_path.isEmpty();
+    card->SetRecoveryActions(available, available && !system.IsPoweredOn());
 }
 
 void BugReporter::ReportCrashes() {
-    if (!automatic) {
-        return;
-    }
     for (auto& path : BugReports::CrashRecords(CrashDirectory())) {
         if ((shown && shown->record == path) ||
             std::ranges::find(pending, path, &Pending::record) != pending.end()) {
@@ -406,7 +475,10 @@ void BugReporter::ReportCrashes() {
         const std::string text{std::istreambuf_iterator<char>{file}, {}};
         file.close();
         if (auto found = BugReports::ReadCrashRecord(text)) {
-            pending.push_back({std::move(*found), std::move(path)});
+            RecoveryTarget target = TargetForReport(*found);
+            const bool automatic_report = automatic && queue != nullptr;
+            pending.push_back(
+                {std::move(*found), std::move(path), std::move(target), automatic_report});
         } else {
             RemoveRecord(path);
         }
@@ -415,10 +487,18 @@ void BugReporter::ReportCrashes() {
 }
 
 void BugReporter::ReportLaunchFailure(std::string_view reason) {
-    if (automatic) {
-        pending.push_back({BugReports::LaunchFailure(facts, reason), {}});
-        ShowNext();
+    RecoveryTarget target = game_target;
+    if (target.title.isEmpty()) {
+        target.title = QString::fromStdString(facts.game_title);
     }
+    if (target.program_id == 0) {
+        target.program_id = facts.program_id;
+    }
+    const bool automatic_report = automatic && queue != nullptr;
+    BugReports::AutomaticReport launch_report =
+        BugReports::LaunchFailure(facts, reason, target.game_path.toStdString());
+    pending.push_back({std::move(launch_report), {}, std::move(target), automatic_report});
+    ShowNext();
 }
 
 void BugReporter::ShowNext() {
@@ -430,17 +510,31 @@ void BugReporter::ShowNext() {
         }
         Pending next = std::move(pending.front());
         pending.pop_front();
-        if (queue->WasReported(next.report)) {
-            RemoveRecord(next.record);
-            continue;
+        if (next.automatic_report && automatic && queue) {
+            if (queue->WasReported(next.report)) {
+                RemoveRecord(next.record);
+                continue;
+            }
+            report.reset();
+            followed.clear();
+            shown = std::make_shared<Shown>();
+            static_cast<Pending&>(*shown) = std::move(next);
+            shown->seconds = CardSeconds;
+            SetCardTarget(shown->target);
+            card->ShowReporting(WhatHappened(shown->report), shown->seconds);
+            ticker.start();
+            return;
         }
-        report.reset();
-        followed.clear();
-        shown = std::make_shared<Shown>();
-        static_cast<Pending&>(*shown) = std::move(next);
-        shown->seconds = CardSeconds;
-        card->ShowReporting(WhatHappened(shown->report), shown->seconds);
-        ticker.start();
+        RemoveRecord(next.record);
+        shown.reset();
+        SetCardTarget(next.target);
+        card->ShowRecovery(
+            WhatHappened(next.report),
+            tr("Try safe mode to start without mods, per-game settings, custom shaders or GPU "
+               "layers, or reset this game’s settings."));
+        if (!pending.empty()) {
+            ticker.start();
+        }
         return;
     }
 }
@@ -595,10 +689,14 @@ void BugReporter::OnFreeze(const FreezeWatch::Notice& notice) {
         told_stuck = notice.session_start_ns;
         const QString game = QString::fromStdString(facts.game_title);
         const int seconds = static_cast<int>(event.waited_ns / 1'000'000'000);
+        card_target = game_target;
+        const bool available = card_target.program_id != 0 || !card_target.title.isEmpty() ||
+                               !card_target.game_path.isEmpty();
+        card->SetRecoveryActions(available, false);
         card->ShowStuck(game.isEmpty() ? tr("The game looks stuck")
                                        : tr("%1 looks stuck").arg(game),
                         tr("It has shown nothing new for %1 seconds. You can keep waiting, close "
-                           "the game or report it.")
+                           "the game, launch in safe mode or report it.")
                             .arg(seconds));
         return;
     }
