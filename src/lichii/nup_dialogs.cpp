@@ -792,6 +792,7 @@ IconDropZone::IconDropZone(int size, QWidget* parent) : QWidget(parent) {
     setAcceptDrops(true);
     setCursor(Qt::PointingHandCursor);
     setToolTip(tr("Drop an image here or click to choose one"));
+    setAccessibleName(tr("Drop an image here or click to choose one"));
 }
 
 void IconDropZone::SetIcon(const QPixmap& new_icon) {
