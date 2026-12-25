@@ -28,6 +28,7 @@
 #include <qnamespace.h>
 #include <qtreeview.h>
 
+#include "lichii/activation_button.h"
 #include "common/assert.h"
 #include "common/fs/path_util.h"
 #include "common/nextendo.h"
@@ -79,7 +80,7 @@ QPixmap GetIcon(const Common::UUID& uuid) {
     return icon.scaled(64, 64, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
 }
 
-class ProfileButton final : public QAbstractButton {
+class ProfileButton final : public ActivationButton {
     Q_DECLARE_TR_FUNCTIONS(ProfileButton)
 
 public:
