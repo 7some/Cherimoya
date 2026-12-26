@@ -130,6 +130,8 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
             }
         });
         heartbeat.start(1000);
+        stall_watch = std::make_unique<Core::Nx2Debug::StallWatch>(system);
+        VideoCore::g_reports_bad_commands.store(true, std::memory_order_relaxed);
     }
     if (server.empty()) {
         return;
@@ -264,6 +266,7 @@ void BugReporter::Close() {
     heartbeat.stop();
     hidden_window.End();
     freeze_watch.reset();
+    stall_watch.reset();
     if (dialog) {
         dialog->reject();
     }
