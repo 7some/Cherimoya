@@ -68,27 +68,22 @@ Cherimoya is free and stays free. If you want to help, you can donate in crypto.
 
 **Solana (SOL)**
 ```text
-placeholder
+Bch3Q7SjzHwUoRDAruPfoxxsdiNCpV5Fi5nrERrNuoi1
 ```
 
 **Ethereum (ETH)**
 ```text
-placeholder
-```
-
-**Bitcoin (BTC)**
-```text
-placeholder
-```
-
-**BNB Smart Chain (BNB)**
-```text
-placeholder
+0x2Ce1B92C41210e92565C0db055Ca1148893aD10F
 ```
 
 **Polygon**
 ```text
-placeholder
+0x2Ce1B92C41210e92565C0db055Ca1148893aD10F
+```
+
+**Ravencoin**
+```text
+R9sihbx8c8LrmMgSzwg78ZZog5DW7iTdz7
 ```
 
 Send each coin on its matching network. Coins sent on the wrong network *can not* be recovered.
