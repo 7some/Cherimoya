@@ -25,6 +25,7 @@
 #include "lichii/sent_reports.h"
 #include "lichii/spotlight/big_picture.h"
 #include "video_core/renderer_base.h"
+#include "video_core/video_core.h"
 
 using BugReports::Update;
 using Core::Nx2Debug::BugBundle;
@@ -72,7 +73,7 @@ u64 ProgramIdFromReport(const BugReports::AutomaticReport& report) {
 
 } // namespace
 
-BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_, bool automatic_,
+BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_, Answer answer,
                          bool nightly)
     : QObject(window_), system{system_}, area{area_}, window{window_},
       server{BugReports::BuiltInServer()}, card{new BugReportCard(area_, window_)} {
@@ -141,7 +142,7 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
     queue = std::make_unique<BugReports::Queue>(
         BugReports::Queue::Options{.server = server,
                                    .directory = BugReports::DefaultQueueDirectory(),
-                                   .automatic = automatic_ && BugReports::CanReportAutomatically()},
+                                   .automatic = answer.on && BugReports::CanReportAutomatically()},
         [this](const Update& update) {
             QMetaObject::invokeMethod(
                 this, [this, update] { OnUpdate(update); }, Qt::QueuedConnection);
@@ -158,6 +159,8 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
         news->CloseFixed();
         SeeReport(fixed_report);
     });
+    connect(card, &BugReportCard::NoticeRead, this, &BugReporter::NoticeRead);
+    connect(card, &BugReportCard::SettingsRequested, this, &BugReporter::SeeReportsRequested);
     connect(news, &ReportNews::Changed, this, [this] {
         const auto* const fixed = news->Find(fixed_report);
         if (!card->isVisible() || !card->IsAboutFixes() || !fixed || !fixed->still_happens) {
@@ -169,7 +172,7 @@ BugReporter::BugReporter(Core::System& system_, QWidget* area_, QWidget* window_
                                                   : tr("Cherimoya is telling us now.")) +
                          QLatin1Char(' ') + ReportText::HelpMore(*news));
     });
-    SetAutomatic(automatic_);
+    SetAutomatic(answer);
 }
 
 BugReporter::~BugReporter() {
@@ -368,20 +371,27 @@ void BugReporter::OnWritten() {
     card->ShowSaved(text);
 }
 
-void BugReporter::SetAutomatic(bool on) {
+void BugReporter::SetAutomatic(Answer answer) {
     const bool can_report = queue && BugReports::CanReportAutomatically();
     if (!can_report) {
         automatic = false;
         return;
     }
-    if (on) {
-        automatic = true;
+    automatic = answer.on;
+    knows_numbers = answer.knows_numbers;
+    if (automatic) {
+        if (NoticeWaits()) {
+            ticker.start();
+        }
         if (facts.in_game) {
             Common::CrashRecord::SetContext(
                 BugReports::SessionContext(facts, game_target.game_path.toStdString()));
             Common::CrashRecord::Enable(CrashDirectory());
         }
         return;
+    }
+    if (card->IsNotice()) {
+        card->hide();
     }
     automatic = false;
     queue->CancelAutomatic();
@@ -412,6 +422,14 @@ void BugReporter::SetGame(u64 program_id, std::string title, std::string version
         card->hide();
         fixed_waits = true;
     }
+    // So is this one, which the player hasn't read.
+    if (card->IsNotice()) {
+        card->hide();
+    }
+    if (numbers_notice) {
+        numbers_notice->disconnect(this);
+        numbers_notice->close();
+    }
     facts.program_id = program_id;
     facts.game_title = std::move(title);
     facts.game_version = std::move(version);
@@ -437,6 +455,13 @@ void BugReporter::SetGame(u64 program_id, std::string title, std::string version
 
 void BugReporter::ClearGame() {
     Common::CrashRecord::Disable();
+    if (card->IsNotice()) {
+        card->hide();
+    }
+    if (numbers_notice) {
+        numbers_notice->disconnect(this);
+        numbers_notice->close();
+    }
     facts.in_game = false;
     facts.program_id = 0;
     facts.game_title.clear();
@@ -445,7 +470,8 @@ void BugReporter::ClearGame() {
     facts.gpu_driver.clear();
     facts.gpu_api.clear();
     game_target = {};
-    if (fixed_waits) {
+    Common::MemoryNumbers::ForgetRefused();
+    if (fixed_waits || NoticeWaits()) {
         ticker.start();
     }
     Common::CrashRecord::SetContext(BugReports::SessionContext(facts));
@@ -476,9 +502,8 @@ void BugReporter::ReportCrashes() {
         file.close();
         if (auto found = BugReports::ReadCrashRecord(text)) {
             RecoveryTarget target = TargetForReport(*found);
-            const bool automatic_report = automatic && queue != nullptr;
-            pending.push_back(
-                {std::move(*found), std::move(path), std::move(target), automatic_report});
+            AddPending(std::move(*found), std::move(path), std::move(target),
+                       automatic && queue != nullptr);
         } else {
             RemoveRecord(path);
         }
@@ -494,11 +519,23 @@ void BugReporter::ReportLaunchFailure(std::string_view reason) {
     if (target.program_id == 0) {
         target.program_id = facts.program_id;
     }
-    const bool automatic_report = automatic && queue != nullptr;
-    BugReports::AutomaticReport launch_report =
-        BugReports::LaunchFailure(facts, reason, target.game_path.toStdString());
-    pending.push_back({std::move(launch_report), {}, std::move(target), automatic_report});
+    const auto& start = VideoCore::g_start_failure;
+    BugReports::AutomaticReport launch_report = BugReports::LaunchFailure(
+        facts, reason,
+        {.memory = Common::MemoryNumbers::LastRefusal(),
+         .vulkan_error = start.vulkan_error,
+         .graphics_cards = start.graphics_cards},
+        target.game_path.toStdString());
+    AddPending(std::move(launch_report), {}, std::move(target),
+               automatic && queue != nullptr);
     ShowNext();
+    Common::MemoryNumbers::ForgetRefused();
+}
+
+void BugReporter::AddPending(BugReports::AutomaticReport found, std::filesystem::path record,
+                             RecoveryTarget target, bool automatic_report) {
+    pending.push_back({BugReports::Sendable(std::move(found), knows_numbers), std::move(record),
+                       std::move(target), automatic_report});
 }
 
 void BugReporter::ShowNext() {
@@ -556,9 +593,10 @@ void BugReporter::Tick() {
         }
     }
     ShowNext();
+    PresentNotice();
     PresentFixed();
-    const bool fixed_soon = fixed_waits && !facts.in_game;
-    if (pending.empty() && !fixed_soon && (!shown || shown->seconds == 0)) {
+    const bool news_soon = (fixed_waits || NoticeWaits()) && !facts.in_game;
+    if (pending.empty() && !news_soon && (!shown || shown->seconds == 0)) {
         ticker.stop();
     }
 }
@@ -635,10 +673,47 @@ void BugReporter::ShowFixed() {
     }
 }
 
-void BugReporter::PresentFixed() {
+bool BugReporter::MayShowNews() const {
     const bool free = !card->isVisible() && pending.empty() && (!shown || shown->seconds == 0);
     const bool covered = Spotlight::IsBigPictureActive() && QApplication::activeModalWidget();
-    if (!fixed_waits || !free || covered || dialog || writing || !may_show_fixed()) {
+    return free && !covered && !dialog && !writing && may_show_news();
+}
+
+bool BugReporter::NoticeWaits() const {
+    return automatic && !knows_numbers && !numbers_notice;
+}
+
+void BugReporter::PresentNotice() {
+    if (!NoticeWaits()) {
+        return;
+    }
+    if (card->IsNotice() && Spotlight::IsBigPictureActive()) {
+        // The player opened Big Picture, where a controller can't reach the card.
+        card->hide();
+    }
+    if (!MayShowNews()) {
+        return;
+    }
+    if (!Spotlight::IsBigPictureActive()) {
+        shown.reset();
+        card->ShowNotice();
+        return;
+    }
+    numbers_notice = new AutomaticReportsNotice(window);
+    connect(numbers_notice, &AutomaticReportsNotice::Read, this, &BugReporter::NoticeRead);
+    connect(numbers_notice, &AutomaticReportsNotice::SettingsRequested, this,
+            &BugReporter::SeeReportsRequested, Qt::QueuedConnection);
+    numbers_notice->ShowWithControllerFocus();
+}
+
+void BugReporter::NoticeRead() {
+    knows_numbers = true;
+    emit NumbersTold();
+    ticker.start();
+}
+
+void BugReporter::PresentFixed() {
+    if (!fixed_waits || !MayShowNews()) {
         return;
     }
     fixed_waits = false;

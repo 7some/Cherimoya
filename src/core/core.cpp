@@ -21,6 +21,7 @@
 #include "common/literals.h"
 #include "common/logging.h"
 #include "common/memory_detect.h"
+#include "common/memory_numbers.h"
 #include "common/nextendo.h"
 #include "common/nextendo_game_catalog.h"
 #include "common/nx2_activity.h"
@@ -458,8 +459,20 @@ struct System::Impl {
         debugger.emplace(system, port);
     }
 
+    /// The memory numbers for the report, when nothing says which request was refused.
+    static void NoteMemoryFailure() {
+        if (!Common::MemoryNumbers::LastRefusal()) {
+            Common::MemoryNumbers::NoteRefused({});
+        }
+    }
+
     SystemResultStatus InitializeKernel(System& system) {
         LOG_DEBUG(Core, "initialized OK");
+
+        if (shutdown_failed) {
+            LOG_CRITICAL(Core, "The last game was not shut down completely");
+            return SystemResultStatus::ErrorKernelBusy;
+        }
 
         if (kernel_stayed_up) {
             if (!kernel.FinishShutdown()) {
@@ -489,6 +502,7 @@ struct System::Impl {
         ReinitializeIfNecessary(system);
         if (!device_memory) {
             LOG_CRITICAL(Core, "Not enough host memory to start the guest kernel");
+            NoteMemoryFailure();
             return SystemResultStatus::ErrorMemoryAllocation;
         }
         Kernel::Nx2ThreadStats::ReadSwitch();
@@ -499,6 +513,7 @@ struct System::Impl {
         Service::FileSystem::ReadTraceScope::ReadSwitch();
         if (const auto result = kernel.Initialize(); result.IsFailure()) {
             LOG_CRITICAL(Core, "Failed to initialize guest kernel: {:#x}", result.raw);
+            NoteMemoryFailure();
             return SystemResultStatus::ErrorMemoryAllocation;
         }
         return SystemResultStatus::Success;
@@ -662,6 +677,7 @@ struct System::Impl {
                 try {
                     ShutdownMainProcess();
                 } catch (...) {
+                    shutdown_failed = true;
                     LOG_CRITICAL(Core, "Shutting down after the failed load failed too");
                 }
             }
@@ -794,7 +810,15 @@ struct System::Impl {
         VideoCore::Nx2Debug::BeginSession();
         debug_service = Nx2Debug::MaybeStartService(system, name, params.program_id);
         Nx2Sampler::StartFromEnvironment();
+        Network::LogSelectedNetworkInterface();
         return SystemResultStatus::Success;
+    }
+
+    void NoteLoadFailed(SystemResultStatus result) {
+        game_online_play.reset();
+        Common::Nx2Activity::SetPhase(Common::Nx2Activity::Phase::None);
+        Common::Nx2Activity::AddEvent(
+            fmt::format("Loading failed: result {}", static_cast<u32>(result)));
     }
 
     void ShutdownMainProcess() {
@@ -843,6 +867,11 @@ struct System::Impl {
             // a close during the boot shader load, the guest cores never started).
             service_manager->Close();
         }
+        if (guest_cores_started) {
+            kernel.WaitForStartingServices();
+            // AM may just have started the game.
+            kernel.SuspendEmulation(true);
+        }
         kernel.CloseServices();
         if (guest_cores_started) {
             // Services that are still starting wait for others on the host threads, so those give
@@ -852,6 +881,7 @@ struct System::Impl {
                 service_manager->Close();
             }
         }
+        kernel.WaitForHostServices();
         applet_manager.DropPendingProcess();
         kernel.ShutdownCores();
         // Each step done tells the frontend the teardown still moves (see
@@ -962,6 +992,7 @@ struct System::Impl {
     std::optional<Core::DeviceMemory> device_memory;
     bool guest_memory_released{};
     bool kernel_stayed_up{};
+    bool shutdown_failed{}; ///< It threw partway. Only a restart of Cherimoya helps.
 #ifdef HAS_HYPERVISOR
     bool allow_hypervisor_for_load{true};
 #endif
@@ -1104,13 +1135,23 @@ SystemResultStatus System::Load(Frontend::EmuWindow& emu_window, const std::stri
     Service::Sockets::Nextendo::ClearRememberedHosts();
     const auto result = impl->Load(*this, emu_window, filepath, params);
     if (result != SystemResultStatus::Success) {
-        impl->game_online_play.reset();
-        Common::Nx2Activity::SetPhase(Common::Nx2Activity::Phase::None);
-        Common::Nx2Activity::AddEvent(
-            fmt::format("Loading failed: result {}", static_cast<u32>(result)));
-        return result;
+        impl->NoteLoadFailed(result);
     }
-    Network::LogSelectedNetworkInterface();
+    return result;
+}
+
+SystemResultStatus System::TryLoad(Frontend::EmuWindow& emu_window, const std::string& filepath,
+                                   Service::AM::FrontendAppletParameters& params) {
+    auto result = SystemResultStatus::ErrorUnknown;
+    try {
+        return Load(emu_window, filepath, params);
+    } catch (const std::bad_alloc& exception) {
+        LOG_CRITICAL(Core, "Loading ran out of memory: {}", exception.what());
+        result = SystemResultStatus::ErrorMemoryAllocation;
+    } catch (const std::exception& exception) {
+        LOG_CRITICAL(Core, "Loading stopped on an exception: {}", exception.what());
+    }
+    impl->NoteLoadFailed(result);
     return result;
 }
 

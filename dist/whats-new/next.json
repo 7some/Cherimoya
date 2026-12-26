@@ -1,5 +1,5 @@
 {
-  "summary": "A way around AMD driver crashes on Windows, fixes for Super Mario Galaxy 2, Ocarina of Time, Breath of the Wild and Mario Tennis Fever, recovery for saves without a user, and a page that shows what happened to your bug reports.",
+  "summary": "A way around AMD driver crashes on Windows, fixes for Super Mario Galaxy 2, Ocarina of Time, Breath of the Wild and Mario Tennis Fever, recovery for saves without a user, a page that shows what happened to your bug reports, and memory and graphics details in automatic reports.",
   "changes": [
     {
       "icon": "cpu",
@@ -40,6 +40,11 @@
       "icon": "sparkles",
       "title": "Smaller fixes",
       "body": "Games show Chinese, Japanese and Korean text without firmware installed. Also fixes crashes when closing Cherimoya or the Installing window."
+    },
+    {
+      "icon": "cpu",
+      "title": "Automatic reports now have memory numbers",
+      "body": "If you turned them on, automatic reports now also say how much memory your PC and graphics card have and how much was in use, the size of a request for more memory that was refused, and which error stopped graphics from starting. They still have no names, files or accounts. If you turned them on before this version, Cherimoya tells you once before it sends the new numbers. You can turn them off in Settings under Diagnostics."
     }
   ]
 }

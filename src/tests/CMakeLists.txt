@@ -95,6 +95,7 @@ add_executable(tests
     core/ldn_scan_cap.cpp
     core/perf_stats.cpp
     core/service_auto_stub.cpp
+    core/service_sessions.cpp
     core/ipc_latency.cpp
     core/key_derivation.cpp
     core/profile_manager_reset.cpp
@@ -296,6 +297,7 @@ add_executable(tests
     video_core/safe_command_reads.cpp
     video_core/pending_maps.cpp
     video_core/maxwell_fast_method.cpp
+    video_core/dma_copy_split.cpp
     video_core/dma_line_tail.cpp
     video_core/minecraft_visual_fixes.cpp
     video_core/maxwell_dma_const_a.cpp

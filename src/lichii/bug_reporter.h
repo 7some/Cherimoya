@@ -25,6 +25,7 @@
 #include "frontend_common/bug_report_upload.h"
 
 class AutomaticReportView;
+class AutomaticReportsNotice;
 class BugReportCard;
 class BugReportDialog;
 class ReportNews;
@@ -41,8 +42,17 @@ class BugReporter final : public QObject {
     Q_OBJECT
 
 public:
+    /// What the player said to automatic reports.
+    struct Answer {
+        bool on{};
+        /// Whether they know that reports have memory and graphics numbers, which are left out until
+        /// then.
+        bool knows_numbers{};
+    };
+
     /// The panel and the card sit in the corner of `area`, the game, or of the window without one.
-    BugReporter(Core::System& system, QWidget* area, QWidget* window, bool automatic, bool nightly);
+    BugReporter(Core::System& system, QWidget* area, QWidget* window, Answer automatic,
+                bool nightly);
     ~BugReporter() override;
 
     /// False in a build without a report server, which only saves the ZIP.
@@ -57,7 +67,7 @@ public:
 
     /// The player's answer. False stops automatic sending and drops what is waiting to be sent,
     /// while local crash records stay for their recovery cards.
-    void SetAutomatic(bool on);
+    void SetAutomatic(Answer answer);
     /// The game that starts or runs.
     void SetGame(u64 program_id, std::string title, std::string version, std::string gpu = {},
                  std::string game_path = {});
@@ -71,9 +81,10 @@ public:
     ReportNews* News() const {
         return news;
     }
-    /// Tells which fixes came with an update, once the card is free and `may_show_fixed` allows it.
+    /// Tells which fixes came with an update, once the card is free and `may_show_news` allows it.
     void ShowFixed();
-    std::function<bool()> may_show_fixed;
+    /// Whether a card or dialog that nobody asked for would be in the way, as over a game.
+    std::function<bool()> may_show_news;
 
 signals:
     void UpdateRequested();
@@ -81,6 +92,8 @@ signals:
     void SafeModeRequested(u64 program_id, const QString& title, const QString& game_path);
     void ResetGameSettingsRequested(u64 program_id, const QString& title,
                                     const QString& game_path);
+    /// The player was told about the memory and graphics numbers.
+    void NumbersTold();
 
 private:
     struct RecoveryTarget {
@@ -128,6 +141,8 @@ private:
         int seconds{};
         bool settled{};
     };
+    void AddPending(BugReports::AutomaticReport found, std::filesystem::path record,
+                    RecoveryTarget target, bool automatic_report);
     /// Shows the next automatic report when nothing else needs the card.
     void ShowNext();
     void Tick();
@@ -138,7 +153,12 @@ private:
     void ViewAutomatic();
     /// Deletes a sent report from the server and this PC, and tells the view how that went.
     void DeleteAutomaticReport(AutomaticReportView* view, const QString& id);
+    bool MayShowNews() const;
     void PresentFixed();
+    /// Whether the player hasn't read about the memory and graphics numbers yet. The card may show it.
+    bool NoticeWaits() const;
+    void PresentNotice();
+    void NoticeRead();
     void SeeReport(const QString& id);
     /// Says that the game looks stuck, once in a session. Only the log keeps what was measured.
     void OnFreeze(const Core::Nx2Debug::FreezeWatch::Notice& notice);
@@ -168,6 +188,8 @@ private:
     QString fixed_report;
 
     bool automatic{};
+    bool knows_numbers{};
+    QPointer<AutomaticReportsNotice> numbers_notice;
     BugReports::SessionFacts facts;
     RecoveryTarget game_target;
     RecoveryTarget card_target;

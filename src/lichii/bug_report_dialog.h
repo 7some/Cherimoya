@@ -112,6 +112,9 @@ public:
     bool IsAboutFixes() const;
     void ShowRecovery(const QString& heading, const QString& body);
     void SetRecoveryActions(bool safe_mode, bool reset);
+    /// AutomaticReportsNotice. Stays until the player closes it.
+    void ShowNotice();
+    bool IsNotice() const;
 
 signals:
     void CancelRequested();
@@ -124,6 +127,8 @@ signals:
     void SeeReportsRequested();
     void SafeModeRequested();
     void ResetSettingsRequested();
+    void NoticeRead();
+    void SettingsRequested();
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -147,6 +152,7 @@ private:
         Fixed,
         Thanks,
         Recovery,
+        Notice,
     };
 
     void Present(Kind kind, const QString& title, const QString& text, const QString& id);
@@ -182,4 +188,6 @@ private:
     QWidget* fixes{};
     Spotlight::PillButton* still_happens{};
     Spotlight::PillButton* see_reports{};
+    Spotlight::PillButton* ok{};
+    Spotlight::PillButton* settings{};
 };
