@@ -10,6 +10,21 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   directions for name, play time, size and compatibility, plus sorting by console (Switch 2 or
   Switch 1 first) and by file type. Compatibility sorts are disabled until **Show Compatibility
   Badges** is enabled.
+- Synced with upstream Lichii `nx2` through `9a72018`, bringing the opt-in **VTX-HLE** Switch 2
+  graphics path, the new **Graphics path** setting and NVIDIA pipeline preloading, along with many
+  emulation, renderer, input, kernel and networking improvements.
+- Added **Save icon for this PC only** for NUP and NX game files, so custom icons can be kept
+  outside the game file; resetting custom artwork now restores the game's own or fallback icon.
+- NUP updates are now listed individually in Add-ons, so each bundled update can be switched off
+  separately.
+- Shader precompilation now reads NDSR upscaler packs (including Donkey Kong Bananza) and
+  improves NVIDIA compute precache for Kirby Air Riders and Ocarina of Time.
+- Bug reports can request extra GPU-load samples after a manual frame capture when the previous
+  10 seconds have none, and record the sampling window in `bundle.json`.
+- Web API URLs without a scheme now use HTTPS, room packets and player tokens are validated, and
+  broken pipe errors no longer end the process.
+- Fixed a broad set of upstream issues across shader translation, Vulkan rendering, texture and
+  buffer caching, kernel/IPC, HLE services, input and the Arm64 JIT.
 
 ## [1.0.0] - 2026-12-25
 
