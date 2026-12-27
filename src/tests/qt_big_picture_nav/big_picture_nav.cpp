@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <algorithm>
+#include <array>
 #include <QApplication>
 #include <QButtonGroup>
 #include <QComboBox>
@@ -584,6 +585,22 @@ private slots:
     }
 
     void libraryHeaderCompatibility() {
+        using enum Cherimoya::LibrarySort;
+        const std::array sorts{
+            Recent,
+            Name,
+            NameReverse,
+            PlayTime,
+            PlayTimeReverse,
+            Size,
+            SizeReverse,
+            Console,
+            ConsoleReverse,
+            FileType,
+            FileTypeReverse,
+            Compatibility,
+            CompatibilityReverse,
+        };
         for (const QSize size : {QSize(1440, 900), QSize(390, 844)}) {
             Home home(size, GameGrid::Mode::Carousel);
             auto* filter =
@@ -591,29 +608,43 @@ private slots:
             auto* sort = home.header.findChild<QAbstractButton*>(u"spotlightLibrarySort"_s);
             QVERIFY(filter && sort);
             QVERIFY(!filter->isVisible());
-            QAction* compatibility_sort = nullptr;
+            std::array<QAction*, sorts.size()> actions{};
             for (auto* action : home.header.findChildren<QAction*>()) {
-                if (action->text().startsWith(u"Compatibility ("_s)) {
-                    compatibility_sort = action;
+                for (size_t i = 0; i < sorts.size(); ++i) {
+                    if (action->text() == Cherimoya::LibrarySortMenuLabel(sorts[i])) {
+                        actions[i] = action;
+                    }
                 }
             }
-            QVERIFY(compatibility_sort);
-            QVERIFY(!compatibility_sort->isEnabled());
+            for (size_t i = 0; i < sorts.size(); ++i) {
+                QVERIFY(actions[i]);
+                QVERIFY(actions[i]->isCheckable());
+                QCOMPARE(actions[i]->isEnabled(), !Cherimoya::IsCompatibilitySort(sorts[i]));
+            }
 
             home.header.SetCompatibilityAvailable(true);
             QVERIFY(filter->isVisible());
             QVERIFY(home.header.rect().contains(filter->geometry()));
-            QVERIFY(compatibility_sort->isEnabled());
+            for (auto* action : actions) {
+                QVERIFY(action->isEnabled());
+            }
             home.header.SetCompatibilityFilter(CompatibilityBadge::Filter::Playable);
             QCOMPARE(filter->text(), u"Playable"_s);
             QCOMPARE(filter->accessibleName(), u"Compatibility filter: Playable"_s);
-            home.header.SetSort(Cherimoya::LibrarySort::Compatibility);
-            QCOMPARE(sort->text(), u"Compatibility"_s);
+            for (size_t i = 0; i < sorts.size(); ++i) {
+                home.header.SetSort(sorts[i]);
+                QCOMPARE(sort->text(), Cherimoya::LibrarySortButtonLabel(sorts[i]));
+                for (size_t j = 0; j < sorts.size(); ++j) {
+                    QCOMPARE(actions[j]->isChecked(), i == j);
+                }
+            }
 
             home.header.SetCompatibilityAvailable(false);
             QVERIFY(!filter->isVisible());
-            QVERIFY(!compatibility_sort->isEnabled());
             QCOMPARE(filter->text(), u"All games"_s);
+            for (size_t i = 0; i < sorts.size(); ++i) {
+                QCOMPARE(actions[i]->isEnabled(), !Cherimoya::IsCompatibilitySort(sorts[i]));
+            }
         }
     }
 

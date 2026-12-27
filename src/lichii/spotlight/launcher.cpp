@@ -281,14 +281,22 @@ public:
         sort_control->setAccessibleName(tr("Sort By"));
         using enum Cherimoya::LibrarySort;
         const std::array sort_options{
-            std::pair{Recent, tr("Recent")},
-            std::pair{Name, tr("Name")},
-            std::pair{PlayTime, tr("Play Time")},
-            std::pair{Size, tr("Size")},
-            std::pair{Compatibility, Cherimoya::CompatibilitySortName()},
+            Recent,
+            Name,
+            NameReverse,
+            PlayTime,
+            PlayTimeReverse,
+            Size,
+            SizeReverse,
+            Console,
+            ConsoleReverse,
+            FileType,
+            FileTypeReverse,
+            Compatibility,
+            CompatibilityReverse,
         };
-        for (const auto& [sort, label] : sort_options) {
-            sort_control->addItem(label, static_cast<int>(sort));
+        for (const auto sort : sort_options) {
+            sort_control->addItem(Cherimoya::LibrarySortMenuLabel(sort), static_cast<int>(sort));
         }
         connect(sort_control, &QComboBox::currentIndexChanged, this, [this] {
             if (syncing || !callbacks.set_sort) {
@@ -452,13 +460,15 @@ public:
         }
         if (sort_control != nullptr) {
             if (auto* model = qobject_cast<QStandardItemModel*>(sort_control->model())) {
-                const int compat_idx =
-                    sort_control->findData(static_cast<int>(Cherimoya::LibrarySort::Compatibility));
-                if (auto* item = model->item(compat_idx)) {
-                    item->setEnabled(compatibility_available);
+                for (const auto sort : {Cherimoya::LibrarySort::Compatibility,
+                                        Cherimoya::LibrarySort::CompatibilityReverse}) {
+                    const int idx = sort_control->findData(static_cast<int>(sort));
+                    if (auto* item = model->item(idx)) {
+                        item->setEnabled(compatibility_available);
+                    }
                 }
             }
-            if (!compatibility_available && current_sort == Cherimoya::LibrarySort::Compatibility) {
+            if (!compatibility_available && Cherimoya::IsCompatibilitySort(current_sort)) {
                 current_sort = Cherimoya::LibrarySort::Recent;
             }
             const int sort_idx = sort_control->findData(static_cast<int>(current_sort));

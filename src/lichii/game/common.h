@@ -15,11 +15,102 @@
 namespace Cherimoya {
 
 enum class LibraryPlatform { All, Switch2, Switch1 };
-enum class LibrarySort { Recent, Name, PlayTime, Size, Compatibility };
+enum class LibrarySort {
+    Recent,
+    Name,
+    NameReverse,
+    PlayTime,
+    PlayTimeReverse,
+    Size,
+    SizeReverse,
+    Console,
+    ConsoleReverse,
+    FileType,
+    FileTypeReverse,
+    Compatibility,
+    CompatibilityReverse,
+};
+
+/// True for either direction of the compatibility sort.
+inline bool IsCompatibilitySort(LibrarySort sort) {
+    return sort == LibrarySort::Compatibility || sort == LibrarySort::CompatibilityReverse;
+}
 
 /// The sort menu key for compatibility sorting, shared by the list and its controls.
 inline QString CompatibilitySortName() {
     return QCoreApplication::translate("Cherimoya", "Compatibility");
+}
+
+/// The short label shown on the library sort button.
+inline QString LibrarySortButtonLabel(LibrarySort sort) {
+    const auto text = [](const char* source) {
+        return QCoreApplication::translate("Cherimoya", source);
+    };
+    switch (sort) {
+    case LibrarySort::Recent:
+        return text("Recently played");
+    case LibrarySort::Name:
+        return text("Name");
+    case LibrarySort::NameReverse:
+        return text("Name (Z–A)");
+    case LibrarySort::PlayTime:
+        return text("Play time");
+    case LibrarySort::PlayTimeReverse:
+        return text("Play time (least)");
+    case LibrarySort::Size:
+        return text("Size");
+    case LibrarySort::SizeReverse:
+        return text("Size (smallest)");
+    case LibrarySort::Console:
+        return text("Console");
+    case LibrarySort::ConsoleReverse:
+        return text("Console (Switch 1)");
+    case LibrarySort::FileType:
+        return text("File type");
+    case LibrarySort::FileTypeReverse:
+        return text("File type (Z–A)");
+    case LibrarySort::Compatibility:
+        return CompatibilitySortName();
+    case LibrarySort::CompatibilityReverse:
+        return text("Compatibility (worst)");
+    }
+    return {};
+}
+
+/// The full label shown in the sort menu and Big Picture sort choices.
+inline QString LibrarySortMenuLabel(LibrarySort sort) {
+    const auto text = [](const char* source) {
+        return QCoreApplication::translate("Cherimoya", source);
+    };
+    switch (sort) {
+    case LibrarySort::Recent:
+        return text("Recently played");
+    case LibrarySort::Name:
+        return text("Name (A–Z)");
+    case LibrarySort::NameReverse:
+        return text("Name (Z–A)");
+    case LibrarySort::PlayTime:
+        return text("Play time (most first)");
+    case LibrarySort::PlayTimeReverse:
+        return text("Play time (least first)");
+    case LibrarySort::Size:
+        return text("Size (largest first)");
+    case LibrarySort::SizeReverse:
+        return text("Size (smallest first)");
+    case LibrarySort::Console:
+        return text("Console (Switch 2 first)");
+    case LibrarySort::ConsoleReverse:
+        return text("Console (Switch 1 first)");
+    case LibrarySort::FileType:
+        return text("File type (A–Z)");
+    case LibrarySort::FileTypeReverse:
+        return text("File type (Z–A)");
+    case LibrarySort::Compatibility:
+        return text("Compatibility (best first)");
+    case LibrarySort::CompatibilityReverse:
+        return text("Compatibility (worst first)");
+    }
+    return {};
 }
 
 inline LibraryPlatform PlatformOf(const QModelIndex& game) {

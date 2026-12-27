@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <array>
-#include <tuple>
 
 #include <QActionGroup>
 #include <QCoreApplication>
@@ -207,23 +206,29 @@ LibraryHeader::LibraryHeader(QAction* grid, QAction* list, QMenu* artwork_size, 
     menu->AddHeading(tr("Sort by"), Menu::Heading::Label);
     using enum Cherimoya::LibrarySort;
     const std::array options{
-        std::tuple{Recent, tr("Recently played"), tr("Recently played")},
-        std::tuple{Name, tr("Name"), tr("Name (A–Z)")},
-        std::tuple{PlayTime, tr("Play time"), tr("Play time (most first)")},
-        std::tuple{Size, tr("Size"), tr("Size (largest first)")},
-        std::tuple{Compatibility, Cherimoya::CompatibilitySortName(),
-                   tr("Compatibility (best first)")},
+        Recent,
+        Name,
+        NameReverse,
+        PlayTime,
+        PlayTimeReverse,
+        Size,
+        SizeReverse,
+        Console,
+        ConsoleReverse,
+        FileType,
+        FileTypeReverse,
+        Compatibility,
+        CompatibilityReverse,
     };
-    for (const auto& [key, sort_label, text] : options) {
-        auto* choice = menu->addAction(text);
+    for (const auto key : options) {
+        auto* choice = menu->addAction(Cherimoya::LibrarySortMenuLabel(key));
         choice->setData(static_cast<int>(key));
         choice->setCheckable(true);
         choice->setChecked(key == Recent);
-        sort_choices->addAction(choice);
-        if (key == Compatibility) {
-            compatibility_sort_action = choice;
-            compatibility_sort_action->setEnabled(compatibility_available);
+        if (Cherimoya::IsCompatibilitySort(key)) {
+            choice->setEnabled(compatibility_available);
         }
+        sort_choices->addAction(choice);
         connect(choice, &QAction::triggered, this, [this, key] { emit SortChanged(key); });
     }
     AttachMenu(static_cast<LibraryMenuButton*>(sort), menu);
@@ -325,25 +330,7 @@ void LibraryHeader::SetCount(int games) {
 }
 
 void LibraryHeader::SetSort(Cherimoya::LibrarySort mode) {
-    QString label;
-    switch (mode) {
-    case Cherimoya::LibrarySort::Recent:
-        label = tr("Recently played");
-        break;
-    case Cherimoya::LibrarySort::Name:
-        label = tr("Name");
-        break;
-    case Cherimoya::LibrarySort::PlayTime:
-        label = tr("Play time");
-        break;
-    case Cherimoya::LibrarySort::Size:
-        label = tr("Size");
-        break;
-    case Cherimoya::LibrarySort::Compatibility:
-        label = Cherimoya::CompatibilitySortName();
-        break;
-    }
-    sort->setText(label);
+    sort->setText(Cherimoya::LibrarySortButtonLabel(mode));
     for (auto* choice : sort_choices->actions()) {
         choice->setChecked(choice->data().toInt() == static_cast<int>(mode));
     }
@@ -361,8 +348,11 @@ void LibraryHeader::SetCompatibilityFilter(CompatibilityBadge::Filter filter) {
 void LibraryHeader::SetCompatibilityAvailable(bool available) {
     compatibility_available = available;
     compatibility_filter->setVisible(available);
-    if (compatibility_sort_action != nullptr) {
-        compatibility_sort_action->setEnabled(available);
+    for (auto* choice : sort_choices->actions()) {
+        if (Cherimoya::IsCompatibilitySort(
+                static_cast<Cherimoya::LibrarySort>(choice->data().toInt()))) {
+            choice->setEnabled(available);
+        }
     }
     if (!available) {
         SetCompatibilityFilter(CompatibilityBadge::Filter::All);

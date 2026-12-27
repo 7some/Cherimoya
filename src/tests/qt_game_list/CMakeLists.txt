@@ -3,8 +3,10 @@
 
 add_executable(qt_game_list_tests
     game_list.cpp
+    ../../lichii/compatibility_catalog.cpp
     ../../lichii/game/artwork_image.cpp
     ../../lichii/game/carousel.cpp
+    ../../lichii/game/compatibility_badge.cpp
     ../../lichii/game/console_badge.cpp
     ../../lichii/game/folder_badge.cpp
     ../../lichii/game/game_card.cpp
@@ -29,7 +31,7 @@ add_executable(qt_game_list_tests
 target_include_directories(qt_game_list_tests PRIVATE ../..)
 target_link_libraries(qt_game_list_tests PRIVATE
     common core qt_common frontend_common hid_core input_common video_core Qt6::Widgets Qt6::Concurrent
-    Qt6::Test SDL3::SDL3 ${PLATFORM_LIBRARIES}
+    Qt6::Network Qt6::Test SDL3::SDL3 ${PLATFORM_LIBRARIES}
 )
 if(UNIX AND NOT APPLE)
     target_link_libraries(qt_game_list_tests PRIVATE Qt6::DBus)

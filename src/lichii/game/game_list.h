@@ -297,7 +297,6 @@ private:
     QString filter_text;
     Cherimoya::LibraryPlatform platform = Cherimoya::LibraryPlatform::All;
     CompatibilityBadge::Filter compatibility_filter = CompatibilityBadge::Filter::All;
-    bool compatibility_sort = false;
     Cherimoya::LibrarySort sort_mode = Cherimoya::LibrarySort::Recent;
     bool compatibility_available = false;
 

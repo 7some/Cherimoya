@@ -108,6 +108,45 @@ bool SetCompatibilityBadge(QStandardItem* item, bool matched,
     }
     return false;
 }
+
+struct LibrarySortSpec {
+    int header_column;
+    int model_column;
+    Qt::SortOrder order;
+};
+
+LibrarySortSpec SortSpecFor(Cherimoya::LibrarySort sort) {
+    using enum Cherimoya::LibrarySort;
+    switch (sort) {
+    case Name:
+        return {GameListModel::COLUMN_NAME, GameListModel::COLUMN_NAME, Qt::AscendingOrder};
+    case NameReverse:
+        return {GameListModel::COLUMN_NAME, GameListModel::COLUMN_NAME, Qt::DescendingOrder};
+    case PlayTime:
+        return {GameListModel::COLUMN_PLAY_TIME, GameListModel::COLUMN_PLAY_TIME,
+                Qt::DescendingOrder};
+    case PlayTimeReverse:
+        return {GameListModel::COLUMN_PLAY_TIME, GameListModel::COLUMN_PLAY_TIME,
+                Qt::AscendingOrder};
+    case Size:
+        return {GameListModel::COLUMN_SIZE, GameListModel::COLUMN_SIZE, Qt::DescendingOrder};
+    case SizeReverse:
+        return {GameListModel::COLUMN_SIZE, GameListModel::COLUMN_SIZE, Qt::AscendingOrder};
+    case FileType:
+        return {GameListModel::COLUMN_FILE_TYPE, GameListModel::COLUMN_FILE_TYPE,
+                Qt::AscendingOrder};
+    case FileTypeReverse:
+        return {GameListModel::COLUMN_FILE_TYPE, GameListModel::COLUMN_FILE_TYPE,
+                Qt::DescendingOrder};
+    case Recent:
+    case Console:
+    case ConsoleReverse:
+    case Compatibility:
+    case CompatibilityReverse:
+        break;
+    }
+    return {-1, GameListModel::COLUMN_NAME, Qt::AscendingOrder};
+}
 } // namespace
 
 class GameListViewModel final : public QSortFilterProxyModel {
@@ -153,22 +192,13 @@ public:
                compatibility_filter != CompatibilityBadge::Filter::All;
     }
 
-    void SortLibrary(Cherimoya::LibrarySort mode, Qt::SortOrder order) {
+    void SortLibrary(Cherimoya::LibrarySort mode) {
         sort_mode = mode;
-        recent_first = mode == Cherimoya::LibrarySort::Recent;
-        const bool custom =
-            mode == Cherimoya::LibrarySort::Recent || mode == Cherimoya::LibrarySort::Compatibility;
-        const Qt::SortOrder effective_order = custom ? Qt::AscendingOrder : order;
-        int column = GameListModel::COLUMN_NAME;
-        if (mode == Cherimoya::LibrarySort::PlayTime) {
-            column = GameListModel::COLUMN_PLAY_TIME;
-        } else if (mode == Cherimoya::LibrarySort::Size) {
-            column = GameListModel::COLUMN_SIZE;
-        }
-        if (sortColumn() == column && sortOrder() == effective_order) {
+        const auto spec = SortSpecFor(mode);
+        if (sortColumn() == spec.model_column && sortOrder() == spec.order) {
             invalidate();
         } else {
-            sort(column, effective_order);
+            sort(spec.model_column, spec.order);
         }
     }
 
@@ -205,26 +235,66 @@ protected:
     }
 
     bool lessThan(const QModelIndex& left, const QModelIndex& right) const override {
+        using enum Cherimoya::LibrarySort;
         const QModelIndex lhs = left.siblingAtColumn(0);
         const QModelIndex rhs = right.siblingAtColumn(0);
         if (lhs.data(GameListItem::TypeRole).value<GameListItemType>() != GameListItemType::Game) {
             return sortOrder() == Qt::AscendingOrder ? left.row() < right.row()
                                                      : left.row() > right.row();
         }
-        if (sort_mode == Cherimoya::LibrarySort::Compatibility) {
+        const auto by_title = [&] {
+            return QString::localeAwareCompare(lhs.data(GameListItemPath::TitleRole).toString(),
+                                               rhs.data(GameListItemPath::TitleRole).toString()) <
+                   0;
+        };
+        if (Cherimoya::IsCompatibilitySort(sort_mode)) {
             const auto rank = [](const QModelIndex& item) {
                 const auto game = item.data(GameListItemPath::CompatibilityRole)
                                       .value<CompatibilityCatalog::Game>();
                 return CompatibilityBadge::SortRank(CompatibilityBadge::Status(game));
             };
+            const int a = rank(lhs);
+            const int b = rank(rhs);
+            if (a != b) {
+                if (sort_mode == Compatibility) {
+                    return a < b;
+                }
+                const bool a_known = a <= 4;
+                const bool b_known = b <= 4;
+                if (a_known != b_known) {
+                    return a_known;
+                }
+                return a_known ? a > b : a < b;
+            }
+            return by_title();
+        }
+        if (sort_mode == Console || sort_mode == ConsoleReverse) {
+            const auto rank = [this](const QModelIndex& item) {
+                switch (Cherimoya::PlatformOf(item)) {
+                case Cherimoya::LibraryPlatform::Switch2:
+                    return sort_mode == Console ? 0 : 1;
+                case Cherimoya::LibraryPlatform::Switch1:
+                    return sort_mode == Console ? 1 : 0;
+                case Cherimoya::LibraryPlatform::All:
+                    break;
+                }
+                return 2;
+            };
             if (const int a = rank(lhs), b = rank(rhs); a != b) {
                 return a < b;
             }
-            return QString::localeAwareCompare(lhs.data(GameListItemPath::TitleRole).toString(),
-                                               rhs.data(GameListItemPath::TitleRole).toString()) <
-                   0;
+            return by_title();
         }
-        if (recent_first) {
+        if (sort_mode == FileType || sort_mode == FileTypeReverse) {
+            const int type_order = QString::compare(
+                lhs.data(GameListItemPath::FileTypeRole).toString(),
+                rhs.data(GameListItemPath::FileTypeRole).toString(), Qt::CaseInsensitive);
+            if (type_order != 0) {
+                return type_order < 0;
+            }
+            return by_title();
+        }
+        if (sort_mode == Recent) {
             const auto rank = [](const QModelIndex& item) {
                 const auto& recent = UISettings::values.recent_files;
                 const qsizetype row =
@@ -234,9 +304,7 @@ protected:
             if (const auto a = rank(lhs), b = rank(rhs); a != b) {
                 return a < b;
             }
-            return QString::localeAwareCompare(lhs.data(GameListItemPath::TitleRole).toString(),
-                                               rhs.data(GameListItemPath::TitleRole).toString()) <
-                   0;
+            return by_title();
         }
         return QSortFilterProxyModel::lessThan(left, right);
     }
@@ -247,7 +315,6 @@ private:
     Cherimoya::LibraryPlatform platform_filter = Cherimoya::LibraryPlatform::All;
     CompatibilityBadge::Filter compatibility_filter = CompatibilityBadge::Filter::All;
     Cherimoya::LibrarySort sort_mode = Cherimoya::LibrarySort::Recent;
-    bool recent_first = true;
 };
 
 GameList::GameList(FileSys::VirtualFilesystem vfs_, FileSys::ManualContentProvider* provider_,
@@ -439,21 +506,15 @@ Cherimoya::LibrarySort GameList::CurrentSort() const {
 
 void GameList::SetLibrarySort(Cherimoya::LibrarySort sort) {
     using enum Cherimoya::LibrarySort;
-    if (sort == Compatibility && !UISettings::values.show_compatibility_badges.GetValue()) {
+    if (Cherimoya::IsCompatibilitySort(sort) &&
+        !UISettings::values.show_compatibility_badges.GetValue()) {
         sort = Recent;
     }
-    compatibility_sort = sort == Compatibility;
-    int column = (sort == Recent || sort == Compatibility) ? -1 : GameListModel::COLUMN_NAME;
-    if (sort == PlayTime) {
-        column = GameListModel::COLUMN_PLAY_TIME;
-    } else if (sort == Size) {
-        column = GameListModel::COLUMN_SIZE;
-    }
-    const auto order =
-        (sort == PlayTime || sort == Size) ? Qt::DescendingOrder : Qt::AscendingOrder;
+    sort_mode = sort;
+    const auto spec = SortSpecFor(sort);
     {
         const QSignalBlocker blocked(tree_view->header());
-        tree_view->header()->setSortIndicator(column, order);
+        tree_view->header()->setSortIndicator(spec.header_column, spec.order);
     }
     ApplySort();
 }
@@ -475,21 +536,24 @@ void GameList::ApplySort() {
     using enum Cherimoya::LibrarySort;
     const auto* header = tree_view->header();
     const int column = header->sortIndicatorSection();
-    if (column >= 0) {
-        compatibility_sort = false;
-    }
+    const Qt::SortOrder order = header->sortIndicatorOrder();
     Cherimoya::LibrarySort sort = Recent;
     if (column < 0) {
-        sort = compatibility_sort ? Compatibility : Recent;
+        if (sort_mode == Recent || sort_mode == Console || sort_mode == ConsoleReverse ||
+            Cherimoya::IsCompatibilitySort(sort_mode)) {
+            sort = sort_mode;
+        }
     } else if (column == GameListModel::COLUMN_PLAY_TIME) {
-        sort = PlayTime;
+        sort = order == Qt::DescendingOrder ? PlayTime : PlayTimeReverse;
     } else if (column == GameListModel::COLUMN_SIZE) {
-        sort = Size;
+        sort = order == Qt::DescendingOrder ? Size : SizeReverse;
+    } else if (column == GameListModel::COLUMN_FILE_TYPE) {
+        sort = order == Qt::DescendingOrder ? FileTypeReverse : FileType;
     } else {
-        sort = Name;
+        sort = order == Qt::DescendingOrder ? NameReverse : Name;
     }
     sort_mode = sort;
-    library_model->SortLibrary(sort, header->sortIndicatorOrder());
+    library_model->SortLibrary(sort);
     emit LibrarySortChanged(sort);
     UpdateLibrary();
 }
@@ -811,14 +875,13 @@ void GameList::UpdateCompatibilityBadges() {
             compatibility_filter = CompatibilityBadge::Filter::All;
             emit CompatibilityFilterChanged(compatibility_filter);
         }
-        if (compatibility_sort) {
-            compatibility_sort = false;
+        if (Cherimoya::IsCompatibilitySort(sort_mode)) {
+            sort_mode = Cherimoya::LibrarySort::Recent;
             {
                 const QSignalBlocker blocked(tree_view->header());
                 tree_view->header()->setSortIndicator(-1, Qt::AscendingOrder);
             }
-            sort_mode = Cherimoya::LibrarySort::Recent;
-            library_model->SortLibrary(Cherimoya::LibrarySort::Recent, Qt::AscendingOrder);
+            library_model->SortLibrary(Cherimoya::LibrarySort::Recent);
             emit LibrarySortChanged(sort_mode);
         }
         return;
@@ -870,7 +933,7 @@ void GameList::OnCompatibilityResolved(const CompatibilityCatalog::LookupResult&
         grid_view->viewport()->update();
         carousel_view->viewport()->update();
         if (compatibility_filter != CompatibilityBadge::Filter::All ||
-            sort_mode == Cherimoya::LibrarySort::Compatibility) {
+            Cherimoya::IsCompatibilitySort(sort_mode)) {
             RefreshLibraryOrder();
         }
     }

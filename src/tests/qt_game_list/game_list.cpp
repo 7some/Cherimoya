@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <filesystem>
 
+#include <QAbstractItemView>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -14,6 +15,7 @@
 #include "core/file_sys/vfs/vfs_real.h"
 #include "frontend_common/play_time_manager.h"
 #include "frontend_common/profile_import.h"
+#include "lichii/compatibility_catalog.h"
 #include "lichii/game/game_list.h"
 #include "lichii/shader_warm_dialog.h"
 #include "lichii/spotlight/hero_art.h"
@@ -96,6 +98,85 @@ private slots:
         QCOMPARE(games.EffectiveViewMode(), Mode::TreeView);
         games.SetBigPictureViewOverride(true);
         QCOMPARE(games.EffectiveViewMode(), Mode::GridView);
+    }
+
+    void LibrarySorts() {
+        const auto old_compat = UISettings::values.show_compatibility_badges.GetValue();
+        const auto old_row_1 = UISettings::values.row_1_text_id.GetValue();
+        const auto old_recent = UISettings::values.recent_files;
+        SCOPE_EXIT {
+            UISettings::values.show_compatibility_badges.SetValue(old_compat);
+            UISettings::values.row_1_text_id.SetValue(old_row_1);
+            UISettings::values.recent_files = old_recent;
+        };
+        UISettings::values.show_compatibility_badges.SetValue(false);
+        UISettings::values.row_1_text_id.SetValue(u8{3});
+        UISettings::values.recent_files = {QStringLiteral("/games/Beta.nro"),
+                                           QStringLiteral("/games/Zeta.nsp")};
+
+        GameList games{vfs, nullptr, play_time, system};
+        UISettings::values.show_compatibility_badges.SetValue(true);
+
+        auto* source = games.GetModel();
+        const auto add = [&](const QString& title, const QString& path, const QString& file_type,
+                             u64 program_id, u64 play_seconds, u64 size_bytes, bool switch2,
+                             const QString& compatibility) {
+            auto* game = new GameListItemPath(path, {}, title, file_type, program_id, play_seconds,
+                                              QStringLiteral("1.0"));
+            game->setData(switch2, GameListItemPath::Switch2Role);
+            CompatibilityCatalog::Game catalog;
+            catalog.status = compatibility;
+            game->setData(QVariant::fromValue(catalog), GameListItemPath::CompatibilityRole);
+            source->appendRow({
+                game,
+                new GameListItem(file_type),
+                new GameListItemSize(size_bytes),
+                new GameListItemPlayTime(play_seconds),
+                new GameListItem(QString{}),
+            });
+        };
+        add(QStringLiteral("Zeta"), QStringLiteral("/games/Zeta.nsp"), QStringLiteral("NSP"), 3, 30,
+            300, false, QStringLiteral("Playable"));
+        add(QStringLiteral("Alpha"), QStringLiteral("/games/Alpha.xci"), QStringLiteral("XCI"), 1,
+            10, 100, true, QStringLiteral("Perfect"));
+        add(QStringLiteral("Beta"), QStringLiteral("/games/Beta.nro"), QStringLiteral("NRO"), 2, 20,
+            200, false, QStringLiteral("Unplayable"));
+
+        const auto order = [&] {
+            QStringList titles;
+            const auto* model = games.CurrentView()->model();
+            for (int row = 0; row < model->rowCount(); ++row) {
+                titles.append(model->index(row, 0).data(GameListItemPath::TitleRole).toString());
+            }
+            return titles;
+        };
+        const auto expect = [&](Cherimoya::LibrarySort sort, const QStringList& titles) {
+            games.SetLibrarySort(sort);
+            QCOMPARE(games.CurrentSort(), sort);
+            QCOMPARE(order(), titles);
+        };
+
+        using enum Cherimoya::LibrarySort;
+        expect(Recent, {QStringLiteral("Beta"), QStringLiteral("Zeta"), QStringLiteral("Alpha")});
+        expect(Name, {QStringLiteral("Alpha"), QStringLiteral("Beta"), QStringLiteral("Zeta")});
+        expect(NameReverse,
+               {QStringLiteral("Zeta"), QStringLiteral("Beta"), QStringLiteral("Alpha")});
+        expect(PlayTime, {QStringLiteral("Zeta"), QStringLiteral("Beta"), QStringLiteral("Alpha")});
+        expect(PlayTimeReverse,
+               {QStringLiteral("Alpha"), QStringLiteral("Beta"), QStringLiteral("Zeta")});
+        expect(Size, {QStringLiteral("Zeta"), QStringLiteral("Beta"), QStringLiteral("Alpha")});
+        expect(SizeReverse,
+               {QStringLiteral("Alpha"), QStringLiteral("Beta"), QStringLiteral("Zeta")});
+        expect(Console, {QStringLiteral("Alpha"), QStringLiteral("Beta"), QStringLiteral("Zeta")});
+        expect(ConsoleReverse,
+               {QStringLiteral("Beta"), QStringLiteral("Zeta"), QStringLiteral("Alpha")});
+        expect(FileType, {QStringLiteral("Beta"), QStringLiteral("Zeta"), QStringLiteral("Alpha")});
+        expect(FileTypeReverse,
+               {QStringLiteral("Alpha"), QStringLiteral("Zeta"), QStringLiteral("Beta")});
+        expect(Compatibility,
+               {QStringLiteral("Alpha"), QStringLiteral("Zeta"), QStringLiteral("Beta")});
+        expect(CompatibilityReverse,
+               {QStringLiteral("Beta"), QStringLiteral("Zeta"), QStringLiteral("Alpha")});
     }
 
 private:

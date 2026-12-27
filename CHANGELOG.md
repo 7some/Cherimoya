@@ -6,6 +6,11 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
 
 ## [Unreleased]
 
+- Added more ways to sort the library in the desktop header and the Big Picture menu: reverse
+  directions for name, play time, size and compatibility, plus sorting by console (Switch 2 or
+  Switch 1 first) and by file type. Compatibility sorts are disabled until **Show Compatibility
+  Badges** is enabled.
+
 ## [1.0.0] - 2026-12-25
 
 - Rebranded Lichii as Cherimoya with new logo, wordmark and app artwork/icons across desktop,

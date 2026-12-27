@@ -42,7 +42,6 @@ private:
     QWidget* view_buttons;
     QActionGroup* sort_choices;
     QActionGroup* filter_choices;
-    QAction* compatibility_sort_action = nullptr;
     bool compatibility_available = false;
     BigPictureFormFactor form_factor = BigPictureFormFactor::Desktop;
     qreal tv_scale = 1.0;
