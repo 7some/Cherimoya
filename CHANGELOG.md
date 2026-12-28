@@ -10,8 +10,10 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   directions for name, play time, size and compatibility, plus sorting by console (Switch 2 or
   Switch 1 first) and by file type. Compatibility sorts are disabled until **Show Compatibility
   Badges** is enabled.
-- Synced with upstream Lichii `nx2` through `9a72018`, bringing the opt-in **VTX-HLE** Switch 2
-  graphics path, the new **Graphics path** setting and NVIDIA pipeline preloading, along with many
+- Synced with upstream Lichii `nx2` through `e75c2097`, bringing the opt-in **VTX-HLE** Switch 2
+  graphics path, the new **Graphics path** setting, NVIDIA pipeline preloading, optional **LSFG
+  3.1/4.0** Lossless Scaling frame generation on Windows and Linux, per-game network blocking,
+  Discord game-cover presence, screenshot notifications, NUP/Jamboree and Mii fixes, and many
   emulation, renderer, input, kernel and networking improvements.
 - Added **Save icon for this PC only** for NUP and NX game files, so custom icons can be kept
   outside the game file; resetting custom artwork now restores the game's own or fallback icon.
