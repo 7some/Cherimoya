@@ -276,8 +276,9 @@ jobs:
       # macdeployqt spend minutes scanning unused plugins), and skip packages forced bundled by CPM.
       # On macOS 26 the Tahoe freetype 2.15.0 bottle enables FreeType's HVF feature by default,
       # which links /usr/lib/libhvf.dylib. macOS only has that library from 15.4, so a bundled copy
-      # stops the app from starting on 15.0 to 15.3 (#892). Rebuild freetype from source with the
-      # feature disabled, as Homebrew does for its Sequoia bottle (homebrew-core 85373af).
+      # stops the app from starting on 15.0 to 15.3 (#892). Rebuild freetype by hand with the
+      # feature disabled, as Homebrew's Sequoia bottle does (homebrew-core 85373af); Homebrew strips
+      # configure cache variables from the environment of `brew install --build-from-source`.
       - name: Install macOS dependencies
         if: startsWith(matrix.platform, 'macos')
         shell: bash
@@ -291,10 +292,26 @@ jobs:
           brew install boost cmake ffmpeg fmt glslang libusb lz4 ninja \
             nlohmann-json openssl pkg-config qtbase qttools qtimageformats sdl3 zlib \
             vulkan-loader spirv-tools ccache
-          freetype="$(brew --prefix freetype)/lib/libfreetype.6.dylib"
+          freetype_prefix="$(brew --prefix freetype)"
+          freetype="$freetype_prefix/lib/libfreetype.6.dylib"
           if otool -L "$freetype" | grep -F /usr/lib/libhvf.dylib > /dev/null; then
-            HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 ac_cv_header_hvf_Scaler_h=no \
-              brew reinstall --build-from-source freetype
+            brew fetch --build-from-source freetype
+            freetype_src="$(brew --cache --build-from-source freetype)"
+            build_dir="$(mktemp -d)"
+            tar -xf "$freetype_src" -C "$build_dir"
+            (
+              cd "$build_dir"/freetype-*
+              PATH="$(brew --prefix)/bin:$PATH" \
+              PKG_CONFIG_PATH="$(brew --prefix)/lib/pkgconfig:$(brew --prefix)/share/pkgconfig" \
+              CPPFLAGS="-I$(brew --prefix)/include" \
+              LDFLAGS="-L$(brew --prefix)/lib" \
+              ac_cv_header_hvf_Scaler_h=no \
+                ./configure --prefix="$freetype_prefix" \
+                  --enable-freetype-config --with-brotli --without-harfbuzz
+              make -j"$(sysctl -n hw.ncpu)"
+              make install
+            )
+            rm -rf "$build_dir"
             if otool -L "$freetype" | grep -F /usr/lib/libhvf.dylib; then
               echo "::error::$freetype still links libhvf.dylib, which macOS 15.0 to 15.3 lack"
               exit 1
