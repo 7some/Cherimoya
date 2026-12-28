@@ -274,11 +274,10 @@ jobs:
       # Only install the Homebrew bottles macOS builds actually link: qtbase + qttools +
       # qtimageformats instead of the 38-formula umbrella qt@6 (which pours qtwebengine and makes
       # macdeployqt spend minutes scanning unused plugins), and skip packages forced bundled by CPM.
-      # The runner image can carry a freetype 2.15.0 bottle that links /usr/lib/libhvf.dylib, which
-      # macOS has only from 15.4, so the bundled copy stopped the app from starting on 15.0 to 15.3
-      # (#892). Homebrew rebuilt the Sequoia bottle without HVF (homebrew-core 85373af); a rebuilt
-      # bottle keeps the version number, so only an updated tap and an explicit reinstall replace
-      # the image's copy.
+      # On macOS 26 the Tahoe freetype 2.15.0 bottle enables FreeType's HVF feature by default,
+      # which links /usr/lib/libhvf.dylib. macOS only has that library from 15.4, so a bundled copy
+      # stops the app from starting on 15.0 to 15.3 (#892). Rebuild freetype from source with the
+      # feature disabled, as Homebrew does for its Sequoia bottle (homebrew-core 85373af).
       - name: Install macOS dependencies
         if: startsWith(matrix.platform, 'macos')
         shell: bash
@@ -294,8 +293,8 @@ jobs:
             vulkan-loader spirv-tools ccache
           freetype="$(brew --prefix freetype)/lib/libfreetype.6.dylib"
           if otool -L "$freetype" | grep -F /usr/lib/libhvf.dylib > /dev/null; then
-            brew update --quiet
-            HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew reinstall freetype
+            HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 ac_cv_header_hvf_Scaler_h=no \
+              brew reinstall --build-from-source freetype
             if otool -L "$freetype" | grep -F /usr/lib/libhvf.dylib; then
               echo "::error::$freetype still links libhvf.dylib, which macOS 15.0 to 15.3 lack"
               exit 1
