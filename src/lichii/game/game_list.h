@@ -246,6 +246,7 @@ private:
                       const std::string& path);
     void OnCompatibilityResolved(const CompatibilityCatalog::LookupResult& result);
     void ClearCompatibilityBadges();
+    void CancelPendingContextMenu();
 
     void RetranslateUI();
 
@@ -278,6 +279,9 @@ private:
     QVariantAnimation* horizontal_scroll = nullptr;
     int vertical_scroll_target = 0;
     int horizontal_scroll_target = 0;
+    std::optional<QPoint> pending_context_menu;
+    QString pending_context_menu_path;
+    QMetaObject::Connection pending_context_menu_connection;
 
     const PlayTime::PlayTimeManager& play_time_manager;
     Core::System& system;
