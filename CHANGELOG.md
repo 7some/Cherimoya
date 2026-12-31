@@ -10,7 +10,7 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   directions for name, play time, size and compatibility, plus sorting by console (Switch 2 or
   Switch 1 first) and by file type. Compatibility sorts are disabled until **Show Compatibility
   Badges** is enabled.
-- Synced with upstream Lichii `nx2` through `929cfafe`, bringing the opt-in **VTX-HLE** Switch 2
+- Synced with upstream Lichii `nx2` through `203829e9`, bringing the opt-in **VTX-HLE** Switch 2
   graphics path, the new **Graphics path** setting, NVIDIA pipeline preloading, optional **LSFG
   3.1/4.0** Lossless Scaling frame generation on Windows and Linux, per-game network blocking,
   Discord game-cover presence, screenshot notifications, NUP/Jamboree and Mii fixes, macOS Big
@@ -18,8 +18,9 @@ New entries go under `## [Unreleased]`; `tools/ci/bump-version.sh` turns them in
   recovery, public room retries, improved Vulkan startup error and GPU selection guidance,
   selected-update labels in the game list, mouse-panning validation, saved library artwork for
   shortcuts, Docked/FPS status-bar buttons, lower-overhead Dynarmic x64 code and improved CPU/GPU
-  thread pinning, shader/texture cache improvements, and many other emulation, renderer, input,
-  kernel and networking improvements.
+  thread pinning, shader/texture cache improvements, player replies to bug-report answers, safer
+  installed NCA replacement, and many other emulation, renderer, input, kernel and networking
+  improvements.
 - Added **Save icon for this PC only** for NUP and NX game files, so custom icons can be kept
   outside the game file; resetting custom artwork now restores the game's own or fallback icon.
 - NUP updates are now listed individually in Add-ons, so each bundled update can be switched off
