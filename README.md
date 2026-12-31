@@ -62,6 +62,41 @@ See the [build guide](docs/Build.md), [user documentation](docs/user/README.md) 
 
 Keep changes focused and distinguish code-level checks from actual gameplay testing.
 
+## Sponsors
+
+<table>
+<tbody>
+<tr>
+<td align="center" width="96"><a href="https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_122ef0357840dd2d60ee9cf609547bd3"><img src="https://exa.imgix.net/site/brand/exa-mark-email.png" alt="Exa logo" height="64"></a></td>
+<td>
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_122ef0357840dd2d60ee9cf609547bd3>)
+
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td align="center" width="96"><a href="https://capy.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/capy-dark.svg"><img src=".github/sponsors/capy-light.svg" alt="Capy.ai logo" width="64" height="64"></picture></a></td>
+<td>
+
+Sponsored by **Capy.ai**, agent swarms for engineering teams. [Try&nbsp;Capy.ai&nbsp;→](https://capy.ai/?ref=01M396BN40QAHYGX2VBRTY5RXN)
+
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td align="center" width="96"><a href="https://instabox.sh/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/instabox-dark.svg"><img src=".github/sponsors/instabox-light.svg" alt="InstaBox logo" width="64" height="64"></picture></a></td>
+<td>
+
+Sponsored by **InstaBox**, cloud computers and GPU sandboxes for AI agents. [Try&nbsp;InstaBox&nbsp;→](https://go.instabox.sh/zortos)
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ## Support Cherimoya
 
 Cherimoya is free and stays free. If you want to help, you can donate in crypto. Donations help pay for the AI tools and build machines used to develop this open-source project faster.

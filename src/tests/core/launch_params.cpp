@@ -484,7 +484,7 @@ TEST_CASE("Legacy launch flags preserve -h/-v and reset across repeated parses",
           "[core][launch_params]") {
     const auto qlaunch_version = Information({"lichii", "-qlaunch", "-v"});
     REQUIRE(qlaunch_version.has_value());
-    CHECK(qlaunch_version->starts_with("Lichii "));
+    CHECK(qlaunch_version->starts_with("Cherimoya "));
 
     const auto qlaunch_help = Information({"lichii", "-qlaunch", "-h"});
     REQUIRE(qlaunch_help.has_value());

@@ -222,7 +222,7 @@ class GetStarted::Card final : public ActivationButton {
 public:
     Card(const Option& option, QWidget* parent)
         : ActivationButton(parent), icon{option.icon}, icon_color{option.icon_color},
-          done{option.done}, margin{option.done ? 22 : 21} {
+          done{option.done}, margin{22} {
         setAccessibleName(option.title);
         setAccessibleDescription(option.description);
         setCheckable(true);
@@ -584,7 +584,7 @@ GetStarted::GetStarted(QWidget* parent, Core::System& system_, Setup setup_)
     shell->addWidget(sidebar);
 
     auto* main = new QVBoxLayout;
-    main->setContentsMargins(56, 62, 20, 28);
+    main->setContentsMargins(56, 62, 56, 28);
     main->setSpacing(0);
     shell->addLayout(main, 1);
     if (bp) {
