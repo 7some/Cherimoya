@@ -583,7 +583,9 @@ add_executable(tests
 )
 
 if (LICHII_ENABLE_VTX_HLE)
-    target_sources(tests PRIVATE core/page_tracker.cpp)
+    target_sources(tests PRIVATE
+        core/page_tracker.cpp
+        core/tas_benchmark_session.cpp)
 endif()
 
 create_target_directory_groups(tests)

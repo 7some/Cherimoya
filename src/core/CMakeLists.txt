@@ -1262,7 +1262,9 @@ if (LICHII_ENABLE_VTX_HLE)
         memory/page_tracker.h
         memory/page_tracker_state.cpp
         memory/page_tracker_state.h
-        memory/read_traps.h)
+        memory/read_traps.h
+        tas_benchmark_session.cpp
+        tas_benchmark_session.h)
 endif()
 
 if (ENABLE_WIFI_SCAN)
