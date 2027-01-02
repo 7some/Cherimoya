@@ -114,6 +114,26 @@ constexpr std::array<const char*, static_cast<size_t>(Counter::Count)> CounterNa
     "repeat_checked", "repeat_same",
 };
 
+/// One present as seen by an observer, with the cumulative stall and counter totals at that
+/// instant. The always-counted stalls are maintained even when Detail::g_enabled is false.
+struct PresentSample {
+    u64 present{};
+    u64 timestamp_ns{};
+    std::array<u64, static_cast<size_t>(Cause::Count)> stalls{};
+    std::array<u64, static_cast<size_t>(Counter::Count)> counters{};
+};
+
+/// Receives every presented frame. OnPresent runs on the presenting thread and may be called
+/// concurrently only with SetPresentObserver (which waits for an in-flight OnPresent to return).
+class PresentObserver {
+public:
+    virtual ~PresentObserver() = default;
+    virtual void OnPresent(const PresentSample& sample) = 0;
+};
+
+/// Installs one observer (or clears it with nullptr) for TAS benchmark capture.
+void SetPresentObserver(PresentObserver* observer);
+
 namespace Detail {
 extern std::array<std::atomic<u64>, static_cast<size_t>(Counter::Count)> g_counters;
 extern const bool g_enabled;

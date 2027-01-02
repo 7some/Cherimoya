@@ -281,6 +281,26 @@ void NotePresentCrop(u32 width, u32 height) {
     }
 }
 
+namespace {
+std::mutex g_present_observer_mutex;
+std::atomic<PresentObserver*> g_present_observer{};
+
+void NotifyPresent(const PresentSample& sample) {
+    if (g_present_observer.load(std::memory_order_acquire) == nullptr) {
+        return;
+    }
+    std::scoped_lock lock{g_present_observer_mutex};
+    if (PresentObserver* const observer = g_present_observer.load(std::memory_order_relaxed)) {
+        observer->OnPresent(sample);
+    }
+}
+} // Anonymous namespace
+
+void SetPresentObserver(PresentObserver* observer) {
+    std::scoped_lock lock{g_present_observer_mutex};
+    g_present_observer.store(observer, std::memory_order_release);
+}
+
 u64 NoteGuestPresent(std::chrono::steady_clock::time_point now) {
     const u64 ns = static_cast<u64>(
         std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count());
@@ -291,6 +311,19 @@ u64 NoteGuestPresent(std::chrono::steady_clock::time_point now) {
 void OnPresent(std::chrono::steady_clock::time_point now) {
     const u64 present = NoteGuestPresent(now);
     SampleGuest();
+    if (g_present_observer.load(std::memory_order_acquire) != nullptr) {
+        PresentSample sample;
+        sample.present = present;
+        sample.timestamp_ns = static_cast<u64>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count());
+        for (size_t i = 0; i < CauseCount; ++i) {
+            sample.stalls[i] = Detail::g_stall_ns[i].load(std::memory_order_relaxed);
+        }
+        for (size_t i = 0; i < CounterCount; ++i) {
+            sample.counters[i] = Detail::g_counters[i].load(std::memory_order_relaxed);
+        }
+        NotifyPresent(sample);
+    }
     NoteAlwaysOn(now, present);
     if (!Detail::g_enabled) {
         return;
