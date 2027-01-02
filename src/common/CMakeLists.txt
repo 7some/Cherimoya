@@ -145,6 +145,8 @@ add_library(
     string_util.cpp
     string_util.h
     swap.h
+    tas_benchmark.cpp
+    tas_benchmark.h
     thread.cpp
     thread.h
     thread_cpu_clock.cpp
