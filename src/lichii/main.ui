@@ -201,6 +201,7 @@
      <addaction name="action_TAS_Record"/>
      <addaction name="action_TAS_Reset"/>
      <addaction name="separator"/>
+     <addaction name="action_TAS_Benchmark"/>
      <addaction name="action_Configure_Tas"/>
     </widget>
     <widget class="QMenu" name="menu_Create_Shortcuts">
@@ -553,6 +554,17 @@
    </property>
    <property name="text">
     <string>R&amp;ecord</string>
+   </property>
+  </action>
+  <action name="action_TAS_Benchmark">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Start &amp;Benchmark</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
   <action name="action_Launch_Controller">

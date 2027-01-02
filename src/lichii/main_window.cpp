@@ -69,6 +69,7 @@
 #include "lichii/settings_transfer_dialog.h"
 #include "lichii/util/settings_archive.h"
 #include "lichii/shader_warm_dialog.h"
+#include "lichii/tas_benchmark_dialog.h"
 #include <QAbstractItemView>
 #include "lichii/spotlight/big_picture_nav.h"
 #include "lichii/spotlight/confirm.h"
@@ -144,6 +145,7 @@
 #include <QClipboard>
 #include <QComboBox>
 #include <QDate>
+#include <QDateTime>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -272,6 +274,9 @@ static void KeepOnScreen(QWidget* window) {
 // Core //
 #include "core/debugger/nx2_report_parts.h"
 #include "core/frontend/applets/general.h"
+#ifdef LICHII_ENABLE_VTX_HLE
+#include "core/tas_benchmark_session.h"
+#endif
 #include "core/frontend/applets/mii_edit.h"
 #include "core/frontend/applets/software_keyboard.h"
 
@@ -2890,6 +2895,7 @@ void MainWindow::ConnectMenuEvents() {
     connect_menu(ui->action_TAS_Start, &MainWindow::OnTasStartStop);
     connect_menu(ui->action_TAS_Record, &MainWindow::OnTasRecord);
     connect_menu(ui->action_TAS_Reset, &MainWindow::OnTasReset);
+    connect_menu(ui->action_TAS_Benchmark, &MainWindow::OnTasBenchmark);
     connect_menu(ui->action_Configure_Tas, &MainWindow::OnConfigureTas);
 
     // Help
@@ -4295,6 +4301,12 @@ bool MainWindow::OnShutdownBegin() {
     if (!emulation_running) {
         return false;
     }
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (tas_benchmark && tas_benchmark->IsActive()) {
+        tas_benchmark->Cancel();
+        input_subsystem->GetTas()->Stop();
+    }
+#endif
     ui->action_Capture_Screenshot->setEnabled(false);
 
     // Closing Cherimoya itself (e.g. Alt+F4) leaves from fullscreen; only Stop returns to the list.
@@ -4531,6 +4543,11 @@ void MainWindow::OnEmulationStopped() {
     loading_screen->Clear();
     launcher->SetInlineEmulation(false);
     tas_action->setText({});
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (tas_benchmark) {
+        tas_benchmark->Cancel();
+    }
+#endif
     input_subsystem->GetTas()->Stop();
     OnTasStateChanged();
     render_window->FinalizeCamera();
@@ -5835,6 +5852,11 @@ void MainWindow::OnPauseGame() {
     if (QtCommon::system->IsShuttingDown() || !QtCommon::emu_thread->SetRunning(false)) {
         return;
     }
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (tas_benchmark && tas_benchmark->IsActive()) {
+        CancelTasBenchmark();
+    }
+#endif
     play_time_manager->Stop();
     UpdateMenuState();
     AllowOSSleep();
@@ -6996,6 +7018,167 @@ void MainWindow::OnTasRecord() {
 
 void MainWindow::OnTasReset() {
     input_subsystem->GetTas()->Reset();
+}
+
+#ifdef LICHII_ENABLE_VTX_HLE
+Common::TasBenchmark::Metadata MainWindow::BuildTasBenchmarkMetadata() const {
+    using Common::TasBenchmark::Metadata;
+    auto* tas = input_subsystem->GetTas();
+    const auto [state, current_frame, total_frames] = tas->GetStatus();
+    static_cast<void>(state);
+    static_cast<void>(current_frame);
+
+    Metadata metadata;
+    metadata.game_title = current_game_title.toStdString();
+    metadata.game_version = current_game_version.toStdString();
+    metadata.program_id = booted_program_id;
+    metadata.build_fullname = Common::g_build_fullname;
+    metadata.build_version = Common::g_build_version;
+    metadata.scm_rev = Common::g_scm_rev;
+    const auto& device_info = QtCommon::system->Renderer().GetDeviceInfo();
+    metadata.renderer = device_info.api.empty() ? std::string{"Unknown"} : device_info.api;
+    metadata.gpu_vendor = QtCommon::system->GPU().Renderer().GetDeviceVendor();
+    metadata.gpu_model = device_info.model;
+    metadata.gpu_driver = device_info.driver;
+    metadata.platform = QSysInfo::prettyProductName().toStdString();
+    metadata.created_utc = QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();
+    metadata.tas_script = "script0-1.txt";
+    metadata.tas_frames = *std::max_element(total_frames.begin(), total_frames.end());
+    metadata.docked_mode = Settings::IsDockedMode();
+    metadata.resolution_scale = Settings::values.resolution_info.up_factor;
+    metadata.speed_limit_percent =
+        Settings::SpeedLimitEnabled() ? static_cast<int>(Settings::SpeedLimit()) : 0;
+    metadata.frame_rate_cap =
+        Settings::HostFrameRateCap(Settings::CurrentProgramIsSwitch2());
+    metadata.shader_precompilation =
+        Settings::values.precache_shaders.GetValue() != Settings::PrecacheShaders::Off ||
+        Settings::values.build_all_cached_shaders.GetValue();
+    return metadata;
+}
+
+void MainWindow::StartTasBenchmark() {
+    if (!emulation_running || !QtCommon::emu_thread || QtCommon::system->IsShuttingDown()) {
+        return;
+    }
+    if (!QtCommon::emu_thread->IsRunning()) {
+        QMessageBox::information(
+            this, tr("TAS Benchmark"),
+            tr("Resume the game before running a TAS benchmark."));
+        return;
+    }
+    if (loading_screen != nullptr && loading_screen->isVisible()) {
+        QMessageBox::information(
+            this, tr("TAS Benchmark"),
+            tr("Wait for the game to finish loading before running a TAS benchmark."));
+        return;
+    }
+    if (!Settings::values.tas_enable.GetValue()) {
+        QMessageBox::information(
+            this, tr("TAS Benchmark"),
+            tr("Enable TAS input in Configure TAS before running a TAS benchmark."));
+        return;
+    }
+    if (is_tas_recording_dialog_active) {
+        return;
+    }
+
+    auto* tas = input_subsystem->GetTas();
+    const auto [status, current_frame, total_frames] = tas->GetStatus();
+    static_cast<void>(current_frame);
+    static_cast<void>(total_frames);
+    if (status == InputCommon::TasInput::TasState::Running ||
+        status == InputCommon::TasInput::TasState::Recording) {
+        return;
+    }
+
+    bool have_script = false;
+    const auto tas_dir = Common::FS::GetEdenPath(Common::FS::EdenPath::TASDir);
+    for (size_t i = 0; i < InputCommon::TasInput::PLAYER_NUMBER; ++i) {
+        std::error_code ec;
+        if (std::filesystem::exists(tas_dir / fmt::format("script0-{}.txt", i + 1), ec)) {
+            have_script = true;
+            break;
+        }
+    }
+    if (!have_script) {
+        QMessageBox::information(
+            this, tr("TAS Benchmark"),
+            tr("No TAS script was found. Put script0-1.txt in the TAS directory and try again."));
+        return;
+    }
+
+    // Start the script from its first frame and stop at the end even when looping is on.
+    tas->Stop();
+    tas->Reset();
+    const u64 completion_target = tas->BenchmarkCompletionCount() + 1;
+    auto metadata = BuildTasBenchmarkMetadata();
+    if (!tas_benchmark) {
+        tas_benchmark = std::make_unique<Core::TasBenchmarkSession>(tas);
+    }
+    if (!tas_benchmark->Start(std::move(metadata), completion_target)) {
+        return;
+    }
+    tas->SetBenchmarkMode(true);
+    tas->StartStop();
+    OnTasStateChanged();
+}
+
+void MainWindow::CancelTasBenchmark() {
+    if (tas_benchmark) {
+        tas_benchmark->Cancel();
+    }
+    if (input_subsystem) {
+        auto* tas = input_subsystem->GetTas();
+        tas->Stop();
+        tas->SetBenchmarkMode(false);
+        tas->Reset();
+    }
+    OnTasStateChanged();
+}
+
+void MainWindow::FinishTasBenchmark() {
+    if (!tas_benchmark || !tas_benchmark->IsActive()) {
+        return;
+    }
+    auto* tas = input_subsystem->GetTas();
+    auto report = tas_benchmark->Finish();
+    if (tas != nullptr) {
+        tas->SetBenchmarkMode(false);
+        tas->Reset();
+        if (report.metadata.tas_frames == 0) {
+            const auto [status, current_frame, total_frames] = tas->GetStatus();
+            static_cast<void>(status);
+            static_cast<void>(current_frame);
+            report.metadata.tas_frames =
+                *std::max_element(total_frames.begin(), total_frames.end());
+        }
+    }
+
+    std::string error;
+    const auto report_path = TasBenchmarkFiles::AutoReportPath(report.metadata.program_id);
+    if (!TasBenchmarkFiles::Save(report, report_path, &error)) {
+        LOG_WARNING(Frontend, "TAS benchmark report could not be saved to {}: {}",
+                    report_path.string(), error);
+    }
+
+    auto* dialog = new TasBenchmarkDialog(std::move(report), this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->ShowWithControllerFocus();
+    OnTasStateChanged();
+}
+#endif
+
+void MainWindow::OnTasBenchmark() {
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (!emulation_running) {
+        return;
+    }
+    if (tas_benchmark && tas_benchmark->IsActive()) {
+        CancelTasBenchmark();
+        return;
+    }
+    StartTasBenchmark();
+#endif
 }
 
 void MainWindow::OnToggleDockedMode() {
@@ -9124,6 +9307,22 @@ QString MainWindow::GetTasStateDescription() const {
 }
 
 void MainWindow::OnTasStateChanged() {
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (emulation_running && tas_benchmark && tas_benchmark->IsActive()) {
+        auto* tas = input_subsystem->GetTas();
+        const InputCommon::TasInput::TasState tas_status =
+            std::get<0>(tas->GetStatus());
+        if (tas->BenchmarkCompletionCount() >= tas_benchmark->CompletionTarget()) {
+            FinishTasBenchmark();
+            return;
+        }
+        if (tas_status == InputCommon::TasInput::TasState::Stopped) {
+            CancelTasBenchmark();
+            return;
+        }
+    }
+#endif
+
     bool is_running = false;
     bool is_recording = false;
     if (emulation_running) {
@@ -9136,9 +9335,24 @@ void MainWindow::OnTasStateChanged() {
     ui->action_TAS_Start->setText(is_running ? tr("&Stop Running") : tr("&Start"));
     ui->action_TAS_Record->setText(is_recording ? tr("Stop R&ecording") : tr("R&ecord"));
 
+#ifdef LICHII_ENABLE_VTX_HLE
+    const bool benchmark_active = emulation_running && tas_benchmark && tas_benchmark->IsActive();
+    ui->action_TAS_Start->setEnabled(emulation_running && !benchmark_active);
+    ui->action_TAS_Record->setEnabled(emulation_running && !benchmark_active);
+    ui->action_TAS_Reset->setEnabled(emulation_running && !benchmark_active);
+    ui->action_TAS_Benchmark->setText(benchmark_active ? tr("Cancel &Benchmark")
+                                                       : tr("Start &Benchmark"));
+    ui->action_TAS_Benchmark->setEnabled(
+        emulation_running && QtCommon::emu_thread != nullptr &&
+        QtCommon::emu_thread->IsRunning() &&
+        (benchmark_active ||
+         (!is_running && !is_recording && !is_tas_recording_dialog_active)));
+#else
     ui->action_TAS_Start->setEnabled(emulation_running);
     ui->action_TAS_Record->setEnabled(emulation_running);
     ui->action_TAS_Reset->setEnabled(emulation_running);
+    ui->action_TAS_Benchmark->setEnabled(false);
+#endif
 }
 
 void MainWindow::UpdateStatusBar() {
@@ -9175,8 +9389,21 @@ void MainWindow::UpdateStatusBar() {
     Common::Nx2Activity::CheckForSleep();
     loading_screen->SetWaitsForDebugger(Common::Nx2Activity::WaitsForDebugger());
     UpdateOnlineSpeedLock();
-    tas_action->setText(Settings::values.tas_enable.GetValue() ? GetTasStateDescription()
-                                                               : QString{});
+#ifdef LICHII_ENABLE_VTX_HLE
+    if (tas_benchmark && tas_benchmark->IsActive() &&
+        input_subsystem->GetTas()->BenchmarkCompletionCount() >=
+            tas_benchmark->CompletionTarget()) {
+        FinishTasBenchmark();
+    }
+    if (tas_benchmark && tas_benchmark->IsActive()) {
+        tas_action->setText(
+            tr("TAS benchmark: %1 frames").arg(tas_benchmark->CapturedFrames()));
+    } else
+#endif
+    {
+        tas_action->setText(Settings::values.tas_enable.GetValue() ? GetTasStateDescription()
+                                                                   : QString{});
+    }
 
     auto results = QtCommon::system->GetAndResetPerfStats();
     auto& shader_notify = QtCommon::system->GPU().ShaderNotify();
@@ -10021,7 +10248,7 @@ static QPalette CherimoyaPalette() {
 }
 
 void MainWindow::UpdateMenuIcons() {
-    const std::array<std::pair<QAction*, const char*>, 61> icons{{
+    const std::array<std::pair<QAction*, const char*>, 62> icons{{
         {ui->action_Install_File_NAND, "download"},
         {ui->action_Load_File, "file"},
         {ui->action_Load_Folder, "folder"},
@@ -10070,6 +10297,7 @@ void MainWindow::UpdateMenuIcons() {
         {ui->action_TAS_Start, "play"},
         {ui->action_TAS_Record, "record"},
         {ui->action_TAS_Reset, "restart"},
+        {ui->action_TAS_Benchmark, "gauge"},
         {ui->action_Configure_Tas, "sliders"},
         {ui->action_Launch_QLaunch, "apps"},
         {ui->action_Launch_MiiEdit, "user"},

@@ -29,6 +29,7 @@
 #include "common/nextendo.h"
 #include "common/nextendo_game_catalog.h"
 #include "common/settings_enums.h"
+#include "common/tas_benchmark.h"
 #include "core/file_sys/nup_writer.h"
 #include "core/frontend/applets/controller.h"
 #include "frontend_common/content_manager.h"
@@ -108,6 +109,7 @@ class ShaderNotify;
 }
 namespace Core {
 enum class SystemResultStatus : u32;
+class TasBenchmarkSession;
 } // namespace Core
 
 namespace Core::Frontend {
@@ -437,6 +439,7 @@ private slots:
     void OnTasStartStop();
     void OnTasRecord();
     void OnTasReset();
+    void OnTasBenchmark();
     void OnToggleDockedMode();
     void OnToggleGpuAccuracy();
     void OnToggleAdaptingFilter();
@@ -631,6 +634,12 @@ private:
     bool ConfirmShutdownGame();
 
     QString GetTasStateDescription() const;
+#ifdef LICHII_ENABLE_VTX_HLE
+    Common::TasBenchmark::Metadata BuildTasBenchmarkMetadata() const;
+    void StartTasBenchmark();
+    void CancelTasBenchmark();
+    void FinishTasBenchmark();
+#endif
     bool CreateShortcutMessagesGUI(QWidget* parent, int imsg, const QString& game_title);
 
     /**
@@ -863,6 +872,9 @@ private:
 
     // True if TAS recording dialog is visible
     bool is_tas_recording_dialog_active{};
+#ifdef LICHII_ENABLE_VTX_HLE
+    std::unique_ptr<Core::TasBenchmarkSession> tas_benchmark;
+#endif
 
 #ifdef __unix__
     QSocketNotifier* sig_interrupt_notifier;
