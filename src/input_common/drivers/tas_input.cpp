@@ -225,6 +225,12 @@ void Tas::UpdateThread() {
             SetTasAxis(identifier, TasAxis::SubstickX, command.r_axis.x);
             SetTasAxis(identifier, TasAxis::SubstickY, command.r_axis.y);
         }
+    } else if (benchmark_mode.load(std::memory_order_relaxed)) {
+        is_running = false;
+        benchmark_mode.store(false, std::memory_order_relaxed);
+        ClearInput();
+        benchmark_completions.fetch_add(1, std::memory_order_release);
+        LOG_INFO(Input, "TAS benchmark script finished after {} frames", script_length);
     } else {
         is_running = Settings::values.tas_loop.GetValue();
         LoadTasFiles();
@@ -311,6 +317,7 @@ void Tas::StartStop() {
 
 void Tas::Stop() {
     is_running = false;
+    benchmark_mode.store(false, std::memory_order_relaxed);
 }
 
 void Tas::Reset() {
@@ -318,6 +325,18 @@ void Tas::Reset() {
         return;
     }
     needs_reset = true;
+}
+
+void Tas::SetBenchmarkMode(bool enabled) {
+    benchmark_mode.store(enabled, std::memory_order_relaxed);
+}
+
+bool Tas::IsBenchmarkMode() const {
+    return benchmark_mode.load(std::memory_order_relaxed);
+}
+
+u64 Tas::BenchmarkCompletionCount() const {
+    return benchmark_completions.load(std::memory_order_acquire);
 }
 
 bool Tas::Record() {

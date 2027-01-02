@@ -3,6 +3,7 @@
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <string>
 #include <vector>
 
@@ -104,6 +105,12 @@ public:
     // Sets the flag to reload the file and start from the beginning in the next update
     void Reset();
 
+    // Benchmark mode stops at the end of the script even when looping is enabled and counts
+    // completions instead of restarting.
+    void SetBenchmarkMode(bool enabled);
+    [[nodiscard]] bool IsBenchmarkMode() const;
+    [[nodiscard]] u64 BenchmarkCompletionCount() const;
+
     /**
      * Sets the flag to enable or disable recording of inputs
      * @returns true if the current recording status is enabled
@@ -191,6 +198,8 @@ private:
     bool is_recording{false};
     bool is_running{false};
     bool needs_reset{false};
+    std::atomic<bool> benchmark_mode{false};
+    std::atomic<u64> benchmark_completions{0};
     std::array<std::vector<TASCommand>, PLAYER_NUMBER> commands{};
     std::vector<TASCommand> record_commands{};
     size_t current_command{0};
